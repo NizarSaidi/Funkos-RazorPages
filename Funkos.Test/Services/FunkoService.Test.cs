@@ -12,6 +12,7 @@ using Funkos.Service.Storage;
 using Microsoft.AspNetCore.SignalR;
 using Moq;
 using Microsoft.Extensions.Logging;
+using NUnit.Framework;
 
 namespace Funkos.Test.Services;
 
