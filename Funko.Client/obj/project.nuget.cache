@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "C2Fqw0RY0tk=",
+  "dgSpecHash": "ypJNbzmm0Nc=",
   "success": true,
-  "projectFilePath": "C:\\Users\\Marcos\\Documents\\Proyectos\\Back-end\\C#\\Funkos\\Funko.Client\\Funko.Client.csproj",
+  "projectFilePath": "C:\\Users\\Marcos\\Documents\\Proyectos\\Back-end\\C#\\Funkos_Razor_Pages\\Funkos-RazorPages\\Funko.Client\\Funko.Client.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\Marcos\\.nuget\\packages\\microsoft.aspnetcore.app.internal.assets\\10.0.12\\microsoft.aspnetcore.app.internal.assets.10.0.12.nupkg.sha512",
     "C:\\Users\\Marcos\\.nuget\\packages\\microsoft.aspnetcore.authorization\\10.0.12\\microsoft.aspnetcore.authorization.10.0.12.nupkg.sha512",

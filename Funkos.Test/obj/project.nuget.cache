@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "UaTrUp74fIs=",
+  "dgSpecHash": "tmRqszCo9cU=",
   "success": true,
-  "projectFilePath": "C:\\Users\\Marcos\\Documents\\Proyectos\\Back-end\\C#\\Funkos\\Funkos.Test\\Funkos.Test.csproj",
+  "projectFilePath": "C:\\Users\\Marcos\\Documents\\Proyectos\\Back-end\\C#\\Funkos_Razor_Pages\\Funkos-RazorPages\\Funkos.Test\\Funkos.Test.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\Marcos\\.nuget\\packages\\asp.versioning.abstractions\\10.2.1\\asp.versioning.abstractions.10.2.1.nupkg.sha512",
     "C:\\Users\\Marcos\\.nuget\\packages\\asp.versioning.http\\10.2.3\\asp.versioning.http.10.2.3.nupkg.sha512",
@@ -191,9 +191,9 @@
       "code": "NU1903",
       "level": "Warning",
       "message": "Package 'Microsoft.AspNetCore.SignalR.StackExchangeRedis' 10.0.14 has a known high severity vulnerability, https://github.com/advisories/GHSA-wr8v-9x5q-ggcm",
-      "projectPath": "C:\\Users\\Marcos\\Documents\\Proyectos\\Back-end\\C#\\Funkos\\Funkos.Test\\Funkos.Test.csproj",
+      "projectPath": "C:\\Users\\Marcos\\Documents\\Proyectos\\Back-end\\C#\\Funkos_Razor_Pages\\Funkos-RazorPages\\Funkos.Test\\Funkos.Test.csproj",
       "warningLevel": 1,
-      "filePath": "C:\\Users\\Marcos\\Documents\\Proyectos\\Back-end\\C#\\Funkos\\Funkos.Test\\Funkos.Test.csproj",
+      "filePath": "C:\\Users\\Marcos\\Documents\\Proyectos\\Back-end\\C#\\Funkos_Razor_Pages\\Funkos-RazorPages\\Funkos.Test\\Funkos.Test.csproj",
       "libraryId": "Microsoft.AspNetCore.SignalR.StackExchangeRedis",
       "targetGraphs": [
         "net10.0"

@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\Marcos\\Documents\\Proyectos\\Back-end\\C#\\Funkos\\Funkos.Test\\Funkos.Test.csproj": {}
+    "C:\\Users\\Marcos\\Documents\\Proyectos\\Back-end\\C#\\Funkos_Razor_Pages\\Funkos-RazorPages\\Funkos.Test\\Funkos.Test.csproj": {}
   },
   "projects": {
-    "C:\\Users\\Marcos\\Documents\\Proyectos\\Back-end\\C#\\Funkos\\Funkos.Test\\Funkos.Test.csproj": {
+    "C:\\Users\\Marcos\\Documents\\Proyectos\\Back-end\\C#\\Funkos_Razor_Pages\\Funkos-RazorPages\\Funkos.Test\\Funkos.Test.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Marcos\\Documents\\Proyectos\\Back-end\\C#\\Funkos\\Funkos.Test\\Funkos.Test.csproj",
+        "projectUniqueName": "C:\\Users\\Marcos\\Documents\\Proyectos\\Back-end\\C#\\Funkos_Razor_Pages\\Funkos-RazorPages\\Funkos.Test\\Funkos.Test.csproj",
         "projectName": "Funkos.Test",
-        "projectPath": "C:\\Users\\Marcos\\Documents\\Proyectos\\Back-end\\C#\\Funkos\\Funkos.Test\\Funkos.Test.csproj",
+        "projectPath": "C:\\Users\\Marcos\\Documents\\Proyectos\\Back-end\\C#\\Funkos_Razor_Pages\\Funkos-RazorPages\\Funkos.Test\\Funkos.Test.csproj",
         "packagesPath": "C:\\Users\\Marcos\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Marcos\\Documents\\Proyectos\\Back-end\\C#\\Funkos\\Funkos.Test\\obj\\",
+        "outputPath": "C:\\Users\\Marcos\\Documents\\Proyectos\\Back-end\\C#\\Funkos_Razor_Pages\\Funkos-RazorPages\\Funkos.Test\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\Marcos\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -26,8 +26,8 @@
           "net10.0": {
             "targetAlias": "net10.0",
             "projectReferences": {
-              "C:\\Users\\Marcos\\Documents\\Proyectos\\Back-end\\C#\\Funkos\\Funkos\\Funkos.csproj": {
-                "projectPath": "C:\\Users\\Marcos\\Documents\\Proyectos\\Back-end\\C#\\Funkos\\Funkos\\Funkos.csproj"
+              "C:\\Users\\Marcos\\Documents\\Proyectos\\Back-end\\C#\\Funkos_Razor_Pages\\Funkos-RazorPages\\Funkos\\Funkos.csproj": {
+                "projectPath": "C:\\Users\\Marcos\\Documents\\Proyectos\\Back-end\\C#\\Funkos_Razor_Pages\\Funkos-RazorPages\\Funkos\\Funkos.csproj"
               }
             }
           }
@@ -387,14 +387,14 @@
         }
       }
     },
-    "C:\\Users\\Marcos\\Documents\\Proyectos\\Back-end\\C#\\Funkos\\Funkos\\Funkos.csproj": {
+    "C:\\Users\\Marcos\\Documents\\Proyectos\\Back-end\\C#\\Funkos_Razor_Pages\\Funkos-RazorPages\\Funkos\\Funkos.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Marcos\\Documents\\Proyectos\\Back-end\\C#\\Funkos\\Funkos\\Funkos.csproj",
+        "projectUniqueName": "C:\\Users\\Marcos\\Documents\\Proyectos\\Back-end\\C#\\Funkos_Razor_Pages\\Funkos-RazorPages\\Funkos\\Funkos.csproj",
         "projectName": "Funkos",
-        "projectPath": "C:\\Users\\Marcos\\Documents\\Proyectos\\Back-end\\C#\\Funkos\\Funkos\\Funkos.csproj",
+        "projectPath": "C:\\Users\\Marcos\\Documents\\Proyectos\\Back-end\\C#\\Funkos_Razor_Pages\\Funkos-RazorPages\\Funkos\\Funkos.csproj",
         "packagesPath": "C:\\Users\\Marcos\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Marcos\\Documents\\Proyectos\\Back-end\\C#\\Funkos\\Funkos\\obj\\",
+        "outputPath": "C:\\Users\\Marcos\\Documents\\Proyectos\\Back-end\\C#\\Funkos_Razor_Pages\\Funkos-RazorPages\\Funkos\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\Marcos\\AppData\\Roaming\\NuGet\\NuGet.Config"
