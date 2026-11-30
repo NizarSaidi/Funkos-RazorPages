@@ -1,7 +1,7 @@
 ﻿using System.Linq.Expressions;
 using Funkos.DbContext;
-using Funkos.Dto.Funko;
 using Funkos.Models;
+using Funkos.Sharedd.Dtos.Funkos;
 using Microsoft.EntityFrameworkCore;
 
 namespace Funkos.Repositories;

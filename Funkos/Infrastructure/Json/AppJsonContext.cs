@@ -1,11 +1,10 @@
 ﻿using System.Text.Json.Serialization;
-using Funkos.Dto;
 using Funkos.Dto.Auth;
 using Funkos.Dto.Categoria;
-using Funkos.Dto.Common;
-using Funkos.Dto.Funko;
 using Funkos.Dto.Proveedor;
 using Funkos.Models;
+using Funkos.Sharedd.Dtos.Common;
+using Funkos.Sharedd.Dtos.Funkos;
 
 namespace Funkos.Infrastructure.Json;
 

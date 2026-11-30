@@ -1,5 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
-using Funkos.idGenerators;
+using Funkos.Sharedd.Validators.idGenerator;
 using Funkos.Validations;
 using Swashbuckle.AspNetCore.Annotations;
 

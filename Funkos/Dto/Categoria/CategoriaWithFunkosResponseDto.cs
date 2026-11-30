@@ -1,4 +1,4 @@
-﻿using Funkos.Dto.Funko;
+﻿using Funkos.Sharedd.Dtos.Funkos;
 using Swashbuckle.AspNetCore.Annotations;
 
 namespace Funkos.Dto.Categoria;

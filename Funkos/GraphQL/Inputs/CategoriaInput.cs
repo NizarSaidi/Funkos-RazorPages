@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using Funkos.idGenerators;
+using Funkos.Sharedd.Validators.idGenerator;
 
 namespace Funkos.GraphQL.Inputs;
 

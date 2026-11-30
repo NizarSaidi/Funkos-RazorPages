@@ -4,6 +4,8 @@ using Funkos.idGenerators;
 using Funkos.Repositories;
 using Funkos.Repositories.Categoria;
 using Funkos.Repositories.Proveedor;
+using Funkos.Sharedd.Dtos.Funkos;
+using Funkos.Sharedd.Validators.idGenerator;
 using IOPath = System.IO.Path;
 
 namespace Funkos.Validations;

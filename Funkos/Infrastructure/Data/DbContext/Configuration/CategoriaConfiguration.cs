@@ -1,5 +1,6 @@
 ﻿using Funkos.idGenerators;
 using Funkos.Models;
+using Funkos.Sharedd.Validators.idGenerator;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 

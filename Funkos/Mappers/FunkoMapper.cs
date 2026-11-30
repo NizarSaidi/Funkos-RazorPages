@@ -1,6 +1,5 @@
-﻿using Funkos.Dto;
-using Funkos.Dto.Funko;
-using Funkos.Models;
+﻿using Funkos.Models;
+using Funkos.Sharedd.Dtos.Funkos;
 using Microsoft.EntityFrameworkCore;
 
 namespace Funkos.Mappers;

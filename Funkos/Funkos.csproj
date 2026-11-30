@@ -50,12 +50,17 @@
     </ItemGroup>
 
     <ItemGroup>
+      <Folder Include="Dto\Funko\" />
       <Folder Include="Infrastructure\Data\" />
       <Folder Include="logs\" />
     </ItemGroup>
 
     <ItemGroup>
       <_ContentIncludedByDefault Remove="wwwroot\sample-data\weather.json" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\Funkos.Sharedd\Funkos.Sharedd.csproj" />
     </ItemGroup>
 
 </Project>
