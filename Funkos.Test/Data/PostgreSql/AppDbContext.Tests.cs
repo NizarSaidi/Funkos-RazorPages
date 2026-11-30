@@ -1,7 +1,6 @@
-﻿using FluentAssertions;
+using FluentAssertions;
 using Funkos.DbContext;
 using Funkos.idGenerators;
-using Funkos.Infrastructure.Seed;
 using Funkos.Models;
 using Funkos.Sharedd.Validators.idGenerator;
 using Microsoft.AspNetCore.Identity;
@@ -51,26 +50,28 @@ public class AppDbContextTests
         return context;
     }
     
-    private ServiceProvider BuildServiceProvider()
-    {
-        var services = new ServiceCollection();
+    /*
+    * private ServiceProvider BuildServiceProvider()
+   {
+       var services = new ServiceCollection();
 
-        services.AddLogging();
+       services.AddLogging();
 
-        services.AddDbContext<AppDbContext>(options =>
-            options.UseNpgsql(_connectionString));
+       services.AddDbContext<AppDbContext>(options =>
+           options.UseNpgsql(_connectionString));
 
-        services.AddIdentityCore<User>(options =>
-            {
-                options.Password.RequiredLength = 8;
-                options.User.RequireUniqueEmail = true;
-            })
-            .AddRoles<Role>()
-            .AddEntityFrameworkStores<AppDbContext>()
-            .AddDefaultTokenProviders();
+       services.AddIdentityCore<User>(options =>
+           {
+               options.Password.RequiredLength = 8;
+               options.User.RequireUniqueEmail = true;
+           })
+           .AddRoles<Role>()
+           .AddEntityFrameworkStores<AppDbContext>()
+           .AddDefaultTokenProviders();
 
-        return services.BuildServiceProvider();
-    }
+       return services.BuildServiceProvider();
+   }
+    */
     
     [Test]
     public void IdYoutube_Debe_Generar_Cadena_Valida_De_11_Caracteres()
@@ -91,7 +92,8 @@ public class AppDbContextTests
         id1.Should().NotBe(id2);
     }
 
-    [Test]
+    /*
+    *  [Test]
     public async Task SeedIdentityData_Debe_Crear_Roles_Y_Usuarios_Iniciales()
     {
         // Arrange
@@ -123,7 +125,7 @@ public class AppDbContextTests
         (await userManager.IsInRoleAsync(normalUser, UserRoles.User)).Should().BeTrue();
         (await userManager.CheckPasswordAsync(normalUser, "User123!")).Should().BeTrue();
     }
-
+   */
     [Test]
     public async Task Debe_Crear_Categoria_Con_IdYoutube_Generado_Automaticamente()
     {

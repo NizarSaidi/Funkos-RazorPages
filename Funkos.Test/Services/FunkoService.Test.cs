@@ -1,4 +1,4 @@
-﻿using FluentAssertions;
+using FluentAssertions;
 using FluentValidation;
 using FluentValidation.Results;
 using Funkos.Dto;
@@ -12,7 +12,6 @@ using Funkos.Sharedd.Dtos.Funkos;
 using Microsoft.AspNetCore.SignalR;
 using Moq;
 using Microsoft.Extensions.Logging;
-using NUnit.Framework;
 
 namespace Funkos.Test.Services;
 

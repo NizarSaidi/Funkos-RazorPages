@@ -1,4 +1,4 @@
-﻿using FluentAssertions;
+using FluentAssertions;
 using Funkos.DbContext;
 using Funkos.Dto.Categoria;
 using Funkos.Errors;

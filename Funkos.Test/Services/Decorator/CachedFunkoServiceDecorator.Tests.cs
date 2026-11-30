@@ -1,4 +1,4 @@
-﻿using FluentAssertions;
+using FluentAssertions;
 using Funkos.Cache;
 using Funkos.Errors;
 using Funkos.Service;

@@ -1,10 +1,9 @@
-﻿using FluentAssertions;
+using FluentAssertions;
 using Funkos.Cache;
 using Funkos.Dto.Categoria;
 using Funkos.Errors;
 using Funkos.Service.Categoria;
 using Funkos.Service.Decorator;
-using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using Microsoft.Extensions.Logging;
 using Moq;
 

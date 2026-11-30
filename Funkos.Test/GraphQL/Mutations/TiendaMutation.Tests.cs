@@ -1,4 +1,4 @@
-﻿using FluentAssertions;
+using FluentAssertions;
 using Funkos.Dto;
 using Funkos.Errors;
 using Funkos.GraphQL.Mutations;

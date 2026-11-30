@@ -50,8 +50,8 @@
     </ItemGroup>
 
     <ItemGroup>
-      <Folder Include="Dto\Funko\" />
       <Folder Include="Infrastructure\Data\" />
+      <Folder Include="Infrastructure\Data\Seed\" />
       <Folder Include="logs\" />
     </ItemGroup>
 

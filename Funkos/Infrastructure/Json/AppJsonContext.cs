@@ -34,5 +34,4 @@ namespace Funkos.Infrastructure.Json;
 [JsonSerializable(typeof(Funko))]
 [JsonSerializable(typeof(Proveedor))]
 [JsonSerializable(typeof(Categoria))]
-[JsonSerializable(typeof(Role))]
 public partial class AppJsonContext : JsonSerializerContext;

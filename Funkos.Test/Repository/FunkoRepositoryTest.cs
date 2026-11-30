@@ -1,4 +1,4 @@
-﻿using Funkos.Models;
+using Funkos.Models;
 using Funkos.Repositories;
 using NUnit.Framework;
 using FluentAssertions;

@@ -1,4 +1,4 @@
-﻿using Funkos.Mappers;
+using Funkos.Mappers;
 using Funkos.Models;
 using Funkos.Dto;
 using NUnit.Framework;
