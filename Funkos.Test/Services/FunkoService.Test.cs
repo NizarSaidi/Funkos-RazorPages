@@ -2,13 +2,13 @@
 using FluentValidation;
 using FluentValidation.Results;
 using Funkos.Dto;
-using Funkos.Dto.Funko;
 using Funkos.Mappers;
 using Funkos.Models;
 using Funkos.RealTime.Notificaciones;
 using Funkos.Repositories;
 using Funkos.Service;
 using Funkos.Service.Storage;
+using Funkos.Sharedd.Dtos.Funkos;
 using Microsoft.AspNetCore.SignalR;
 using Moq;
 using Microsoft.Extensions.Logging;

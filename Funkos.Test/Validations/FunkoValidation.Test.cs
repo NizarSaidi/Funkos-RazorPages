@@ -2,10 +2,10 @@
 using FluentValidation;
 using FluentValidation.TestHelper;
 using Funkos.Dto;
-using Funkos.Dto.Funko;
 using Funkos.Repositories;
 using Funkos.Repositories.Categoria;
 using Funkos.Repositories.Proveedor;
+using Funkos.Sharedd.Dtos.Funkos;
 using Funkos.Validations;
 using Microsoft.AspNetCore.Http;
 using Moq;

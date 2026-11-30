@@ -96,7 +96,7 @@ public class CachedCategoriaServiceDecoratorTest
             "CAT12345678",
             "Star Wars",
             "Galactic",
-            new List<Dto.Funko.FunkoParaCategoriaDto>(),
+            new List<Funkos.Sharedd.Dtos.Funkos.FunkoParaCategoriaDto>(),
             DateTime.UtcNow,
             null
         );

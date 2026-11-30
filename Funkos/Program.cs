@@ -1,7 +1,6 @@
 using System.Text.Json.Serialization;
 using FluentValidation;
 using Funkos.Infrastructure;
-using Funkos.Infrastructure.Seed;
 using Funkos.Middleware;
 using Funkos.RealTime.Notificaciones;
 using Serilog;
@@ -80,10 +79,6 @@ builder.Host.UseSerilog(); // <- Aquí conectas Serilog con el sistema de ILogge
 
 var app = builder.Build();
 
-using (var scope = app.Services.CreateScope())
-{
-    await SeedIdentityData.SeedAsync(scope.ServiceProvider);
-}
 app.UseCors("ClientesDev");
 
 app.UseExceptionHandler();

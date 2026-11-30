@@ -1,10 +1,10 @@
 ﻿using FluentAssertions;
 using Funkos.Dto;
-using Funkos.Dto.Funko;
 using Funkos.Errors;
 using Funkos.GraphQL.Mutations;
 using Funkos.GraphQL.Types;
 using Funkos.Service;
+using Funkos.Sharedd.Dtos.Funkos;
 using HotChocolate;
 using HotChocolate.Execution;
 using HotChocolate.Subscriptions;

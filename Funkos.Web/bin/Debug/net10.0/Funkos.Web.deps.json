@@ -1,0 +1,39 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v10.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v10.0": {
+      "Funkos.Web/1.0.0": {
+        "dependencies": {
+          "Funkos.Sharedd": "1.0.0"
+        },
+        "runtime": {
+          "Funkos.Web.dll": {}
+        }
+      },
+      "Funkos.Sharedd/1.0.0": {
+        "runtime": {
+          "Funkos.Sharedd.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "Funkos.Web/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Funkos.Sharedd/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}
