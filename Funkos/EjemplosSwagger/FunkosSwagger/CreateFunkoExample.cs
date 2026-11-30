@@ -1,4 +1,4 @@
-﻿using Funkos.Dto.Funko;
+﻿using Funkos.Sharedd.Dtos.Funkos;
 using Swashbuckle.AspNetCore.Filters;
 
 namespace Funkos.EjemplosSwagger.FunkosSwagger;
@@ -14,7 +14,7 @@ public class CreateFunkoExample : IExamplesProvider<FunkoCreateDto>
             CategoriaId = "drUKZ2KCd7J",
             ProveedorId = "64a2f1e4bcf1a2b3c4d5e6f7", // ObjectId válido de MongoDB como string
             Stock = 15,
-            Image = null // En formularios multipart/form-data el archivo de ejemplo se prueba directamente en Swagger UI
+            //Image = null // En formularios multipart/form-data el archivo de ejemplo se prueba directamente en Swagger UI
         };
     }
 }

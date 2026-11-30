@@ -1,9 +1,9 @@
 ﻿using Funkos.Dto;
 using Funkos.Dto.Categoria;
-using Funkos.Dto.Funko;
 using Funkos.GraphQL.Inputs;
 using Funkos.Service;
 using Funkos.Service.Categoria;
+using Funkos.Sharedd.Dtos.Funkos;
 using HotChocolate.Subscriptions;
 using Microsoft.AspNetCore.Authorization;
 

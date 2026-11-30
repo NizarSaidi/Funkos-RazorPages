@@ -1,14 +1,14 @@
 ﻿using CSharpFunctionalExtensions;
 using FluentValidation;
 using Funkos.Dto;
-using Funkos.Dto.Common;
-using Funkos.Dto.Funko;
 using Funkos.Errors;
 using Funkos.Mappers;
 using Funkos.Models;
 using Funkos.RealTime.Notificaciones;
 using Funkos.Repositories;
 using Funkos.Service.Storage;
+using Funkos.Sharedd.Dtos.Common;
+using Funkos.Sharedd.Dtos.Funkos;
 using IOPath = System.IO.Path;
 using Microsoft.AspNetCore.SignalR;
 using Microsoft.EntityFrameworkCore;

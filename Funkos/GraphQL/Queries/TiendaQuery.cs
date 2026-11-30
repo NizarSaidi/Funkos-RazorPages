@@ -1,12 +1,11 @@
 ﻿using Funkos.DbContext;
 using Funkos.Dto.Categoria;
-using Funkos.Dto.Common;
-using Funkos.Dto.Funko;
 using Funkos.Models;
 using Funkos.Repositories;
 using Funkos.Repositories.Categoria;
 using Funkos.Service;
 using Funkos.Service.Categoria;
+using Funkos.Sharedd.Dtos.Funkos;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.EntityFrameworkCore;
 

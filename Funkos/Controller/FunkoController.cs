@@ -1,11 +1,10 @@
-﻿using Funkos.Dto.Funko;
-using Funkos.Service;
+﻿using Funkos.Service;
 using Microsoft.AspNetCore.Mvc;
 using Funkos.Dto;
 using Funkos.EjemplosSwagger.FunkosSwagger;
 using Funkos.Errors;
 using Funkos.Helper;
-using Funkos.Service.Storage;
+using Funkos.Sharedd.Dtos.Funkos;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.RateLimiting;
 using Swashbuckle.AspNetCore.Annotations;

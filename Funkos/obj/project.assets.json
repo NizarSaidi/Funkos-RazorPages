@@ -2869,6 +2869,16 @@
         "runtime": {
           "lib/net7.0/ZstdSharp.dll": {}
         }
+      },
+      "Funkos.Sharedd/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "compile": {
+          "bin/placeholder/Funkos.Sharedd.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/Funkos.Sharedd.dll": {}
+        }
       }
     }
   },
@@ -7146,6 +7156,11 @@
         "zstdsharp.port.0.7.3.nupkg.sha512",
         "zstdsharp.port.nuspec"
       ]
+    },
+    "Funkos.Sharedd/1.0.0": {
+      "type": "project",
+      "path": "../Funkos.Sharedd/Funkos.Sharedd.csproj",
+      "msbuildProject": "../Funkos.Sharedd/Funkos.Sharedd.csproj"
     }
   },
   "projectFileDependencyGroups": {
@@ -7154,6 +7169,7 @@
       "Asp.Versioning.Mvc.ApiExplorer >= 10.2.1",
       "CSharpFunctionalExtensions >= 3.7.0",
       "FluentValidation.AspNetCore >= 11.3.1",
+      "Funkos.Sharedd >= 1.0.0",
       "GreenDonut >= 16.7.5",
       "HotChocolate.AspNetCore >= 16.7.5",
       "HotChocolate.AspNetCore.Authorization >= 16.7.5",
@@ -7204,7 +7220,11 @@
       "frameworks": {
         "net10.0": {
           "targetAlias": "net10.0",
-          "projectReferences": {}
+          "projectReferences": {
+            "C:\\Users\\Marcos\\Documents\\Proyectos\\Back-end\\C#\\Funkos_Razor_Pages\\Funkos-RazorPages\\Funkos.Sharedd\\Funkos.Sharedd.csproj": {
+              "projectPath": "C:\\Users\\Marcos\\Documents\\Proyectos\\Back-end\\C#\\Funkos_Razor_Pages\\Funkos-RazorPages\\Funkos.Sharedd\\Funkos.Sharedd.csproj"
+            }
+          }
         }
       },
       "warningProperties": {

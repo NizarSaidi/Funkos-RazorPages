@@ -1,4 +1,4 @@
-﻿using Funkos.Dto;
+﻿using Funkos.Sharedd.Dtos.Funkos;
 using Swashbuckle.AspNetCore.Filters;
 
 namespace Funkos.EjemplosSwagger.FunkosSwagger;

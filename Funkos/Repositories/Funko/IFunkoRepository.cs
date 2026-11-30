@@ -1,5 +1,5 @@
-﻿using Funkos.Dto.Funko;
-using Funkos.Models;
+﻿using Funkos.Models;
+using Funkos.Sharedd.Dtos.Funkos;
 
 namespace Funkos.Repositories;
 
