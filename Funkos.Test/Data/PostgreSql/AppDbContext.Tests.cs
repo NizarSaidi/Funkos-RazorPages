@@ -3,6 +3,7 @@ using Funkos.DbContext;
 using Funkos.idGenerators;
 using Funkos.Infrastructure.Seed;
 using Funkos.Models;
+using Funkos.Sharedd.Validators.idGenerator;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;

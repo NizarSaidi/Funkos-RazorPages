@@ -3,7 +3,7 @@ using Funkos.Models;
 using Funkos.Dto;
 using NUnit.Framework;
 using FluentAssertions;
-using Funkos.Dto.Funko;
+using Funkos.Sharedd.Dtos.Funkos;
 
 namespace Funkos.Test.Mappers;
 

@@ -1,13 +1,13 @@
 ﻿using FluentAssertions;
 using Funkos.DbContext;
 using Funkos.Dto.Categoria;
-using Funkos.Dto.Funko;
 using Funkos.Errors;
 using Funkos.GraphQL.Queries;
 using Funkos.GraphQL.Types;
 using Funkos.Models;
 using Funkos.Service;
 using Funkos.Service.Categoria;
+using Funkos.Sharedd.Dtos.Funkos;
 using HotChocolate;
 using HotChocolate.Execution;
 using Microsoft.EntityFrameworkCore;
