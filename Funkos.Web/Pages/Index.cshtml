@@ -8,6 +8,18 @@
 
     var filtro = Model.Filtro ?? new FunkoFilterDto();
     var listaFunkos = Model.Funkos;
+    var apiBaseUrl = "http://localhost:5175/";
+    
+    string ResolveImageUrl(string? imagen)
+    {
+        if (string.IsNullOrWhiteSpace(imagen))
+            return $"{apiBaseUrl}uploads/funkos/default.png";
+
+        if (Uri.TryCreate(imagen, UriKind.Absolute, out var absoluteUri))
+            return absoluteUri.ToString();
+
+        return new Uri(new Uri(apiBaseUrl), imagen.TrimStart('/')).ToString();
+    }
 }
 
 <div class="container mt-4">
@@ -120,6 +132,12 @@
                 <div class="col">
                     <div class="card h-100 shadow-sm text-center @(item.DeleteAt != null ? "border-danger opacity-75" : "")">
                         <!-- Datos Funko -->
+                        <img src="@ResolveImageUrl(item.image)"
+                             alt="@item.Name"
+                             loading="lazy"
+                             class="card-img-top p-3"
+                             style="height: 200px; object-fit: contain;" />
+                        
                         <div class="card-body">
                             @if (categoria != null)
                             {
@@ -165,7 +183,7 @@
     </div>
 
     <!-- Paginación (Page es base 0 en tu servicio) -->
-    @if (Model.TotalPages > 1)
+    @if (Model.TotalPages >= 1)
     {
         <nav aria-label="Paginación de Funkos" class="mb-5">
             <ul class="pagination justify-content-center">
@@ -190,7 +208,7 @@
                     <li class="page-item @(p == Model.CurrentPage ? "active" : "")">
                         <a class="page-link"
                            asp-page="./Index"
-                           asp-route-Page="@Model.CurrentPage"
+                           asp-route-Page="@p"
                            asp-route-Size="@Model.PageSize"
                            asp-route-Name="@filtro.Name"
                            asp-route-Categoria="@filtro.Categoria"
@@ -199,7 +217,7 @@
                            asp-route-StockMin="@filtro.StockMin"
                            asp-route-SortBy="@filtro.SortBy"
                            asp-route-Direction="@filtro.Direction">
-                            @(Model.CurrentPage + 1)
+                            @(p + 1)
                         </a>
                     </li>
                 }

@@ -21,8 +21,8 @@ public class FunkoRepository(AppDbContext db) : IFunkoRepository
             ? db.Funkos.IgnoreQueryFilters().Include(f => f.Categoria).AsQueryable()
             : db.Funkos.Include(f => f.Categoria).AsQueryable();
 
-        if (!string.IsNullOrWhiteSpace(dto.Name))
-            query = query.Where(f => EF.Functions.Like(f.Name, $"%{dto.Name}%"));
+        if (!string.IsNullOrWhiteSpace(dto.Name?.Trim().ToLowerInvariant()))
+            query = query.Where(f => EF.Functions.Like(f.Name.ToLower(), $"%{dto.Name}%"));
 
         if (!string.IsNullOrWhiteSpace(dto.Categoria))
             query = query.Where(p => EF.Functions.Like(p.Categoria.Name, $"%{dto.Categoria}%"));
@@ -39,7 +39,7 @@ public class FunkoRepository(AppDbContext db) : IFunkoRepository
         if (dto.StockMin.HasValue)
             query = query.Where(p => p.Stock >= dto.StockMin.Value);
 
-        var totalCount = await query.CountAsync();
+        var totalCount = await query.CountAsync(cancellationToken);
         query = ApplySorting(query, dto.SortBy, dto.Direction);
         
         var size = Math.Clamp(dto.Size, 1, 100);
@@ -71,7 +71,7 @@ public class FunkoRepository(AppDbContext db) : IFunkoRepository
             Imagen = newFunko.Imagen,
             CreateAt = DateTime.UtcNow
         };
-        await db.Funkos.AddAsync(funko);
+        await db.Funkos.AddAsync(funko, cancellationToken);
         await db.SaveChangesAsync(cancellationToken);
         return funko;
     }

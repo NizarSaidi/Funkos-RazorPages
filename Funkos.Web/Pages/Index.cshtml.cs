@@ -51,6 +51,7 @@ public class IndexModel(IFunkoService funkoService, ICategoriaService categoriaS
         
         // Ejecutar búsqueda paginada con el DTO
         var funkosResult = await funkoService.FindAllPagedAsync(Filtro, cancellationToken);
+        
         if (funkosResult.IsSuccess)
         {
             // Ajust3 de los nombres
@@ -61,6 +62,10 @@ public class IndexModel(IFunkoService funkoService, ICategoriaService categoriaS
         else
         {
             ModelState.AddModelError(string.Empty, funkosResult.Error.Message);
+        }
+        if (!string.IsNullOrWhiteSpace(Filtro.Name))
+        {
+            Filtro.Name = Filtro.Name.Trim();
         }
     }
 

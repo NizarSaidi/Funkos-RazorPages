@@ -5,7 +5,7 @@ namespace Funkos.Sharedd.Dtos.Funkos;
 public record FunkoFilterDto
 {
     [StringLength(100, MinimumLength = 1, ErrorMessage = "El nombre del Funko no puede superar los 100 caracteres y debe ser superior a 1")]
-    public string? Name { get; init; } 
+    public string? Name { get; set; } 
     
     [Range(1, 10000, ErrorMessage = "El precio maximo debe ser mayor a 0 con limite de 10000 €")]
     public decimal? PrecioMax  { get; init; } 
