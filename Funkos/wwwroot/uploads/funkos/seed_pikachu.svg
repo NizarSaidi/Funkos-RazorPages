@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fef9c3"/><stop offset="1" stop-color="#eab308"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" rx="24" fill="url(#bg)"/>
+  <!-- peana -->
+  <ellipse cx="200" cy="340" rx="90" ry="14" fill="#000" opacity=".25"/>
+  <!-- cuerpo -->
+  <rect x="140" y="230" width="120" height="105" rx="28" fill="#fde047"/>
+  <rect x="140" y="290" width="120" height="14" fill="#ef4444"/>
+  <rect x="112" y="240" width="30" height="70" rx="15" fill="#fde047"/>
+  <rect x="258" y="240" width="30" height="70" rx="15" fill="#fde047"/>
+  <!-- cabeza -->
+  <rect x="95" y="60" width="210" height="180" rx="70" fill="#facc15"/>
+  <!-- pelo / casco -->
+  <path d="M95 140 Q95 50 200 48 Q305 50 305 140 Q290 95 200 92 Q110 95 95 140 Z" fill="#facc15"/>
+  <!-- ojos -->
+  <ellipse cx="160" cy="165" rx="17" ry="20" fill="#111"/>
+  <ellipse cx="240" cy="165" rx="17" ry="20" fill="#111"/>
+  <circle cx="166" cy="158" r="5" fill="#fff"/>
+  <circle cx="246" cy="158" r="5" fill="#fff"/>
+  <!-- nombre -->
+  <rect x="60" y="360" width="280" height="30" rx="15" fill="#fff" opacity=".9"/>
+  <text x="200" y="381" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#222">Pikachu</text>
+</svg>
