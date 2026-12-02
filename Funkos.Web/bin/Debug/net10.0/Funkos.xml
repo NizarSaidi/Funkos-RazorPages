@@ -226,6 +226,25 @@
         <member name="P:Funkos.idGenerators.YouTubeIdValueGenerator.GeneratesTemporaryValues">
             <summary>Los identificadores son valores definitivos, no temporales.</summary>
         </member>
+        <member name="T:Funkos.Infrastructure.Data.DataSeeder">
+            <summary>
+            Datos semilla para desarrollo: proveedores (MongoDB), categorías y Funkos (PostgreSQL).
+            Los ids NO se escriben a mano: los de categoría los genera el YouTubeIdValueGenerator de EF Core
+            y los de proveedor los genera MongoDB al insertar.
+            Solo inserta si la tabla/colección está vacía, así que se puede ejecutar en cada arranque
+            sin duplicar datos.
+            </summary>
+        </member>
+        <member name="M:Funkos.Infrastructure.Data.DataSeeder.SeedAsync(System.IServiceProvider)">
+            <summary>
+            Inserta los datos semilla. Se llama desde Program.cs solo en Development.
+            </summary>
+        </member>
+        <member name="M:Funkos.Infrastructure.Data.DataSeeder.SeedProveedoresAsync(Funkos.Mongo.MongoDbContext,Microsoft.Extensions.Logging.ILogger)">
+            <summary>
+            Inserta 2 proveedores si la colección está vacía y devuelve los ids de los proveedores que hay.
+            </summary>
+        </member>
         <member name="T:Funkos.Infrastructure.Json.AppJsonContext">
             <summary>
             Contexto de serialización JSON con source-gen para AOT/trimming.
@@ -646,6 +665,24 @@
             <inheritdoc />
         </member>
         <member name="M:Funkos.Migrations.AddVersion.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="T:Funkos.Migrations.QuitarIdentity">
+            <summary>
+            Migración vacía a propósito.
+            El snapshot (AppDbContextModelSnapshot) incluía las tablas de Identity (users, roles...),
+            pero ninguna migración anterior llegó a crearlas y AppDbContext ya no las usa.
+            Esta migración solo sirve para que el snapshot vuelva a coincidir con el modelo;
+            no hay nada que borrar ni crear en la base de datos.
+            </summary>
+        </member>
+        <member name="M:Funkos.Migrations.QuitarIdentity.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:Funkos.Migrations.QuitarIdentity.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:Funkos.Migrations.QuitarIdentity.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
             <inheritdoc />
         </member>
         <member name="M:Funkos.RealTime.Notificaciones.NotificacionesHub.SendMessage(System.String,System.String)">

@@ -5,6 +5,12 @@ using Funkos.Middleware;
 using Funkos.RealTime.Notificaciones;
 using Serilog;
 
+// Cultura invariante: el model binding de [FromForm] usa la cultura actual para leer números.
+// Con es-ES, "12.99" se leía como 1299 (el punto es separador de miles en español).
+// En una API los números siempre viajan con punto, así que usamos InvariantCulture.
+System.Globalization.CultureInfo.DefaultThreadCurrentCulture = System.Globalization.CultureInfo.InvariantCulture;
+System.Globalization.CultureInfo.DefaultThreadCurrentUICulture = System.Globalization.CultureInfo.InvariantCulture;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // appsettings.json + appsettings.{Environment}.json + variables de entorno
@@ -78,6 +84,12 @@ builder.Host.UseSerilog(); // <- Aquí conectas Serilog con el sistema de ILogge
 // ============================================================================
 
 var app = builder.Build();
+
+// Datos semilla (solo en desarrollo): categorías, Funkos y proveedores de ejemplo
+if (app.Environment.IsDevelopment())
+{
+    await Funkos.Infrastructure.Data.DataSeeder.SeedAsync(app.Services);
+}
 
 app.UseCors("ClientesDev");
 

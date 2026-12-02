@@ -71,7 +71,12 @@ public class IndexModel(IFunkoService funkoService, ICategoriaService categoriaS
 
     public async Task<IActionResult> OnPostDeleteAsync(int id, CancellationToken cancellationToken)
     {
-        await funkoService.DeleteAsync(id, cancellationToken);
+        var result = await funkoService.DeleteAsync(id, cancellationToken);
+        if (result.IsFailure)
+        {
+            // TempData sobrevive a UNA redirección: así el Index puede mostrar el error tras el redirect
+            TempData["Error"] = $"No se pudo eliminar el Funko {id}: {result.Error.Message}";
+        }
 
         // Preserva los filtros actuales al redirigir tras borrar
         return RedirectToPage("./Index", new

@@ -18,7 +18,7 @@ public record FunkoCreateDto
     public required string CategoriaId { get; set; }
     
     [RegularExpression(@"^[0-9a-fA-F]{24}$", ErrorMessage =  "Formato invalido de ID")]
-    public required string ProveedorId { get; set; }
+    public string ProveedorId { get; set; }
     
     public required int Stock { get; set; }
     

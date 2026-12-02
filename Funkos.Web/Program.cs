@@ -1,6 +1,18 @@
 using Funkos.Service;
 using Funkos.Service.Categoria;
+using System.Globalization;
 using Funkos.Web.Service;
+
+// Cultura de la web: español (moneda €, fechas...) pero con PUNTO decimal.
+// Motivo: los <input type="number"> del navegador siempre envían "12.99", y el model binding
+// lee los números con la cultura actual. Con es-ES normal, "12.99" se convertía en 1299.
+var cultura = (CultureInfo)CultureInfo.GetCultureInfo("es-ES").Clone();
+cultura.NumberFormat.NumberDecimalSeparator = ".";
+cultura.NumberFormat.NumberGroupSeparator = "";
+cultura.NumberFormat.CurrencyDecimalSeparator = ".";
+cultura.NumberFormat.CurrencyGroupSeparator = "";
+CultureInfo.DefaultThreadCurrentCulture = cultura;
+CultureInfo.DefaultThreadCurrentUICulture = cultura;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -18,6 +30,12 @@ builder.Services.AddHttpClient<IFunkoService, FunkoApiService>(client =>
 });
 
 builder.Services.AddHttpClient<ICategoriaService, CategoriaHttpClientService>(client =>
+{
+    client.BaseAddress = new Uri(baseUrl);
+});
+
+// Proveedores: solo se usa para el desplegable de Nuevo y Editar
+builder.Services.AddHttpClient<ProveedorApiService>(client =>
 {
     client.BaseAddress = new Uri(baseUrl);
 });

@@ -17,7 +17,7 @@ namespace Funkos.Controller;
 public class ProveedorController(IProveedorService service) : ControllerBase
 {
     [HttpGet]
-    [Authorize(Policy = "RequireAdmin")]
+    // [Authorize(Policy = "RequireAdmin")] // TEMPORAL: quitado para que Funkos.Web cargue el desplegable de proveedores (sin login). Volver a poner antes de entregar.
     [SwaggerOperation(
         Summary = "Obtener todos los proveedores",
         Description = "Devuelve una lista de proveedores",

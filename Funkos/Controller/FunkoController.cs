@@ -42,7 +42,7 @@ public class FunkoController(IFunkoService service, ILogger<FunkoController> _lo
     }
 
     [HttpGet("{id:long}")]
-    [Authorize(Policy = "RequireAdmin")]
+    // [Authorize(Policy = "RequireAdmin")] // TEMPORAL: quitado para probar desde Funkos.Web (sin login). Volver a poner antes de entregar.
     [SwaggerOperation(
         Summary = "Obtener un único funko",
         Description = "Devuelve los datos de un funko",
@@ -66,7 +66,7 @@ public class FunkoController(IFunkoService service, ILogger<FunkoController> _lo
     }
 
     [HttpPost]
-    [Authorize(Policy = "RequireAdmin")]
+    // [Authorize(Policy = "RequireAdmin")] // TEMPORAL: quitado para probar desde Funkos.Web (sin login). Volver a poner antes de entregar.
     [SwaggerOperation(
         Summary = "Creación de un funko",
         Description = "Devuelve los datos del funko creado",
@@ -98,7 +98,7 @@ public class FunkoController(IFunkoService service, ILogger<FunkoController> _lo
     }
 
     [HttpPut("{id:long}")]
-    [Authorize(Policy = "RequireAdmin")]
+    // [Authorize(Policy = "RequireAdmin")] // TEMPORAL: quitado para probar desde Funkos.Web (sin login). Volver a poner antes de entregar.
     [SwaggerOperation(
         Summary = "Actualización de un funko",
         Description = "Devuelve los datos del funko actualizado",
@@ -126,7 +126,7 @@ public class FunkoController(IFunkoService service, ILogger<FunkoController> _lo
     }
 
     [HttpDelete("{id:long}")]
-    [Authorize(Policy = "RequireAdmin")]
+    // [Authorize(Policy = "RequireAdmin")] // TEMPORAL: quitado para probar desde Funkos.Web (sin login). Volver a poner antes de entregar.
     [SwaggerOperation(
         Summary = "Eliminación de un funko",
         Description = "Devuelve respuesta vacia",
