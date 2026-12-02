@@ -2,6 +2,11 @@
 
     <ItemGroup>
       <ProjectReference Include="..\Funkos.Sharedd\Funkos.Sharedd.csproj" />
+      <ProjectReference Include="..\Funkos\Funkos.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <PackageReference Include="CSharpFunctionalExtensions" Version="3.7.0" />
     </ItemGroup>
 
     <PropertyGroup>

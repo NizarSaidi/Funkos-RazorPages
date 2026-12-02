@@ -1,9 +1,9 @@
 using FluentAssertions;
 using Funkos.Cache;
-using Funkos.Dto.Categoria;
 using Funkos.Errors;
 using Funkos.Service.Categoria;
 using Funkos.Service.Decorator;
+using Funkos.Sharedd.Dtos.Categorias;
 using Microsoft.Extensions.Logging;
 using Moq;
 

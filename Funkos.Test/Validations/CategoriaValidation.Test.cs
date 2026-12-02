@@ -1,7 +1,7 @@
 ﻿using FluentAssertions;
 using FluentValidation;
-using Funkos.Dto.Categoria;
 using Funkos.Repositories.Categoria;
+using Funkos.Sharedd.Dtos.Categorias;
 using Funkos.Validations;
 using Moq;
 

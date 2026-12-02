@@ -2,6 +2,7 @@
 using Funkos.Errors;
 using Funkos.Exceptions;
 using Funkos.Infrastructure.Storage;
+using Funkos.Sharedd.Error;
 using Microsoft.Extensions.Options;
 using IOPath = System.IO.Path;
 namespace Funkos.Service.Storage;

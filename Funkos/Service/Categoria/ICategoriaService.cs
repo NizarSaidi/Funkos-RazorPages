@@ -1,6 +1,6 @@
 ﻿using CSharpFunctionalExtensions;
-using Funkos.Dto.Categoria;
 using Funkos.Errors;
+using Funkos.Sharedd.Dtos.Categorias;
 
 namespace Funkos.Service.Categoria;
 

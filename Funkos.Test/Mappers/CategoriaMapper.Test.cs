@@ -1,7 +1,7 @@
 ﻿using FluentAssertions;
-using Funkos.Dto.Categoria;
 using Funkos.Mappers;
 using Funkos.Models;
+using Funkos.Sharedd.Dtos.Categorias;
 
 namespace Funkos.Test.Mappers;
 

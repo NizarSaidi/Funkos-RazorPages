@@ -1,8 +1,8 @@
-﻿using Funkos.Dto.Categoria;
-using Funkos.EjemplosSwagger.CategoriaSwagger;
+﻿using Funkos.EjemplosSwagger.CategoriaSwagger;
 using Funkos.Errors;
 using Funkos.Helper;
 using Funkos.Service.Categoria;
+using Funkos.Sharedd.Dtos.Categorias;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
