@@ -1,10 +1,10 @@
 ﻿using FluentAssertions;
 using FluentValidation;
 using FluentValidation.Results;
-using Funkos.Dto.Categoria;
 using Funkos.Models;
 using Funkos.Repositories.Categoria;
 using Funkos.Service.Categoria;
+using Funkos.Sharedd.Dtos.Categorias;
 using Microsoft.Extensions.Logging;
 using Moq;
 

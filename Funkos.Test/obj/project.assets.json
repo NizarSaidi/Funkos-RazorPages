@@ -3603,7 +3603,8 @@
         "type": "project",
         "framework": ".NETCoreApp,Version=v10.0",
         "dependencies": {
-          "Microsoft.AspNetCore.Http.Features": "5.0.17"
+          "Microsoft.AspNetCore.Http.Features": "5.0.17",
+          "MongoDB.Bson": "3.13.0"
         },
         "compile": {
           "bin/placeholder/Funkos.Sharedd.dll": {}

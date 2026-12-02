@@ -1,9 +1,10 @@
 ﻿using CSharpFunctionalExtensions;
 using FluentValidation;
-using Funkos.Dto.Categoria;
 using Funkos.Errors;
 using Funkos.Mappers;
 using Funkos.Repositories.Categoria;
+using Funkos.Sharedd.Dtos.Categorias;
+using Funkos.Sharedd.Error;
 using Microsoft.EntityFrameworkCore;
 using Categoriaa = Funkos.Models.Categoria;
 

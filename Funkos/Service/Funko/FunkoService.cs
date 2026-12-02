@@ -9,6 +9,7 @@ using Funkos.Repositories;
 using Funkos.Service.Storage;
 using Funkos.Sharedd.Dtos.Common;
 using Funkos.Sharedd.Dtos.Funkos;
+using Funkos.Sharedd.Error;
 using IOPath = System.IO.Path;
 using Microsoft.AspNetCore.SignalR;
 using Microsoft.EntityFrameworkCore;

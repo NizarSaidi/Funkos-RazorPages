@@ -12,6 +12,7 @@
           "Asp.Versioning.Mvc.ApiExplorer": "10.2.1",
           "CSharpFunctionalExtensions": "3.7.0",
           "FluentValidation.AspNetCore": "11.3.1",
+          "Funkos.Sharedd": "1.0.0",
           "GreenDonut": "16.7.5",
           "HotChocolate.AspNetCore": "16.7.5",
           "HotChocolate.AspNetCore.Authorization": "16.7.5",
@@ -1785,6 +1786,14 @@
             "fileVersion": "0.7.3.0"
           }
         }
+      },
+      "Funkos.Sharedd/1.0.0": {
+        "runtime": {
+          "Funkos.Sharedd.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
       }
     }
   },
@@ -2752,6 +2761,11 @@
       "sha512": "sha512-U9Ix4l4cl58Kzz1rJzj5hoVTjmbx1qGMwzAcbv1j/d3NzrFaESIurQyg+ow4mivCgkE3S413y+U9k4WdnEIkRA==",
       "path": "zstdsharp.port/0.7.3",
       "hashPath": "zstdsharp.port.0.7.3.nupkg.sha512"
+    },
+    "Funkos.Sharedd/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
     }
   }
 }

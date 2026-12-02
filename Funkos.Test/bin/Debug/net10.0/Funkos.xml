@@ -120,33 +120,6 @@
             <typeparam name="T">tipo de dato a recuperar</typeparam>
             <returns>Devuelve dato almacenado o nada si se a enviado</returns>
         </member>
-        <member name="T:Funkos.Controller.AuthIdentityController">
-            <summary>
-            Controller de autenticacion usando ASP.NET Core Identity.
-            Gestiona el registro de usuarios, inicio de sesión (generación de tokens JWT) y obtención del perfil actual.
-            </summary>
-        </member>
-        <member name="M:Funkos.Controller.AuthIdentityController.#ctor(Microsoft.AspNetCore.Identity.UserManager{Funkos.Models.User},Microsoft.AspNetCore.Identity.SignInManager{Funkos.Models.User},Microsoft.Extensions.Configuration.IConfiguration,Microsoft.Extensions.Logging.ILogger{Funkos.Controller.AuthIdentityController})">
-            <summary>
-            Controller de autenticacion usando ASP.NET Core Identity.
-            Gestiona el registro de usuarios, inicio de sesión (generación de tokens JWT) y obtención del perfil actual.
-            </summary>
-        </member>
-        <member name="M:Funkos.Controller.AuthIdentityController.Signup(Funkos.Dto.Auth.AuthCreateDtoRequest)">
-            <summary>
-            Registra un usuario nuevo con Identity.
-            </summary>
-        </member>
-        <member name="M:Funkos.Controller.AuthIdentityController.Login(Funkos.Dto.Auth.LoginRequest)">
-            <summary>
-            Inicia sesion verificando las credenciales y genera un Token JWT para autenticar futuras peticiones.
-            </summary>
-        </member>
-        <member name="M:Funkos.Controller.AuthIdentityController.GetCurrentUser">
-            <summary>
-            Devuelve el usuario autenticado actual.
-            </summary>
-        </member>
         <member name="M:Funkos.Controller.CategoriaController.GetAllAsync(System.Threading.CancellationToken)">
             <summary>
             Obtener todos las categorias
@@ -165,99 +138,6 @@
             DTO para el inicio de sesión de usuarios.
             Credenciales necesarias para obtener token JWT.
             </summary>
-        </member>
-        <member name="P:Funkos.Dto.Common.PagedResult`1.Items">
-            <summary>
-            Colección de Elementos de la página solicitada según los parámetros de paginación.
-            </summary>
-            <remarks>
-            Propiedad == NUNCA  null --> Si no hay elementos, devuelve una colección vacía.
-            Nº elementos coincide con PageSize (excepto en la última página).
-            </remarks>
-        </member>
-        <member name="P:Funkos.Dto.Common.PagedResult`1.TotalCount">
-            <summary>
-            Cantidad total de registros que coinciden con los filtros aplicados, sin considerar la paginación.
-            </summary>
-            <remarks>
-            Utilizado para:
-            - Calcular número total de páginas
-            - Mostrar información del tipo "Mostrando 1-20 de 150 elementos"
-            - Determinar si hay más datos disponibles
-            </remarks>
-        </member>
-        <member name="P:Funkos.Dto.Common.PagedResult`1.Page">
-            <summary>
-            Nº de la página devuelta, comenzando desde 1 (primera página de los resultados)
-            </summary>
-            <remarks>
-            Comportamiento según valor:
-            - Page = 1: Primera página (siempre tiene HasPreviousPage = false)
-            - Page > 1: Páginas intermedias o finales
-            - Page > TotalPages: Devuelve página vacía
-            </remarks>
-        </member>
-        <member name="P:Funkos.Dto.Common.PagedResult`1.PageSize">
-             <summary>
-             Número máximo de elementos que hay en una página. (Configurable por el cliente según sus necesidades)
-             </summary>
-             <remarks>
-             Valores típicos:
-             - 10: Vistas detalladas con mucha información
-             - 20: Balance entre información y rendimiento
-             - 50-100: Listados densos o exports
-            
-             Límites recomendados:
-             - Mínimo: 1 elemento
-             - Máximo: 100 elementos (para evitar problemas de rendimiento)
-             </remarks>
-        </member>
-        <member name="P:Funkos.Dto.Common.PagedResult`1.TotalPages">
-            <summary>
-            Número total de páginas que existen para los resultados ==> Techo de TotalCount / PageSize.
-            </summary>
-            <remarks>
-            Fórmula: Math.Ceiling(TotalCount / PageSize)
-            Math.Ceiling ==> Redondear numero hacia arriva
-            Casos especiales:
-            - PageSize = 0: Retorna 0 para evitar división por cero
-            - TotalCount = 0: Retorna 0 (no hay páginas)
-            </remarks>
-            <example>
-            TotalCount = 150, PageSize = 20 → 150/20 = 7.5 ceil(7.5) = 8 ==> TotalPages = 8
-            </example>
-        </member>
-        <member name="P:Funkos.Dto.Common.PagedResult`1.HasNextPage">
-            <summary>
-            Indica SI hay una página siguiente.
-            True cuando Page es menor que TotalPages.
-            </summary>
-            <remarks>
-            Uso típico en UI:
-            - Habilitar botón "Siguiente" cuando HasNextPage = true
-            - Deshabilitar cuando HasNextPage = false
-            - Mostrar indicador visual "Página X de Y"
-            </remarks>
-            <example>
-            Page = 2, TotalPages = 8 → HasNextPage = true
-            Page = 8, TotalPages = 8 → HasNextPage = false
-            </example>
-        </member>
-        <member name="P:Funkos.Dto.Common.PagedResult`1.HasPreviousPage">
-            <summary>
-            Indica si hay una página anterior.
-            True cuando Page es mayor que 1.
-            </summary>
-            <remarks>
-            Uso típico en UI:
-            - Habilitar botón "Anterior" cuando HasPreviousPage = true
-            - Deshabilitar cuando HasPreviousPage = false
-            - Ocultar completamente el botón en primera página
-            </remarks>
-            <example>
-            Page = 1, TotalPages = 8 → HasPreviousPage = false
-            Page = 2, TotalPages = 8 → HasPreviousPage = true
-            </example>
         </member>
         <member name="M:Funkos.GraphQL.Mutations.TiendaMutation.CrearProducto(Funkos.GraphQL.Inputs.CreateFunkoInput,Funkos.Service.IFunkoService,HotChocolate.Subscriptions.ITopicEventSender,System.Threading.CancellationToken)">
             <summary>
@@ -325,60 +205,10 @@
             Notifica cuando se elimina un funko
             </summary>
         </member>
-        <member name="F:Funkos.idGenerators.IdYoutube.Chars">
-            <summary>Alfabeto Base64url: 26 mayúsculas, 26 minúsculas, 10 dígitos, `-` y `_`.</summary>
-        </member>
-        <member name="F:Funkos.idGenerators.IdYoutube.Longitud">
-            <summary>Longitud fija de todos los identificadores generados.</summary>
-        </member>
-        <member name="F:Funkos.idGenerators.IdYoutube.Patron">
-            <summary>Expresión regular que valida un identificador de esta familia.</summary>
-        </member>
-        <member name="F:Funkos.idGenerators.IdYoutube.PatronTexto">
-            <summary>Texto de la expresión regular, para usarlo en atributos de validación.</summary>
-        </member>
-        <member name="F:Funkos.idGenerators.IdYoutube.MensajeFormato">
-            <summary>Mensaje de error único para cualquier intento de asignar un código con formato inválido.</summary>
-        </member>
-        <member name="M:Funkos.idGenerators.IdYoutube.Next">
-            <summary>
-            Genera un identificador aleatorio de 11 caracteres.
-            <see cref="P:System.Random.Shared"/> es thread-safe y evita crear un generador por llamada.
-            </summary>
-            <returns>Cadena de 11 caracteres Base64url.</returns>
-        </member>
-        <member name="M:Funkos.idGenerators.IdYoutube.EsValido(System.String)">
-            <summary>
-            Indica si un valor tiene la forma válida de estos identificadores.
-            </summary>
-            <param name="codigo">Valor a comprobar (puede ser null).</param>
-            <returns>True si mide 11 caracteres y todos pertenecen al alfabeto.</returns>
-        </member>
-        <member name="T:Funkos.idGenerators.IdYoutubeAttribute">
-             <summary>
-             Atributo de validación para propiedades que contienen un identificador estilo YouTube.
-             Se aplica a los DTO de petición.
-            
-             Que el identificador exista ya en base de datos es una comprobación distinta y pertenece
-             al servicio (devuelve conflicto, no error de validación).
-            
-             La regla de formato vive una sola vez en <see cref="T:Funkos.idGenerators.IdYoutube"/>; este atributo y la
-             regla FluentValidation equivalente delegan en ella para que no puedan divergir.
-             </summary>
-        </member>
-        <member name="M:Funkos.idGenerators.IdYoutubeAttribute.IsValid(System.Object,System.ComponentModel.DataAnnotations.ValidationContext)">
-            <summary>
-            Comprueba que el valor sea un identificador válido o que esté vacío.
-            Un valor nulo o vacío es aceptado porque el identificador puede generarse en el servidor.
-            </summary>
-            <param name="value">Valor de la propiedad.</param>
-            <param name="context">Contexto de validación del modelo.</param>
-            <returns>Éxito si el valor es nulo, vacío o tiene el formato correcto.</returns>
-        </member>
         <member name="T:Funkos.idGenerators.YouTubeIdValueGenerator">
              <summary>
              Generador de identificadores estilo YouTube para claves primarias de tipo <c>string</c>
-             en Entity Framework Core. Delega en <see cref="T:Funkos.idGenerators.IdYoutube"/>.
+             en Entity Framework Core. Delega en <see cref="T:Funkos.Sharedd.Validators.idGenerator.IdYoutube"/>.
             
              EF Core solo invoca un generador cuando la propiedad llega con el valor por defecto de
              su tipo; para <c>string</c> ese centinela es <c>null</c>. Si la propiedad llega
@@ -456,36 +286,6 @@
             Defines the source generated JSON serialization contract metadata for a given type.
             </summary>
         </member>
-        <member name="P:Funkos.Infrastructure.Json.AppJsonContext.PagedResultFunkosDtoResponse">
-            <summary>
-            Defines the source generated JSON serialization contract metadata for a given type.
-            </summary>
-        </member>
-        <member name="P:Funkos.Infrastructure.Json.AppJsonContext.FunkoCreateDto">
-            <summary>
-            Defines the source generated JSON serialization contract metadata for a given type.
-            </summary>
-        </member>
-        <member name="P:Funkos.Infrastructure.Json.AppJsonContext.FunkoFilterDto">
-            <summary>
-            Defines the source generated JSON serialization contract metadata for a given type.
-            </summary>
-        </member>
-        <member name="P:Funkos.Infrastructure.Json.AppJsonContext.FunkoParaCategoriaDto">
-            <summary>
-            Defines the source generated JSON serialization contract metadata for a given type.
-            </summary>
-        </member>
-        <member name="P:Funkos.Infrastructure.Json.AppJsonContext.FunkosDtoResponse">
-            <summary>
-            Defines the source generated JSON serialization contract metadata for a given type.
-            </summary>
-        </member>
-        <member name="P:Funkos.Infrastructure.Json.AppJsonContext.FunkoUpdateDto">
-            <summary>
-            Defines the source generated JSON serialization contract metadata for a given type.
-            </summary>
-        </member>
         <member name="P:Funkos.Infrastructure.Json.AppJsonContext.ProveedorCreateDto">
             <summary>
             Defines the source generated JSON serialization contract metadata for a given type.
@@ -516,7 +316,32 @@
             Defines the source generated JSON serialization contract metadata for a given type.
             </summary>
         </member>
-        <member name="P:Funkos.Infrastructure.Json.AppJsonContext.Role">
+        <member name="P:Funkos.Infrastructure.Json.AppJsonContext.PagedResultFunkosDtoResponse">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:Funkos.Infrastructure.Json.AppJsonContext.FunkoCreateDto">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:Funkos.Infrastructure.Json.AppJsonContext.FunkoFilterDto">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:Funkos.Infrastructure.Json.AppJsonContext.FunkoParaCategoriaDto">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:Funkos.Infrastructure.Json.AppJsonContext.FunkosDtoResponse">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:Funkos.Infrastructure.Json.AppJsonContext.FunkoUpdateDto">
             <summary>
             Defines the source generated JSON serialization contract metadata for a given type.
             </summary>
@@ -541,17 +366,12 @@
             Defines the source generated JSON serialization contract metadata for a given type.
             </summary>
         </member>
-        <member name="P:Funkos.Infrastructure.Json.AppJsonContext.ICollectionFunkoParaCategoriaDto">
-            <summary>
-            Defines the source generated JSON serialization contract metadata for a given type.
-            </summary>
-        </member>
         <member name="P:Funkos.Infrastructure.Json.AppJsonContext.ICollectionFunko">
             <summary>
             Defines the source generated JSON serialization contract metadata for a given type.
             </summary>
         </member>
-        <member name="P:Funkos.Infrastructure.Json.AppJsonContext.IEnumerableFunkosDtoResponse">
+        <member name="P:Funkos.Infrastructure.Json.AppJsonContext.ICollectionFunkoParaCategoriaDto">
             <summary>
             Defines the source generated JSON serialization contract metadata for a given type.
             </summary>
@@ -562,6 +382,11 @@
             </summary>
         </member>
         <member name="P:Funkos.Infrastructure.Json.AppJsonContext.IEnumerableFunko">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:Funkos.Infrastructure.Json.AppJsonContext.IEnumerableFunkosDtoResponse">
             <summary>
             Defines the source generated JSON serialization contract metadata for a given type.
             </summary>
@@ -823,23 +648,6 @@
         <member name="M:Funkos.Migrations.AddVersion.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
             <inheritdoc />
         </member>
-        <member name="T:Funkos.Migrations.AddAutorizeAndAutentication">
-            <inheritdoc />
-        </member>
-        <member name="M:Funkos.Migrations.AddAutorizeAndAutentication.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
-            <inheritdoc />
-        </member>
-        <member name="M:Funkos.Migrations.AddAutorizeAndAutentication.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
-            <inheritdoc />
-        </member>
-        <member name="M:Funkos.Migrations.AddAutorizeAndAutentication.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
-            <inheritdoc />
-        </member>
-        <member name="T:Funkos.Models.Role">
-            <summary>
-            Rol personalizado con descripcion.
-            </summary>
-        </member>
         <member name="M:Funkos.RealTime.Notificaciones.NotificacionesHub.SendMessage(System.String,System.String)">
             <summary>
             El cliente llama a este metodo para enviar un mensaje a todos los conectados.
@@ -901,7 +709,7 @@
             <param name="cancellationToken"></param>
             <returns></returns>
         </member>
-        <member name="M:Funkos.Service.FunkoService.AplicarPatch(Funkos.Models.Funko,Funkos.Dto.FunkoPatchDto)">
+        <member name="M:Funkos.Service.FunkoService.AplicarPatch(Funkos.Models.Funko,Funkos.Sharedd.Dtos.Funkos.FunkoPatchDto)">
             <summary>
             Aplica el patch condicional: cada campo solo se toca si el DTO trae valor
             (la semantica de PATCH). Metodo puro sin estado: extraido de

@@ -85,7 +85,7 @@
           "Microsoft.AspNetCore.Http.Connections": "10.0.0.0",
           "Microsoft.AspNetCore.Http": "10.0.0.0",
           "Microsoft.AspNetCore.Http.Extensions": "10.0.0.0",
-          "Microsoft.AspNetCore.Http.Features": "10.0.0.0",
+          "Microsoft.AspNetCore.Http.Features.Reference": "10.0.0.0",
           "Microsoft.AspNetCore.Http.Results": "10.0.0.0",
           "Microsoft.AspNetCore.HttpLogging": "10.0.0.0",
           "Microsoft.AspNetCore.HttpOverrides": "10.0.0.0",
@@ -3037,6 +3037,7 @@
           "Asp.Versioning.Mvc.ApiExplorer": "10.2.1",
           "CSharpFunctionalExtensions": "3.7.0",
           "FluentValidation.AspNetCore": "11.3.1",
+          "Funkos.Sharedd": "1.0.0",
           "GreenDonut": "16.7.5",
           "HotChocolate.AspNetCore": "16.7.5",
           "HotChocolate.AspNetCore.Authorization": "16.7.5",
@@ -3069,6 +3070,20 @@
         },
         "compile": {
           "Funkos.dll": {}
+        }
+      },
+      "Funkos.Sharedd/1.0.0": {
+        "dependencies": {
+          "Microsoft.AspNetCore.Http.Features": "5.0.17"
+        },
+        "runtime": {
+          "Funkos.Sharedd.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        },
+        "compile": {
+          "Funkos.Sharedd.dll": {}
         }
       },
       "Microsoft.AspNetCore.Antiforgery/10.0.0.0": {
@@ -3281,7 +3296,7 @@
         },
         "compileOnly": true
       },
-      "Microsoft.AspNetCore.Http.Features/10.0.0.0": {
+      "Microsoft.AspNetCore.Http.Features.Reference/10.0.0.0": {
         "compile": {
           "Microsoft.AspNetCore.Http.Features.dll": {}
         },
@@ -4808,6 +4823,12 @@
       "coverlet.collector/6.0.4": {
         "compileOnly": true
       },
+      "Microsoft.AspNetCore.Http.Features/5.0.17": {
+        "dependencies": {
+          "Microsoft.Extensions.Primitives": "10.0.15"
+        },
+        "compileOnly": true
+      },
       "Microsoft.EntityFrameworkCore.Analyzers/10.0.15": {
         "compileOnly": true
       },
@@ -6103,6 +6124,11 @@
       "serviceable": false,
       "sha512": ""
     },
+    "Funkos.Sharedd/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
     "Microsoft.AspNetCore.Antiforgery/10.0.0.0": {
       "type": "referenceassembly",
       "serviceable": false,
@@ -6278,7 +6304,7 @@
       "serviceable": false,
       "sha512": ""
     },
-    "Microsoft.AspNetCore.Http.Features/10.0.0.0": {
+    "Microsoft.AspNetCore.Http.Features.Reference/10.0.0.0": {
       "type": "referenceassembly",
       "serviceable": false,
       "sha512": ""
@@ -7554,6 +7580,13 @@
       "sha512": "sha512-lkhqpF8Pu2Y7IiN7OntbsTtdbpR1syMsm2F3IgX6ootA4ffRqWL5jF7XipHuZQTdVuWG/gVAAcf8mjk8Tz0xPg==",
       "path": "coverlet.collector/6.0.4",
       "hashPath": "coverlet.collector.6.0.4.nupkg.sha512"
+    },
+    "Microsoft.AspNetCore.Http.Features/5.0.17": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-3jG2xS+dx8DDCGV/F+STdPTg89lX3ao3dF/VEPvJaz3wzBIjuadipTtYNEXDIVuOPZwb6jdmhrX9jkzOIBm5cw==",
+      "path": "microsoft.aspnetcore.http.features/5.0.17",
+      "hashPath": "microsoft.aspnetcore.http.features.5.0.17.nupkg.sha512"
     },
     "Microsoft.EntityFrameworkCore.Analyzers/10.0.15": {
       "type": "package",

@@ -1,5 +1,5 @@
-﻿using Funkos.Dto.Categoria;
-using Funkos.Models;
+﻿using Funkos.Models;
+using Funkos.Sharedd.Dtos.Categorias;
 
 namespace Funkos.Mappers;
 

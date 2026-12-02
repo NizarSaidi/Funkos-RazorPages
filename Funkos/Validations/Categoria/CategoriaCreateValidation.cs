@@ -1,7 +1,7 @@
 ﻿using FluentValidation;
-using Funkos.Dto.Categoria;
 using Funkos.Dto.Proveedor;
 using Funkos.Repositories.Categoria;
+using Funkos.Sharedd.Dtos.Categorias;
 
 namespace Funkos.Validations;
 

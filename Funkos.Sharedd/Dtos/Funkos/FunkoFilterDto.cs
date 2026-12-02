@@ -23,11 +23,11 @@ public record FunkoFilterDto
 
     [Required (ErrorMessage =  "El número de pagina es obligatorio")]
     [Range(0, int.MaxValue, ErrorMessage = "La página no puede ser negativa")]
-    public int Page { get; init; } = 0;
+    public int Page { get; set; } = 0;
 
     [Required (ErrorMessage =  "El número de elementos en la pagina es obligatorio")]
     [Range(1, 100, ErrorMessage = "El tamaño de página debe estar entre 1 y 100")]
-    public int Size { get; init; } = 10;
+    public int Size { get; set; } = 10;
     
     // <summary>
     // Campo para ordenar resultados.

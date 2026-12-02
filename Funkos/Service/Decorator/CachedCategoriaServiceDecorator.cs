@@ -1,8 +1,8 @@
 ﻿using CSharpFunctionalExtensions;
 using Funkos.Cache;
-using Funkos.Dto.Categoria;
 using Funkos.Errors;
 using Funkos.Service.Categoria;
+using Funkos.Sharedd.Dtos.Categorias;
 
 namespace Funkos.Service.Decorator;
 

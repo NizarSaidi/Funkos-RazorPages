@@ -1,8 +1,8 @@
 ﻿using System.Text.Json.Serialization;
 using Funkos.Dto.Auth;
-using Funkos.Dto.Categoria;
 using Funkos.Dto.Proveedor;
 using Funkos.Models;
+using Funkos.Sharedd.Dtos.Categorias;
 using Funkos.Sharedd.Dtos.Common;
 using Funkos.Sharedd.Dtos.Funkos;
 

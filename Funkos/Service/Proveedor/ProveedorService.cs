@@ -7,6 +7,7 @@ using Funkos.RealTime.Notificaciones;
 using Funkos.Repositories;
 using Proveedorr = Funkos.Models.Proveedor;
 using Funkos.Repositories.Proveedor;
+using Funkos.Sharedd.Error;
 using Microsoft.AspNetCore.SignalR;
 using MongoDB.Bson;
 

@@ -1,6 +1,5 @@
 ﻿using FluentAssertions;
 using Funkos.DbContext;
-using Funkos.Dto.Categoria;
 using Funkos.Errors;
 using Funkos.GraphQL.Queries;
 using Funkos.GraphQL.Types;
