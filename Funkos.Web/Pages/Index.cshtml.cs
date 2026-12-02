@@ -1,0 +1,96 @@
+using Funkos.Models;
+using Funkos.Service;
+using Funkos.Service.Categoria;
+using Funkos.Sharedd.Dtos.Funkos;
+using Microsoft.AspNetCore.Mvc;
+using CSharpFunctionalExtensions;
+using Funkos.Sharedd.Dtos.Categorias;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+
+namespace Funkos.Web.Pages;
+
+public class IndexModel(IFunkoService funkoService, ICategoriaService categoriaService) : PageModel
+{
+    /*
+     * En cada página Razor traducimos los GET y POST a los verbos de la API. EJ: aqui en Index, con listado y borrado de funkos:
+        OnGetAsync() llama a apiService.GetAllAsync().
+        OnPostDeleteAsync(id) llama a apiService.DeleteAsync(id) y hace return RedirectToPage();.
+     */
+    
+  // Enlace de parámetros desde la query string (GET)
+    [BindProperty(SupportsGet = true)]
+    public FunkoFilterDto Filtro { get; set; } = new();
+
+    public List<FunkosDtoResponse> Funkos { get; set; } = [];
+    public List<CategoriaDtoResponse> Categorias { get; set; } = [];
+
+    public int TotalCount { get; set; }
+    public int CurrentPage { get; set; }
+    public int PageSize { get; set; }
+    public int TotalPages { get; set; }
+
+    public async Task OnGetAsync(CancellationToken cancellationToken)
+    {
+        // Normalizar valores por defecto en el primer acceso
+        PageSize = Math.Clamp(Filtro.Size <= 0 ? 5 : Filtro.Size, 1, 100);
+        CurrentPage = Math.Max(Filtro.Page, 0);
+
+        Filtro.Size = PageSize;
+        Filtro.Page = CurrentPage;
+
+        // Cargar categorías para los botones de filtro
+        var result = await categoriaService.GetAllAsync(cancellationToken);
+        if (result.IsSuccess)
+        {
+            Categorias = result.Value.ToList();
+        }
+        else
+        {
+            ModelState.AddModelError(string.Empty, result.Error.Message);
+        }
+        
+        // Ejecutar búsqueda paginada con el DTO
+        var funkosResult = await funkoService.FindAllPagedAsync(Filtro, cancellationToken);
+        
+        if (funkosResult.IsSuccess)
+        {
+            // Ajust3 de los nombres
+            Funkos = funkosResult.Value.Items.ToList();
+            TotalCount = funkosResult.Value.TotalCount;
+            TotalPages = TotalCount > 0 ? (int)Math.Ceiling((double)TotalCount / PageSize) : 0;
+        }
+        else
+        {
+            ModelState.AddModelError(string.Empty, funkosResult.Error.Message);
+        }
+        if (!string.IsNullOrWhiteSpace(Filtro.Name))
+        {
+            Filtro.Name = Filtro.Name.Trim();
+        }
+    }
+
+    public async Task<IActionResult> OnPostDeleteAsync(int id, CancellationToken cancellationToken)
+    {
+        var result = await funkoService.DeleteAsync(id, cancellationToken);
+        if (result.IsFailure)
+        {
+            // TempData sobrevive a UNA redirección: así el Index puede mostrar el error tras el redirect
+            TempData["Error"] = $"No se pudo eliminar el Funko {id}: {result.Error.Message}";
+        }
+
+        // Preserva los filtros actuales al redirigir tras borrar
+        return RedirectToPage("./Index", new
+        {
+            Filtro.Name,
+            Filtro.Categoria,
+            Filtro.PrecioMin,
+            Filtro.PrecioMax,
+            Filtro.StockMin,
+            Filtro.IsDeleted,
+            Filtro.SortBy,
+            Filtro.Direction,
+            Filtro.Page,
+            Filtro.Size
+        });
+    }
+}

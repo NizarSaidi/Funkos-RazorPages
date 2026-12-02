@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Funkos.Sharedd/Funkos.Sharedd.csproj" />
+  <Project Path="Funkos.Test/Funkos.Test.csproj" />
+  <Project Path="Funkos.Web/Funkos.Web.csproj" />
+  <Project Path="Funkos/Funkos.csproj" />
+</Solution>

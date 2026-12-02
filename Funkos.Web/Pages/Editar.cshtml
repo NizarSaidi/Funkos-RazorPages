@@ -1,0 +1,82 @@
+@page "/editar"
+@model Funkos.Web.Pages.Editar
+<!-- PAGINA DONDE SE EDITA EL FUNKO -->
+@{
+    ViewData["Title"] = "Editar Funko";
+    var apiBaseUrl = "http://localhost:5175/";
+    var imagenUrl = string.IsNullOrWhiteSpace(Model.ImagenActual)
+        ? $"{apiBaseUrl}uploads/funkos/default.png"
+        : Uri.TryCreate(Model.ImagenActual, UriKind.Absolute, out var abs)
+            ? abs.ToString()
+            : new Uri(new Uri(apiBaseUrl), Model.ImagenActual.TrimStart('/')).ToString();
+}
+
+<div class="container mt-4" style="max-width: 700px;">
+    <h1 class="mb-4">Editar Funko #@Model.Id</h1>
+
+    <!-- enctype multipart: obligatorio para poder enviar el archivo de imagen -->
+    <form method="post" asp-route-id="@Model.Id" enctype="multipart/form-data">
+        <!-- Errores generales (los de la API) -->
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+        <div class="mb-3">
+            <label asp-for="Input.Name" class="form-label"></label>
+            <input asp-for="Input.Name" class="form-control" />
+            <span asp-validation-for="Input.Name" class="text-danger"></span>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label asp-for="Input.Precio" class="form-label"></label>
+                <input asp-for="Input.Precio" type="number" step="0.01" class="form-control" />
+                <span asp-validation-for="Input.Precio" class="text-danger"></span>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label asp-for="Input.Stock" class="form-label"></label>
+                <input asp-for="Input.Stock" class="form-control" />
+                <span asp-validation-for="Input.Stock" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Input.CategoriaId" class="form-label"></label>
+            <select asp-for="Input.CategoriaId"
+                    asp-items="@(new SelectList(Model.Categorias, "IdY", "Name"))"
+                    class="form-select">
+                <option value="">-- Selecciona --</option>
+            </select>
+            <span asp-validation-for="Input.CategoriaId" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Input.ProveedorId" class="form-label"></label>
+            <!-- Sale marcado el proveedor actual del Funko (asp-for lo selecciona solo) -->
+            <select asp-for="Input.ProveedorId"
+                    asp-items="@(new SelectList(Model.Proveedores, "Id", "Name"))"
+                    class="form-select">
+                <option value="">-- Selecciona --</option>
+            </select>
+            <span asp-validation-for="Input.ProveedorId" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label d-block">Imagen actual</label>
+            <img src="@imagenUrl" alt="@Model.Input.Name" style="height: 150px; object-fit: contain;" class="border rounded p-2" />
+        </div>
+
+        <div class="mb-4">
+            <label asp-for="Input.Image" class="form-label"></label>
+            <input asp-for="Input.Image" type="file" accept="image/*" class="form-control" />
+            <div class="form-text">Déjalo vacío para mantener la imagen actual.</div>
+        </div>
+
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-warning">Guardar cambios</button>
+            <a asp-page="./Index" class="btn btn-outline-secondary">Cancelar</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
