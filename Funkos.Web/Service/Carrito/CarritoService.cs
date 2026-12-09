@@ -1,6 +1,6 @@
 using System.Text.Json;
 using Funkos.Sharedd.Dtos.Funkos;
-using Funkos.Web.Pages.Carrito;
+using Funkos.Web.Pages;
 
 namespace Funkos.Web.Service.Carrito;
 

@@ -4,17 +4,17 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
-namespace Funkos.Web.Pages.Carrito;
+namespace Funkos.Web.Pages;
 
 /// <summary>
 /// Página del carrito guardado en sesión con patrón Post-Redirect-Get y TempData.
 /// </summary>
 [Authorize]
-public class IndexModel(ICarritoService carritoService, IFunkoService funkoService) : PageModel
+public class CarritoModel(ICarritoService carritoService, IFunkoService funkoService) : PageModel
 {
     public IReadOnlyList<LineaCarrito> Lineas { get; private set; } = [];
 
-    public void OnGet() => Lineas = carritoService.ObtenerLineas();
+    public void OnGet() => Lineas = (IReadOnlyList<LineaCarrito>)carritoService.ObtenerLineas();
 
     public async Task<IActionResult> OnPostAnadirAsync(long id, CancellationToken cancellationToken)
     {

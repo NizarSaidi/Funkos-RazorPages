@@ -1,5 +1,5 @@
 @page "/carrito"
-@model Funkos.Web.Pages.Carrito.IndexModel
+@model Funkos.Web.Pages.CarritoModel
 @{
     ViewData["Title"] = "Tu carrito";
 }
@@ -44,7 +44,7 @@
                         <td>@linea.Cantidad</td>
                         <td>@linea.Subtotal.ToString("N2") €</td>
                         <td>
-                            <form asp-page="/Carrito/Index"
+                            <form asp-page="/Carrito"
                                   asp-page-handler="Quitar"
                                   asp-route-id="@linea.FunkoId"
                                   method="post"
@@ -71,7 +71,7 @@
         </p>
 
         <div class="d-flex gap-2">
-            <form asp-page="/Carrito/Index" asp-page-handler="Vaciar" method="post" class="d-inline">
+            <form asp-page="/Carrito" asp-page-handler="Vaciar" method="post" class="d-inline">
                 <button type="submit" class="btn btn-danger" data-testid="boton-vaciar">
                     Vaciar carrito
                 </button>
