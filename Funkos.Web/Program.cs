@@ -41,22 +41,22 @@ builder.Services.AddRazorPages(options =>
 builder.Services.AddScoped(sp => new HttpClient { BaseAddress = new Uri("http://localhost:5175/") });
 
 var baseUrl = builder.Configuration["ApiBaseUrl"]
-?? throw new InvalidOperationException("Falta ApiBaseUrl en appsettings.json");
+    ?? throw new InvalidOperationException("Falta ApiBaseUrl en appsettings.json");
 
 builder.Services.AddHttpClient<IFunkoService, FunkoApiService>(client =>
 {
-client.BaseAddress = new Uri(baseUrl);
+    client.BaseAddress = new Uri(baseUrl);
 });
 
 builder.Services.AddHttpClient<ICategoriaService, CategoriaHttpClientService>(client =>
 {
-client.BaseAddress = new Uri(baseUrl);
+    client.BaseAddress = new Uri(baseUrl);
 });
 
 // Proveedores: solo se usa para el desplegable de Nuevo y Editar
 builder.Services.AddHttpClient<ProveedorApiService>(client =>
 {
-client.BaseAddress = new Uri(baseUrl);
+    client.BaseAddress = new Uri(baseUrl);
 });
 
 builder.Services.AddScoped<ICarritoService, CarritoService>();
@@ -89,25 +89,25 @@ builder.Services.AddSession(options =>
 
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme).AddCookie(options =>
 {
-options.LoginPath = "/LogIn"; // sin sesión -> al login (con ?ReturnUrl=...)
-options.LogoutPath = "/LogOut";
-options.AccessDeniedPath = "/AccesoDenegado"; // con sesión pero sin el rol necesario
-options.Cookie.Name = "Funkos.Auth";
-options.Cookie.HttpOnly = true; // JavaScript no puede leer la cookie
-options.Cookie.SameSite = SameSiteMode.Lax;
-options.Cookie.SecurePolicy = builder.Environment.IsDevelopment()
-? CookieSecurePolicy.SameAsRequest // en local se puede usar el perfil http
-: CookieSecurePolicy.Always; // en producción, solo por HTTPS
-options.ExpireTimeSpan = TimeSpan.FromHours(8);
-options.SlidingExpiration = true;
-options.EventsType = typeof(UsuarioCookieEvents);
+    options.LoginPath = "/LogIn"; // sin sesión -> al login (con ?ReturnUrl=...)
+    options.LogoutPath = "/LogOut";
+    options.AccessDeniedPath = "/AccesoDenegado"; // con sesión pero sin el rol necesario
+    options.Cookie.Name = "Funkos.Auth";
+    options.Cookie.HttpOnly = true; // JavaScript no puede leer la cookie
+    options.Cookie.SameSite = SameSiteMode.Lax;
+    options.Cookie.SecurePolicy = builder.Environment.IsDevelopment()
+    ? CookieSecurePolicy.SameAsRequest // en local se puede usar el perfil http
+    : CookieSecurePolicy.Always; // en producción, solo por HTTPS
+    options.ExpireTimeSpan = TimeSpan.FromHours(8);
+    options.SlidingExpiration = true;
+    options.EventsType = typeof(UsuarioCookieEvents);
 });
 
 builder.Services.AddAuthorization(options =>
 {
-options.AddPolicy(Politicas.SoloAdmin, policy => policy
-.RequireAuthenticatedUser()
-.RequireRole(nameof(RolUsuario.Admin)));
+    options.AddPolicy(Politicas.SoloAdmin, policy => policy
+    .RequireAuthenticatedUser()
+    .RequireRole(nameof(RolUsuario.Admin)));
 });
 
 var app = builder.Build();
