@@ -1,0 +1,62 @@
+@page "/eliminar"
+@model Funkos.Web.Pages.Eliminar
+@{
+    ViewData["Title"] = $"Eliminar Funko #{Model.Id}";
+    var apiBaseUrl = "http://localhost:5175/";
+    var imagenUrl = string.IsNullOrWhiteSpace(Model.Funko?.image)
+        ? $"{apiBaseUrl}uploads/funkos/default.png"
+        : Uri.TryCreate(Model.Funko.image, UriKind.Absolute, out var abs)
+            ? abs.ToString()
+            : new Uri(new Uri(apiBaseUrl), Model.Funko.image.TrimStart('/')).ToString();
+}
+
+<div class="container mt-4" style="max-width: 650px;">
+    <h1 class="mb-3 text-danger">Confirmar eliminación</h1>
+
+    @if (Model.Funko is null)
+    {
+        <div class="alert alert-warning">No se encontró el Funko indicado.</div>
+        <a asp-page="./Index" class="btn btn-outline-secondary">Volver al listado</a>
+    }
+    else
+    {
+        <div class="alert alert-warning" role="alert">
+            ¿Seguro que deseas eliminar el Funko <strong>@Model.Funko.Name</strong> (#@Model.Funko.Id)? Esta acción no se puede deshacer.
+        </div>
+
+        <div class="card shadow-sm mb-4">
+            <div class="row g-0">
+                <div class="col-md-4 d-flex align-items-center justify-content-center p-3 bg-light">
+                    <img src="@imagenUrl"
+                         alt="@Model.Funko.Name"
+                         style="max-height: 150px; object-fit: contain;"
+                         class="img-fluid rounded" />
+                </div>
+                <div class="col-md-8">
+                    <div class="card-body">
+                        <dl class="row mb-0">
+                            <dt class="col-sm-4">ID</dt>
+                            <dd class="col-sm-8">#@Model.Funko.Id</dd>
+
+                            <dt class="col-sm-4">Nombre</dt>
+                            <dd class="col-sm-8">@Model.Funko.Name</dd>
+
+                            <dt class="col-sm-4">Precio</dt>
+                            <dd class="col-sm-8">@Model.Funko.Precio.ToString("C")</dd>
+
+                            <dt class="col-sm-4">Stock</dt>
+                            <dd class="col-sm-8">@Model.Funko.Stock unidades</dd>
+                        </dl>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+        <form method="post" asp-route-id="@Model.Id" class="d-flex gap-2">
+            <button type="submit" class="btn btn-danger">Sí, ELIMINAR</button>
+            <a asp-page="./Index" class="btn btn-outline-secondary">Cancelar</a>
+        </form>
+    }
+</div>

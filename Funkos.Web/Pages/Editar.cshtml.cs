@@ -116,36 +116,35 @@ public class Editar(
         else
             ModelState.AddModelError(string.Empty, proveedores.Error.Message);
     }
+}
+/// <summary>
+/// Modelo del formulario. No usamos FunkoUpdateDto directamente porque tiene
+/// [Url] y [MaxLength] sobre un IFormFile, y al subir una imagen la validación fallaría.
+/// </summary>
+public class EditarFunkoInput
+{
+    [Required(ErrorMessage = "El nombre es obligatorio")]
+    [StringLength(100, MinimumLength = 1, ErrorMessage = "Entre 1 y 100 caracteres")]
+    [Display(Name = "Nombre")]
+    public string Name { get; set; } = string.Empty;
 
-    /// <summary>
-    /// Modelo del formulario. No usamos FunkoUpdateDto directamente porque tiene
-    /// [Url] y [MaxLength] sobre un IFormFile, y al subir una imagen la validación fallaría.
-    /// </summary>
-    public class EditarFunkoInput
-    {
-        [Required(ErrorMessage = "El nombre es obligatorio")]
-        [StringLength(100, MinimumLength = 1, ErrorMessage = "Entre 1 y 100 caracteres")]
-        [Display(Name = "Nombre")]
-        public string Name { get; set; } = string.Empty;
+    [Required(ErrorMessage = "El precio es obligatorio")]
+    [Range(1, 10000, ErrorMessage = "El precio debe estar entre 1 y 10000 €")]
+    public decimal Precio { get; set; }
 
-        [Required(ErrorMessage = "El precio es obligatorio")]
-        [Range(1, 10000, ErrorMessage = "El precio debe estar entre 1 y 10000 €")]
-        public decimal Precio { get; set; }
+    [Range(1, int.MaxValue, ErrorMessage = "El stock debe ser mayor que 0")]
+    public int Stock { get; set; }
 
-        [Range(1, int.MaxValue, ErrorMessage = "El stock debe ser mayor que 0")]
-        public int Stock { get; set; }
+    [Required(ErrorMessage = "Selecciona una categoría")]
+    [Display(Name = "Categoría")]
+    public string CategoriaId { get; set; } = string.Empty;
 
-        [Required(ErrorMessage = "Selecciona una categoría")]
-        [Display(Name = "Categoría")]
-        public string CategoriaId { get; set; } = string.Empty;
+    // El valor lo pone el desplegable: el id de MongoDB del proveedor elegido
+    [Required(ErrorMessage = "Selecciona un proveedor")]
+    [Display(Name = "Proveedor")]
+    public string ProveedorId { get; set; } = string.Empty;
 
-        // El valor lo pone el desplegable: el id de MongoDB del proveedor elegido
-        [Required(ErrorMessage = "Selecciona un proveedor")]
-        [Display(Name = "Proveedor")]
-        public string ProveedorId { get; set; } = string.Empty;
-
-        // Opcional: si no se sube nada, la API mantiene la imagen actual
-        [Display(Name = "Nueva imagen")]
-        public IFormFile? Image { get; set; }
-    }
+    // Opcional: si no se sube nada, la API mantiene la imagen actual
+    [Display(Name = "Nueva imagen")]
+    public IFormFile? Image { get; set; }
 }

@@ -1,9 +1,86 @@
-﻿@page "/detalles-funko"
-@model PrivacyModel
-<!-- DETALLES DE UN FUNKO -->
+﻿@page "/detalles"
+@model Funkos.Web.Pages.Detalles
 @{
-    ViewData["Title"] = "Privacy Policy";
+    ViewData["Title"] = $"Detalles - {Model.Funko?.Name ?? "Funko"}";
+    var apiBaseUrl = "http://localhost:5175/";
+    var imagenUrl = string.IsNullOrWhiteSpace(Model.Funko?.image)
+        ? $"{apiBaseUrl}uploads/funkos/default.png"
+        : Uri.TryCreate(Model.Funko.image, UriKind.Absolute, out var abs)
+            ? abs.ToString()
+            : new Uri(new Uri(apiBaseUrl), Model.Funko.image.TrimStart('/')).ToString();
+    var esAdmin = User.IsInRole(Politicas.RolAdmin);
 }
-<h1>@ViewData["Title"]</h1>
 
-<p>Use this page to detail your site's privacy policy.</p>
+<div class="container mt-4" style="max-width: 700px;">
+    @if (Model.Funko is null)
+    {
+        <div class="alert alert-warning">No se encontraron los datos del Funko.</div>
+        <a asp-page="./Index" class="btn btn-outline-secondary">Volver al listado</a>
+    }
+    else
+    {
+        <h1 class="mb-4">@Model.Funko.Name</h1>
+
+        <div class="card shadow-sm mb-4">
+            <div class="row g-0">
+                <div class="col-md-5 d-flex align-items-center justify-content-center p-3 bg-light">
+                    <img src="@imagenUrl"
+                         alt="@Model.Funko.Name"
+                         style="max-height: 220px; object-fit: contain;"
+                         class="img-fluid rounded" />
+                </div>
+                <div class="col-md-7">
+                    <div class="card-body">
+                        <dl class="row mb-0">
+                            <dt class="col-sm-4">ID</dt>
+                            <dd class="col-sm-8">#@Model.Funko.Id</dd>
+
+                            <dt class="col-sm-4">Nombre</dt>
+                            <dd class="col-sm-8">@Model.Funko.Name</dd>
+
+                            <dt class="col-sm-4">Precio</dt>
+                            <dd class="col-sm-8">@Model.Funko.Precio.ToString("C")</dd>
+
+                            <dt class="col-sm-4">Stock</dt>
+                            <dd class="col-sm-8">@Model.Funko.Stock unidades</dd>
+
+                            <dt class="col-sm-4">Categoría</dt>
+                            <dd class="col-sm-8">@(string.IsNullOrWhiteSpace(Model.NombreCategoria) ? Model.Funko.CategoriaId : Model.NombreCategoria)</dd>
+                            
+                            @if (esAdmin)
+                            {
+                                <dt class="col-sm-4">Proveedor</dt>
+                                <dd class="col-sm-8">@(string.IsNullOrWhiteSpace(Model.NombreProveedor) ? Model.Funko.ProveedorId : Model.NombreProveedor)</dd>
+                            }
+                        </dl>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        @if (!string.IsNullOrWhiteSpace(Model.MensajeCarrito))
+        {
+            <div class="alert alert-success" role="alert">@Model.MensajeCarrito</div>
+        }
+
+        <div class="d-flex gap-2">
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <form asp-page="/Carrito" asp-page-handler="Anadir" asp-route-id="@Model.Id" method="post" class="d-inline">
+                    <button type="submit" class="btn btn-primary" disabled="@(Model.Funko.Stock <= 0)">
+                        Añadir al carrito
+                    </button>
+                </form>
+            }
+            else
+            {
+                <a asp-page="/LogIn"
+                   asp-route-returnUrl="@Url.Page("/Detalles", new { id = Model.Id })"
+                   class="btn btn-primary @(Model.Funko.Stock <= 0 ? "disabled" : "")">
+                    Añadir al carrito
+                </a>
+            }
+            <a asp-page="./Index" class="btn btn-outline-secondary">Volver</a>
+        </div>
+    }
+</div>

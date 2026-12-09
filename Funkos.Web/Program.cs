@@ -1,13 +1,13 @@
 using Funkos.Service;
 using Funkos.Service.Categoria;
 using System.Globalization;
-using Funkos.DbContext;
 using Funkos.Infrastructure;
 using Funkos.Infrastructure.Data;
 using Funkos.Infrastructure.Data.DbContext;
 using Funkos.Models;
 using Funkos.Web.Auth;
 using Funkos.Web.Service;
+using Funkos.Web.Service.Carrito;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.EntityFrameworkCore;
 
@@ -26,36 +26,40 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 // Autorización en el servidor por convenciones (además de los [Authorize] de cada PageModel):
-//  - Las páginas que modifican Funkos -> solo Admin
-//  - /MiZona  -> cualquier usuario autenticado (edita sus propios datos)
-//  - El resto (Index, LogIn, Registrarse, AccesoDenegado, Error) es público
+// - Las páginas que modifican Funkos -> solo Admin
+// - /MiZona -> cualquier usuario autenticado (edita sus propios datos)
+// - El resto (Index, LogIn, Registrarse, AccesoDenegado, Error) es público
 builder.Services.AddRazorPages(options =>
 {
     options.Conventions.AuthorizePage("/Nuevo", Politicas.SoloAdmin);
     options.Conventions.AuthorizePage("/Editar", Politicas.SoloAdmin);
+    options.Conventions.AuthorizePage("/Eliminar", Politicas.SoloAdmin);
     options.Conventions.AuthorizePage("/MiZona");
+    options.Conventions.AuthorizePage("/Carrito");
 });
 
 builder.Services.AddScoped(sp => new HttpClient { BaseAddress = new Uri("http://localhost:5175/") });
 
-var baseUrl = builder.Configuration["ApiBaseUrl"] 
-              ?? throw new InvalidOperationException("Falta ApiBaseUrl en appsettings.json");
+var baseUrl = builder.Configuration["ApiBaseUrl"]
+?? throw new InvalidOperationException("Falta ApiBaseUrl en appsettings.json");
 
 builder.Services.AddHttpClient<IFunkoService, FunkoApiService>(client =>
 {
-    client.BaseAddress = new Uri(baseUrl);
+client.BaseAddress = new Uri(baseUrl);
 });
 
 builder.Services.AddHttpClient<ICategoriaService, CategoriaHttpClientService>(client =>
 {
-    client.BaseAddress = new Uri(baseUrl);
+client.BaseAddress = new Uri(baseUrl);
 });
 
 // Proveedores: solo se usa para el desplegable de Nuevo y Editar
-builder.Services.AddHttpClient<ProveedorApiService>(client => 
+builder.Services.AddHttpClient<ProveedorApiService>(client =>
 {
-    client.BaseAddress = new Uri(baseUrl);
+client.BaseAddress = new Uri(baseUrl);
 });
+
+builder.Services.AddScoped<ICarritoService, CarritoService>();
 // PostgreSQL: el mismo AppDbContext (y la misma BD) que la API.
 // La cadena de conexión se lee de User Secrets (compartidos con la API) o de variables de entorno.
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
@@ -65,8 +69,9 @@ var connectionString = builder.Configuration.GetConnectionString("DefaultConnect
 
 builder.Services.AddDbContext<AppDbContext>(options => options.UseNpgsql(connectionString));
 
+
 // ============================================================================
-//              USUARIOS: AUTENTICACIÓN (cookies) Y AUTORIZACIÓN (roles)
+// USUARIOS: AUTENTICACIÓN (cookies) Y AUTORIZACIÓN (roles)
 // ============================================================================
 // Repositorio + servicio de usuarios + PasswordHasher (contraseñas con hash PBKDF2)
 builder.Services.AddUsuarioServices();
@@ -74,28 +79,35 @@ builder.Services.AddUsuarioServices();
 // Comprueba la cookie contra la BD en cada petición (usuario borrado / rol cambiado)
 builder.Services.AddScoped<UsuarioCookieEvents>();
 
-builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
-    .AddCookie(options =>
-    {
-        options.LoginPath = "/LogIn";                 // sin sesión -> al login (con ?ReturnUrl=...)
-        options.LogoutPath = "/LogOut";
-        options.AccessDeniedPath = "/AccesoDenegado"; // con sesión pero sin el rol necesario
-        options.Cookie.Name = "Funkos.Auth";
-        options.Cookie.HttpOnly = true;               // JavaScript no puede leer la cookie
-        options.Cookie.SameSite = SameSiteMode.Lax;
-        options.Cookie.SecurePolicy = builder.Environment.IsDevelopment()
-            ? CookieSecurePolicy.SameAsRequest        // en local se puede usar el perfil http
-            : CookieSecurePolicy.Always;              // en producción, solo por HTTPS
-        options.ExpireTimeSpan = TimeSpan.FromHours(8);
-        options.SlidingExpiration = true;
-        options.EventsType = typeof(UsuarioCookieEvents);
-    });
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddDistributedMemoryCache();
+builder.Services.AddSession(options =>
+{
+    options.Cookie.HttpOnly = true;
+    options.Cookie.IsEssential = true;
+});
+
+builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme).AddCookie(options =>
+{
+options.LoginPath = "/LogIn"; // sin sesión -> al login (con ?ReturnUrl=...)
+options.LogoutPath = "/LogOut";
+options.AccessDeniedPath = "/AccesoDenegado"; // con sesión pero sin el rol necesario
+options.Cookie.Name = "Funkos.Auth";
+options.Cookie.HttpOnly = true; // JavaScript no puede leer la cookie
+options.Cookie.SameSite = SameSiteMode.Lax;
+options.Cookie.SecurePolicy = builder.Environment.IsDevelopment()
+? CookieSecurePolicy.SameAsRequest // en local se puede usar el perfil http
+: CookieSecurePolicy.Always; // en producción, solo por HTTPS
+options.ExpireTimeSpan = TimeSpan.FromHours(8);
+options.SlidingExpiration = true;
+options.EventsType = typeof(UsuarioCookieEvents);
+});
 
 builder.Services.AddAuthorization(options =>
 {
-    options.AddPolicy(Politicas.SoloAdmin, policy => policy
-        .RequireAuthenticatedUser()
-        .RequireRole(nameof(RolUsuario.Admin)));
+options.AddPolicy(Politicas.SoloAdmin, policy => policy
+.RequireAuthenticatedUser()
+.RequireRole(nameof(RolUsuario.Admin)));
 });
 
 var app = builder.Build();
@@ -107,18 +119,19 @@ await AdminSeeder.SeedAsync(app.Services, app.Configuration);
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
-    app.UseExceptionHandler("/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
-    app.UseHsts();
+app.UseExceptionHandler("/Error");
+// The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
+app.UseHsts();
 }
 
 app.UseRouting();
 
-app.UseAuthentication();  // Primero: ¿quién eres? (lee la cookie)
-app.UseAuthorization();   // Segundo: ¿qué puedes hacer? (roles / políticas)
+app.UseAuthentication(); // Primero: ¿quién eres? (lee la cookie)
+app.UseAuthorization(); // Segundo: ¿qué puedes hacer? (roles / políticas)
+app.UseSession();
 
 app.MapStaticAssets();
 app.MapRazorPages()
-    .WithStaticAssets();
+.WithStaticAssets();
 
 app.Run();

@@ -1,0 +1,82 @@
+@page "/carrito"
+@model Funkos.Web.Pages.Carrito.IndexModel
+@{
+    ViewData["Title"] = "Tu carrito";
+}
+
+<div class="container mt-4" style="max-width: 850px;">
+    <h1 class="mb-4">Tu carrito</h1>
+
+    @if (TempData["Exito"] is string exito)
+    {
+        <div class="alert alert-success" role="alert" data-testid="mensaje-exito">@exito</div>
+    }
+
+    @if (TempData["Error"] is string error)
+    {
+        <div class="alert alert-danger" role="alert" data-testid="mensaje-error">@error</div>
+    }
+
+    @if (Model.Lineas.Count == 0)
+    {
+        <div class="alert alert-info" data-testid="carrito-vacio">Tu carrito está vacío.</div>
+        <a asp-page="/Index" class="btn btn-outline-secondary">Volver al catálogo</a>
+    }
+    else
+    {
+        <div class="table-responsive mb-3">
+            <table class="table table-striped align-middle" data-testid="tabla-carrito">
+                <thead>
+                    <tr>
+                        <th>Funko</th>
+                        <th>Precio</th>
+                        <th>Cantidad</th>
+                        <th>Subtotal</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var linea in Model.Lineas)
+                {
+                    <tr data-testid="linea-carrito">
+                        <td><strong>@linea.Nombre</strong></td>
+                        <td>@linea.Precio.ToString("N2") €</td>
+                        <td>@linea.Cantidad</td>
+                        <td>@linea.Subtotal.ToString("N2") €</td>
+                        <td>
+                            <form asp-page="/Carrito/Index"
+                                  asp-page-handler="Quitar"
+                                  asp-route-id="@linea.FunkoId"
+                                  method="post"
+                                  class="d-inline">
+                                <button type="submit"
+                                        class="btn btn-danger btn-sm"
+                                        data-testid="quitar-@linea.FunkoId">
+                                    Quitar
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+
+        var unidades = Model.Lineas.Sum(l => l.Cantidad);
+        <p class="fs-5 fw-bold mb-4" data-testid="total-carrito">
+            Total: @Model.Lineas.Sum(l => l.Subtotal).ToString("N2") €
+            <span class="fw-normal text-muted">
+                (@(unidades == 1 ? "1 unidad" : $"{unidades} unidades"))
+            </span>
+        </p>
+
+        <div class="d-flex gap-2">
+            <form asp-page="/Carrito/Index" asp-page-handler="Vaciar" method="post" class="d-inline">
+                <button type="submit" class="btn btn-danger" data-testid="boton-vaciar">
+                    Vaciar carrito
+                </button>
+            </form>
+            <a asp-page="/Index" class="btn btn-outline-secondary">Seguir comprando</a>
+        </div>
+    }
+</div>

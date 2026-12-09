@@ -102,39 +102,38 @@ public class MiZona(IUsuarioService usuarioService, ILogger<MiZona> logger) : Pa
         var resultado = await usuarioService.GetByIdAsync(id, cancellationToken);
         if (resultado.IsSuccess) Rol = resultado.Value.Rol;
     }
+}
+/// <summary>Campos editables. No hay Id ni Rol: no se pueden "colar" en el POST.</summary>
+public class PerfilInput
+{
+    [Required(ErrorMessage = "El nombre es obligatorio")]
+    [StringLength(100, ErrorMessage = "El nombre no puede superar los 100 caracteres")]
+    [Display(Name = "Nombre")]
+    public string Nombre { get; set; } = string.Empty;
 
-    /// <summary>Campos editables. No hay Id ni Rol: no se pueden "colar" en el POST.</summary>
-    public class PerfilInput
-    {
-        [Required(ErrorMessage = "El nombre es obligatorio")]
-        [StringLength(100, ErrorMessage = "El nombre no puede superar los 100 caracteres")]
-        [Display(Name = "Nombre")]
-        public string Nombre { get; set; } = string.Empty;
+    [Required(ErrorMessage = "El apellido es obligatorio")]
+    [StringLength(150, ErrorMessage = "El apellido no puede superar los 150 caracteres")]
+    [Display(Name = "Apellido")]
+    public string Apellido { get; set; } = string.Empty;
 
-        [Required(ErrorMessage = "El apellido es obligatorio")]
-        [StringLength(150, ErrorMessage = "El apellido no puede superar los 150 caracteres")]
-        [Display(Name = "Apellido")]
-        public string Apellido { get; set; } = string.Empty;
+    [Required(ErrorMessage = "El email es obligatorio")]
+    [EmailAddress(ErrorMessage = "Debe ser un email válido")]
+    [StringLength(256, ErrorMessage = "El email no puede superar los 256 caracteres")]
+    [Display(Name = "Email")]
+    public string Email { get; set; } = string.Empty;
 
-        [Required(ErrorMessage = "El email es obligatorio")]
-        [EmailAddress(ErrorMessage = "Debe ser un email válido")]
-        [StringLength(256, ErrorMessage = "El email no puede superar los 256 caracteres")]
-        [Display(Name = "Email")]
-        public string Email { get; set; } = string.Empty;
+    /// <summary>Solo hace falta para cambiar la contraseña.</summary>
+    [DataType(DataType.Password)]
+    [Display(Name = "Contraseña actual")]
+    public string? PasswordActual { get; set; }
 
-        /// <summary>Solo hace falta para cambiar la contraseña.</summary>
-        [DataType(DataType.Password)]
-        [Display(Name = "Contraseña actual")]
-        public string? PasswordActual { get; set; }
+    [RegularExpression(UsuarioReglas.PasswordRegex, ErrorMessage = UsuarioReglas.PasswordMensaje)]
+    [DataType(DataType.Password)]
+    [Display(Name = "Nueva contraseña")]
+    public string? NuevaPassword { get; set; }
 
-        [RegularExpression(UsuarioReglas.PasswordRegex, ErrorMessage = UsuarioReglas.PasswordMensaje)]
-        [DataType(DataType.Password)]
-        [Display(Name = "Nueva contraseña")]
-        public string? NuevaPassword { get; set; }
-
-        [Compare(nameof(NuevaPassword), ErrorMessage = "Las contraseñas no coinciden")]
-        [DataType(DataType.Password)]
-        [Display(Name = "Repetir nueva contraseña")]
-        public string? ConfirmarPassword { get; set; }
-    }
+    [Compare(nameof(NuevaPassword), ErrorMessage = "Las contraseñas no coinciden")]
+    [DataType(DataType.Password)]
+    [Display(Name = "Repetir nueva contraseña")]
+    public string? ConfirmarPassword { get; set; }
 }

@@ -71,35 +71,34 @@ public class Registrarse(IUsuarioService usuarioService, ILogger<Registrarse> lo
             return Page();
         }
     }
+}
+public class RegistroInput
+{
+    [Required(ErrorMessage = "El nombre es obligatorio")]
+    [StringLength(100, ErrorMessage = "El nombre no puede superar los 100 caracteres")]
+    [Display(Name = "Nombre")]
+    public string Nombre { get; set; } = string.Empty;
 
-    public class RegistroInput
-    {
-        [Required(ErrorMessage = "El nombre es obligatorio")]
-        [StringLength(100, ErrorMessage = "El nombre no puede superar los 100 caracteres")]
-        [Display(Name = "Nombre")]
-        public string Nombre { get; set; } = string.Empty;
+    [Required(ErrorMessage = "El apellido es obligatorio")]
+    [StringLength(150, ErrorMessage = "El apellido no puede superar los 150 caracteres")]
+    [Display(Name = "Apellido")]
+    public string Apellido { get; set; } = string.Empty;
 
-        [Required(ErrorMessage = "El apellido es obligatorio")]
-        [StringLength(150, ErrorMessage = "El apellido no puede superar los 150 caracteres")]
-        [Display(Name = "Apellido")]
-        public string Apellido { get; set; } = string.Empty;
+    [Required(ErrorMessage = "El email es obligatorio")]
+    [EmailAddress(ErrorMessage = "Debe ser un email válido")]
+    [StringLength(256, ErrorMessage = "El email no puede superar los 256 caracteres")]
+    [Display(Name = "Email")]
+    public string Email { get; set; } = string.Empty;
 
-        [Required(ErrorMessage = "El email es obligatorio")]
-        [EmailAddress(ErrorMessage = "Debe ser un email válido")]
-        [StringLength(256, ErrorMessage = "El email no puede superar los 256 caracteres")]
-        [Display(Name = "Email")]
-        public string Email { get; set; } = string.Empty;
+    [Required(ErrorMessage = "La contraseña es obligatoria")]
+    [RegularExpression(UsuarioReglas.PasswordRegex, ErrorMessage = UsuarioReglas.PasswordMensaje)]
+    [DataType(DataType.Password)]
+    [Display(Name = "Contraseña")]
+    public string Password { get; set; } = string.Empty;
 
-        [Required(ErrorMessage = "La contraseña es obligatoria")]
-        [RegularExpression(UsuarioReglas.PasswordRegex, ErrorMessage = UsuarioReglas.PasswordMensaje)]
-        [DataType(DataType.Password)]
-        [Display(Name = "Contraseña")]
-        public string Password { get; set; } = string.Empty;
-
-        [Required(ErrorMessage = "Repite la contraseña")]
-        [Compare(nameof(Password), ErrorMessage = "Las contraseñas no coinciden")]
-        [DataType(DataType.Password)]
-        [Display(Name = "Repetir contraseña")]
-        public string ConfirmarPassword { get; set; } = string.Empty;
-    }
+    [Required(ErrorMessage = "Repite la contraseña")]
+    [Compare(nameof(Password), ErrorMessage = "Las contraseñas no coinciden")]
+    [DataType(DataType.Password)]
+    [Display(Name = "Repetir contraseña")]
+    public string ConfirmarPassword { get; set; } = string.Empty;
 }
