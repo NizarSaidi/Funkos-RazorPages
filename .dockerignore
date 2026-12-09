@@ -1,0 +1,11 @@
+# No enviar a Docker compilados ni archivos locales (si no, los obj/ de Windows rompen el build)
+**/bin/
+**/obj/
+**/logs/
+**/TestResults/
+**/CoverageReport/
+**/.vs/
+**/.idea/
+**/*.user
+**/node_modules/
+.git/

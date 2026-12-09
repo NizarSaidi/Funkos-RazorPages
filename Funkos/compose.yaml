@@ -2,8 +2,9 @@
   funkos:
     image: funkos
     build:
-      context: ./Funkos
-      dockerfile: Dockerfile
+      # Contexto = carpeta de la solución: Funkos.csproj necesita también ../Funkos.Sharedd
+      context: ..
+      dockerfile: Funkos/Dockerfile
     ports:
       - "5000:8080"
     environment:
@@ -69,6 +70,6 @@ volumes:
   redis-data:
   postgre-data:
     
- #https://hub.docker.com/     funkos-1:
+ #https://hub.docker.com/  funkos-1:
 
 

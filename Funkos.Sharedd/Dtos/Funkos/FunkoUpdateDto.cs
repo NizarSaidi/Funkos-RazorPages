@@ -25,8 +25,8 @@ public record FunkoUpdateDto
     [Range(1, int.MaxValue, ErrorMessage = "Inserte un stock mayor que 0")]
     public required int Stock { get; set; }
     
-    [MaxLength(500, ErrorMessage = "La URL de la imagen no puede exceder 500 caracteres")]
-    [Url(ErrorMessage = "Debe ser una URL válida")]
+    // Sin [Url] ni [MaxLength]: son para textos y fallan sobre un archivo.
+    // El tamaño y el tipo de la imagen ya los valida FileSystemStorageService.
     public IFormFile? Image { get; set; }
 }
 

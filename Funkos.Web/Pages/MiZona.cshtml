@@ -1,0 +1,70 @@
+﻿@page
+@model Funkos.Web.Pages.MiZona
+
+@{
+    ViewData["Title"] = "Mi zona";
+}
+
+<div class="container mt-4" style="max-width: 700px;">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="mb-0">Mi zona</h1>
+        <span class="badge fs-6 @(Model.Rol == Funkos.Models.RolUsuario.Admin ? "bg-danger" : "bg-secondary")">@Model.Rol</span>
+    </div>
+
+    <partial name="_Mensajes" />
+
+    <form method="post" autocomplete="off">
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label asp-for="Input.Nombre" class="form-label"></label>
+                <input asp-for="Input.Nombre" class="form-control" />
+                <span asp-validation-for="Input.Nombre" class="text-danger"></span>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label asp-for="Input.Apellido" class="form-label"></label>
+                <input asp-for="Input.Apellido" class="form-control" />
+                <span asp-validation-for="Input.Apellido" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Input.Email" class="form-label"></label>
+            <input asp-for="Input.Email" class="form-control" />
+            <span asp-validation-for="Input.Email" class="text-danger"></span>
+        </div>
+
+        <fieldset class="border rounded p-3 mb-4">
+            <legend class="float-none w-auto px-2 fs-6">Cambiar contraseña (opcional)</legend>
+
+            <div class="mb-2">
+                <label asp-for="Input.PasswordActual" class="form-label"></label>
+                <input asp-for="Input.PasswordActual" class="form-control" autocomplete="current-password" />
+                <span asp-validation-for="Input.PasswordActual" class="text-danger"></span>
+            </div>
+            <div class="row">
+                <div class="col-md-6 mb-2">
+                    <label asp-for="Input.NuevaPassword" class="form-label"></label>
+                    <input asp-for="Input.NuevaPassword" class="form-control" autocomplete="new-password" />
+                    <span asp-validation-for="Input.NuevaPassword" class="text-danger"></span>
+                </div>
+                <div class="col-md-6 mb-2">
+                    <label asp-for="Input.ConfirmarPassword" class="form-label"></label>
+                    <input asp-for="Input.ConfirmarPassword" class="form-control" autocomplete="new-password" />
+                    <span asp-validation-for="Input.ConfirmarPassword" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="form-text">Déjalo vacío para mantener tu contraseña actual. Para cambiarla, escribe primero la actual.</div>
+        </fieldset>
+
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-warning">Guardar cambios</button>
+            <a asp-page="/Index" class="btn btn-outline-secondary">Volver al catálogo</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

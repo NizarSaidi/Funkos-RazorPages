@@ -18,20 +18,48 @@
                     aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
-            <!--
             <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
                 <ul class="navbar-nav flex-grow-1">
                     <li class="nav-item">
-                        <a class="nav-link text-dark" asp-area="" asp-page="/Index">Home</a>
+                        <a class="nav-link text-dark" asp-area="" asp-page="/Index">Catálogo</a>
                     </li>
-                    <li class="nav-item">
-                        <a class="nav-link text-dark" asp-area="" asp-page="/Privacy">Privacy</a>
-                    </li>
+                    @* Opciones de administración: solo se pintan para Admin (además están protegidas en el servidor) *@
+                    @if (User.IsInRole(Politicas.RolAdmin))
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-page="/Nuevo">Nuevo Funko</a>
+                        </li>
+                    }
                 </ul>
+
+                @if (User.Identity?.IsAuthenticated != true)
+                {
+                    <div class="d-flex gap-2 justify-content-end">
+                        <a asp-page="/LogIn" class="btn btn-success">Log In</a>
+                        <a asp-page="/Registrarse" class="btn btn-primary">Registrarse</a>
+                    </div>
+                }
+                else
+                {
+                    <div class="d-flex gap-2 justify-content-end align-items-center">
+                        <span class="text-muted small d-none d-md-inline">
+                            @User.Identity?.Name
+                            @if (User.IsInRole(Politicas.RolAdmin))
+                            {
+                                <span class="badge bg-danger">Admin</span>
+                            }
+                        </span>
+                        <a asp-page="/MiZona" class="btn btn-success">Mi Zona</a>
+                        @* Logout por POST con token antiforgery (no por un simple enlace GET) *@
+                        <form method="post" asp-page="/LogOut" class="d-inline">
+                            <button type="submit" class="btn btn-danger">Log Out</button>
+                        </form>
+                    </div>
+                }
             </div>
-        -->
         </div>
     </nav>
+    
 </header>
 <div class="container">
     <main role="main" class="pb-3">

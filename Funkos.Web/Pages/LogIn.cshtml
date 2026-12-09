@@ -1,0 +1,96 @@
+﻿@page
+@model Funkos.Web.Pages.LogIn
+
+@{
+    ViewData["Title"] = "Iniciar sesión";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-4">
+
+            <div class="card shadow border-0">
+                <div class="card-body p-4">
+
+                    <h2 class="text-center mb-4">
+                        Iniciar sesión
+                    </h2>
+
+                    <partial name="_Mensajes" />
+
+                    <!-- method="post" + tag helper => incluye el token antiforgery automáticamente -->
+                    <form method="post" asp-route-ReturnUrl="@Model.ReturnUrl">
+
+                        @if (ViewData.ModelState.ErrorCount > 0)
+                        {
+                            <div asp-validation-summary="All"
+                                 class="alert alert-danger mb-3">
+                            </div>
+                        }
+
+                        <div class="mb-3">
+                            <label asp-for="Input.Email" class="form-label">
+                            </label>
+
+                            <input asp-for="Input.Email"
+                                   class="form-control"
+                                   autocomplete="username"
+                                   placeholder="correo@ejemplo.com" />
+
+                            <span asp-validation-for="Input.Email"
+                                  class="text-danger">
+                            </span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Input.Password" class="form-label">
+                            </label>
+
+                            <input asp-for="Input.Password"
+                                   class="form-control"
+                                   type="password"
+                                   autocomplete="current-password"
+                                   placeholder="Introduce tu contraseña" />
+
+                            <span asp-validation-for="Input.Password"
+                                  class="text-danger">
+                            </span>
+                        </div>
+
+                        <div class="form-check mb-4">
+                            <input asp-for="Input.RememberMe"
+                                   class="form-check-input" />
+
+                            <label asp-for="Input.RememberMe"
+                                   class="form-check-label">
+                            </label>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit"
+                                    class="btn btn-primary btn-lg">
+                                Entrar
+                            </button>
+                        </div>
+
+                    </form>
+
+                    <hr />
+
+                    <div class="text-center">
+                        <p class="mb-0 text-muted small">
+                            ¿No tienes cuenta? Regístrate <a asp-page="/Registrarse">aquí</a>.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts
+{
+    <partial name="_ValidationScriptsPartial" />
+}

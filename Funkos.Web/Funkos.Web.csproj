@@ -9,10 +9,19 @@
       <PackageReference Include="CSharpFunctionalExtensions" Version="3.7.0" />
     </ItemGroup>
 
+    <ItemGroup>
+      <_ContentIncludedByDefault Remove="Pages\Admin\Usuarios\Crear.cshtml" />
+      <_ContentIncludedByDefault Remove="Pages\Admin\Usuarios\Editar.cshtml" />
+      <_ContentIncludedByDefault Remove="Pages\Admin\Usuarios\Index.cshtml" />
+    </ItemGroup>
+
     <PropertyGroup>
         <TargetFramework>net10.0</TargetFramework>
         <Nullable>enable</Nullable>
         <ImplicitUsings>enable</ImplicitUsings>
+        <!-- Mismo UserSecretsId que la API (Funkos.csproj): la web lee los mismos secretos
+             (ConnectionStrings:DefaultConnection) y los del administrador inicial (AdminSeed:*) -->
+        <UserSecretsId>72d71ed6-a120-4e18-acc3-9691a02fd4b2</UserSecretsId>
     </PropertyGroup>
 
 </Project>

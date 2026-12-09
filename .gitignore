@@ -1,9 +1,23 @@
-
-.idea/
-
+# Compilación
 bin/
 obj/
-.idea/
 
-bin/
-obj/
+# IDEs (Rider, Visual Studio, VS Code)
+.idea/
+.vs/
+.vscode/
+*.user
+*.suo
+*.DotSettings.user
+
+# Logs de Serilog
+logs/
+*.log
+
+# Resultados de tests y cobertura
+TestResults/
+coverage*/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db

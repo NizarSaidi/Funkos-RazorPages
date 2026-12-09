@@ -1,5 +1,6 @@
 ﻿using System.Linq.Expressions;
 using Funkos.DbContext;
+using Funkos.Infrastructure.Data.DbContext;
 using Funkos.Models;
 using Funkos.Sharedd.Dtos.Funkos;
 using Microsoft.EntityFrameworkCore;
@@ -21,8 +22,13 @@ public class FunkoRepository(AppDbContext db) : IFunkoRepository
             ? db.Funkos.IgnoreQueryFilters().Include(f => f.Categoria).AsQueryable()
             : db.Funkos.Include(f => f.Categoria).AsQueryable();
 
-        if (!string.IsNullOrWhiteSpace(dto.Name?.Trim().ToLowerInvariant()))
-            query = query.Where(f => EF.Functions.Like(f.Name.ToLower(), $"%{dto.Name}%"));
+        if (!string.IsNullOrWhiteSpace(dto.Name))
+        {
+            // Las dos partes en minúsculas: antes solo se pasaba a minúsculas la columna,
+            // y buscar "Iron" no encontraba "Iron Man".
+            var nombre = dto.Name.Trim().ToLowerInvariant();
+            query = query.Where(f => EF.Functions.Like(f.Name.ToLower(), $"%{nombre}%"));
+        }
 
         if (!string.IsNullOrWhiteSpace(dto.Categoria))
             query = query.Where(p => EF.Functions.Like(p.Categoria.Name, $"%{dto.Categoria}%"));
