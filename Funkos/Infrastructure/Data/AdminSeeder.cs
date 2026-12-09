@@ -6,20 +6,25 @@ using Funkos.Service.Usuario;
 namespace Funkos.Infrastructure.Data;
 
 /// <summary>
-/// Crea el administrador inicial si todavía no existe ningún usuario con rol Admin.
+/// Crea el administrador inicial (dato semilla) si todavía no existe ningún usuario con rol Admin.
 ///
-/// Las credenciales NO están en el código: se leen de la configuración, sección "AdminSeed"
-/// (User Secrets en desarrollo o variables de entorno en cualquier entorno):
-///   AdminSeed:Email      /  AdminSeed__Email
-///   AdminSeed:Password   /  AdminSeed__Password
-///   AdminSeed:Nombre     /  AdminSeed__Nombre    (opcional, "Administrador" por defecto)
-///   AdminSeed:Apellido   /  AdminSeed__Apellido  (opcional, "Funkos" por defecto)
+/// Credenciales por defecto (constantes de esta clase):
+///   Email: admin@funkos.com   Contraseña: Admin1234
+///
+/// Opcionalmente se pueden sobrescribir con la sección "AdminSeed" de la configuración
+/// (AdminSeed:Email, AdminSeed:Password, AdminSeed:Nombre, AdminSeed:Apellido).
 ///
 /// Es idempotente: si ya hay algún Admin no hace nada, así que nunca crea duplicados.
 /// </summary>
 public static class AdminSeeder
 {
-    public const string Seccion = "AdminSeed";
+    private const string Seccion = "AdminSeed";
+
+    // Datos semilla del administrador inicial
+    private const string EmailPorDefecto = "admin@funkos.com";
+    private const string PasswordPorDefecto = "Admin1234";
+    private const string NombrePorDefecto = "Administrador";
+    private const string ApellidoPorDefecto = "Funkos";
 
     public static async Task SeedAsync(IServiceProvider services, IConfiguration configuration)
     {
@@ -37,17 +42,9 @@ public static class AdminSeeder
             }
 
             var seccion = configuration.GetSection(Seccion);
-            var email = seccion["Email"];
-            var password = seccion["Password"];
-
-            if (string.IsNullOrWhiteSpace(email) || string.IsNullOrWhiteSpace(password))
-            {
-                logger.LogWarning(
-                    "No existe ningún administrador y no hay credenciales en la configuración '{Seccion}'. " +
-                    "Define AdminSeed:Email y AdminSeed:Password (User Secrets o variables de entorno AdminSeed__Email / AdminSeed__Password) y reinicia la web.",
-                    Seccion);
-                return;
-            }
+            // Si no hay configuración, se usan los datos semilla de esta clase
+            var email = string.IsNullOrWhiteSpace(seccion["Email"]) ? EmailPorDefecto : seccion["Email"]!;
+            var password = string.IsNullOrWhiteSpace(seccion["Password"]) ? PasswordPorDefecto : seccion["Password"]!;
 
             // Si el email ya pertenece a un usuario normal, lo promovemos a Admin sin tocar su contraseña
             var existente = await repository.FindByEmailAsync(UsuarioService.NormalizarEmail(email));
@@ -60,8 +57,8 @@ public static class AdminSeeder
 
             var resultado = await service.CreateAsync(new UsuarioCreateDto
             {
-                Nombre = string.IsNullOrWhiteSpace(seccion["Nombre"]) ? "Administrador" : seccion["Nombre"]!,
-                Apellido = string.IsNullOrWhiteSpace(seccion["Apellido"]) ? "Funkos" : seccion["Apellido"]!,
+                Nombre = string.IsNullOrWhiteSpace(seccion["Nombre"]) ? NombrePorDefecto : seccion["Nombre"]!,
+                Apellido = string.IsNullOrWhiteSpace(seccion["Apellido"]) ? ApellidoPorDefecto : seccion["Apellido"]!,
                 Email = email,
                 Password = password,
                 Rol = RolUsuario.Admin

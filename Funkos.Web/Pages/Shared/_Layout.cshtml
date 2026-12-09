@@ -31,10 +31,11 @@
                         </li>
                     }
                 </ul>
-
+                
                 @if (User.Identity?.IsAuthenticated != true)
                 {
                     <div class="d-flex gap-2 justify-content-end">
+                        <a asp-page="/Carrito" class="btn btn-outline-primary">Carrito</a>
                         <a asp-page="/LogIn" class="btn btn-success">Log In</a>
                         <a asp-page="/Registrarse" class="btn btn-primary">Registrarse</a>
                     </div>
@@ -49,6 +50,7 @@
                                 <span class="badge bg-danger">Admin</span>
                             }
                         </span>
+                        <a asp-page="/Carrito" class="btn btn-outline-primary">Carrito</a>
                         <a asp-page="/MiZona" class="btn btn-success">Mi Zona</a>
                         <a asp-page="/Carrito" class="btn btn-success">Carrito</a>
                         @* Logout por POST con token antiforgery (no por un simple enlace GET) *@

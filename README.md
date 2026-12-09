@@ -204,15 +204,13 @@ La web tiene su propio sistema de usuarios guardado en PostgreSQL (tabla `Usuari
 
 **Administrador inicial**
 
-Al arrancar la web, si no existe ningún Admin, se crea uno con los datos de la sección `AdminSeed` de la configuración. Si ya hay un Admin no hace nada, así que nunca crea duplicados.
+Al arrancar la web, si no existe ningún Admin, se crea uno como dato semilla con estas credenciales (constantes de `AdminSeeder.cs`):
 
-```powershell
-dotnet user-secrets set "AdminSeed:Email" "admin@funkos.com" --project Funkos.Web
-dotnet user-secrets set "AdminSeed:Password" "<contraseña-segura-con-letras-y-numeros>" --project Funkos.Web
-# Opcionales: AdminSeed:Nombre y AdminSeed:Apellido
-```
+| Email | Contraseña |
+|---|---|
+| `admin@funkos.com` | `Admin1234` |
 
-También vale con variables de entorno: `AdminSeed__Email` y `AdminSeed__Password`. La contraseña debe tener al menos 8 caracteres, con alguna letra y algún número.
+Si ya hay un Admin no hace nada, así que nunca crea duplicados. Opcionalmente se pueden sobrescribir con la sección `AdminSeed` de la configuración (`AdminSeed:Email`, `AdminSeed:Password`, `AdminSeed:Nombre`, `AdminSeed:Apellido`), por User Secrets o variables de entorno (`AdminSeed__Email`...).
 
 ---
 
