@@ -3,6 +3,7 @@ using Funkos.Repositories;
 using NUnit.Framework;
 using FluentAssertions;
 using Funkos.DbContext;
+using Funkos.Infrastructure.Data.DbContext;
 using Funkos.Sharedd.Dtos.Funkos;
 using Microsoft.EntityFrameworkCore;
 using Testcontainers.PostgreSql;

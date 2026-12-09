@@ -5,6 +5,8 @@ using Funkos.Service.Categoria;
 using Funkos.Sharedd.Dtos.Categorias;
 using Funkos.Sharedd.Dtos.Funkos;
 using Funkos.Web.Service;
+using Funkos.Web.Auth;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
@@ -15,6 +17,7 @@ namespace Funkos.Web.Pages;
 /// GET  /editar?id=5  -> carga el Funko de la API y rellena el formulario.
 /// POST /editar?id=5  -> valida el formulario y llama a PUT api/funko/5.
 /// </summary>
+[Authorize(Roles = Politicas.RolAdmin)] // Solo administradores pueden modificar el catálogo
 public class Editar(
     IFunkoService funkoService,
     ICategoriaService categoriaService,

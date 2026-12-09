@@ -1,0 +1,24 @@
+@page
+@model Funkos.Web.Pages.LogOut
+
+@{
+    ViewData["Title"] = "Cerrar sesión";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-4">
+            <div class="card shadow border-0">
+                <div class="card-body p-4 text-center">
+                    <h2 class="mb-3">Cerrar sesión</h2>
+                    <p class="text-muted">¿Seguro que quieres cerrar la sesión de <strong>@User.Identity?.Name</strong>?</p>
+
+                    <form method="post" class="d-grid gap-2">
+                        <button type="submit" class="btn btn-danger btn-lg">Cerrar sesión</button>
+                        <a asp-page="/Index" class="btn btn-outline-secondary">Cancelar</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,5 +1,6 @@
 ﻿using FluentAssertions;
 using Funkos.DbContext;
+using Funkos.Infrastructure.Data.DbContext;
 using Funkos.Models;
 using Funkos.Repositories.Categoria;
 using Microsoft.EntityFrameworkCore;

@@ -16,11 +16,12 @@ Tienda de Funkos con dos aplicaciones ASP.NET Core (.NET 10):
 3. [Requisitos](#requisitos)
 4. [Puesta en marcha](#puesta-en-marcha)
 5. [La web (Razor Pages)](#la-web-razor-pages)
-6. [La API](#la-api)
-7. [Datos semilla](#datos-semilla)
-8. [Configuración](#configuración)
-9. [Tests](#tests)
-10. [Notas y problemas conocidos](#notas-y-problemas-conocidos)
+6. [Usuarios, login y roles](#usuarios-login-y-roles)
+7. [La API](#la-api)
+8. [Datos semilla](#datos-semilla)
+9. [Configuración](#configuración)
+10. [Tests](#tests)
+11. [Notas y problemas conocidos](#notas-y-problemas-conocidos)
 
 ---
 
@@ -154,6 +155,11 @@ dotnet run --project Funkos.Web --launch-profile http
 | `/` | `Index` | Listado paginado de Funkos en tarjetas con imagen, categoría, precio y stock. Filtros por nombre, categoría, precio mínimo/máximo y stock mínimo. Botones **Editar** y **Eliminar** (pide confirmación). |
 | `/nuevo` | `Nuevo` | Formulario para crear un Funko: nombre, precio, stock, **desplegable de categoría**, **desplegable de proveedor** e imagen opcional. |
 | `/editar?id={id}` | `Editar` | Formulario cargado con los datos actuales del Funko. Muestra la imagen actual y permite subir otra. |
+| `/LogIn` · `/LogOut` | `LogIn`, `LogOut` | Inicio y cierre de sesión (cookies). |
+| `/Registrarse` | `Registrarse` | Crear una cuenta (sin sesión). Siempre con rol `User`. |
+| `/MiZona` | `MiZona` | El usuario conectado ve y modifica sus propios datos y su contraseña. |
+
+Permisos: el listado de Funkos y el registro son públicos; crear, editar y eliminar Funkos es solo para **Admin**; `MiZona` requiere sesión. Ver [Usuarios, login y roles](#usuarios-login-y-roles).
 
 ### Cómo funciona una petición
 
@@ -168,6 +174,45 @@ Detalles de implementación:
 - Los formularios usan `enctype="multipart/form-data"` para poder enviar la imagen.
 - Cada página tiene su propio modelo de formulario (`NuevoFunkoInput`, `EditarFunkoInput`) con DataAnnotations, separado de los DTOs de la API.
 - Al eliminar, si la API devuelve un error se guarda en `TempData` para mostrarlo tras la redirección.
+
+---
+
+## Usuarios, login y roles
+
+La web tiene su propio sistema de usuarios guardado en PostgreSQL (tabla `Usuarios`, mismo `AppDbContext` que los Funkos).
+
+| Pieza | Dónde |
+|---|---|
+| Modelo `Usuario` y enum `RolUsuario` (`Admin`, `User`) | `Funkos/Models` |
+| Configuración EF (email único, rol guardado como texto) | `Funkos/Infrastructure/Data/DbContext/Configuration/UsuarioConfiguration.cs` |
+| Migración | `Funkos/Migrations/20261209000000_AddUsuarios.cs` |
+| Repositorio y servicio | `Funkos/Repositories/Usuario`, `Funkos/Service/Usuario` |
+| Administrador inicial | `Funkos/Infrastructure/Data/AdminSeeder.cs` |
+| Cookies, claims y políticas | `Funkos.Web/Auth`, `Funkos.Web/Program.cs` |
+| Páginas | `Funkos.Web/Pages/LogIn`, `LogOut`, `Registrarse`, `MiZona`, `AccesoDenegado` |
+
+**Seguridad**
+
+- Contraseñas guardadas con `PasswordHasher` de ASP.NET Core (PBKDF2 con sal). Nunca en texto plano ni en las vistas.
+- Sesión con cookie `Funkos.Auth` (`HttpOnly`, 8 h con renovación). En cada petición se comprueba contra la BD: si el usuario ya no existe se cierra la sesión, y si cambian sus datos o su rol la cookie se actualiza.
+- Autorización en el servidor con la política `SoloAdmin` sobre las páginas `Nuevo`/`Editar`, además de `[Authorize(Roles = "Admin")]` en cada PageModel. El borrado de Funkos comprueba el rol en el handler.
+- Registro público: la cuenta se crea siempre con rol `User` (el formulario no tiene campo de rol y el servicio lo fuerza).
+- `MiZona`: el usuario solo puede editar sus propios datos (el Id sale de la cookie) y nunca su rol. Para cambiar la contraseña hay que escribir la actual.
+- Sin sesión → redirección a `/LogIn?ReturnUrl=...`. Con sesión pero sin rol → `/AccesoDenegado`.
+- Todos los formularios POST llevan token antiforgery (incluido el logout).
+- Cada formulario tiene su propio modelo `Input` sin `Id` ni hash: no se pueden colar propiedades sensibles.
+
+**Administrador inicial**
+
+Al arrancar la web, si no existe ningún Admin, se crea uno con los datos de la sección `AdminSeed` de la configuración. Si ya hay un Admin no hace nada, así que nunca crea duplicados.
+
+```powershell
+dotnet user-secrets set "AdminSeed:Email" "admin@funkos.com" --project Funkos.Web
+dotnet user-secrets set "AdminSeed:Password" "<contraseña-segura-con-letras-y-numeros>" --project Funkos.Web
+# Opcionales: AdminSeed:Nombre y AdminSeed:Apellido
+```
+
+También vale con variables de entorno: `AdminSeed__Email` y `AdminSeed__Password`. La contraseña debe tener al menos 8 caracteres, con alguna letra y algún número.
 
 ---
 
@@ -273,6 +318,8 @@ dotnet user-secrets set "Redis:ConnectionString" "localhost:6379" --project Funk
 ```powershell
 dotnet user-secrets set "Jwt:Secret" "<clave-de-al-menos-32-caracteres>" --project Funkos
 ```
+
+La web (`Funkos.Web`) usa el **mismo `UserSecretsId`** que la API, así que lee la misma `ConnectionStrings:DefaultConnection` sin configurarla otra vez. Los datos del administrador inicial (`AdminSeed:*`) se explican en [Usuarios, login y roles](#usuarios-login-y-roles).
 
 Para comprobar qué secretos hay guardados:
 
