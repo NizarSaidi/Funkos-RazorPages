@@ -66,7 +66,7 @@
         <div class="d-flex gap-2">
             @if (User.Identity?.IsAuthenticated == true)
             {
-                <form asp-page="/Carrito" asp-page-handler="Anadir" asp-route-id="@Model.Id" method="post" class="d-inline">
+                <form asp-page="./Carrito" asp-page-handler="Anadir" asp-route-id="@Model.Id" method="post" class="d-inline">
                     <button type="submit" class="btn btn-primary" disabled="@(Model.Funko.Stock <= 0)">
                         Añadir al carrito
                     </button>
@@ -74,7 +74,7 @@
             }
             else
             {
-                <a asp-page="/LogIn"
+                <a asp-page="./LogIn"
                    asp-route-returnUrl="@Url.Page("/Detalles", new { id = Model.Id })"
                    class="btn btn-primary @(Model.Funko.Stock <= 0 ? "disabled" : "")">
                     Añadir al carrito

@@ -20,7 +20,7 @@
     @if (Model.Lineas.Count == 0)
     {
         <div class="alert alert-info" data-testid="carrito-vacio">Tu carrito está vacío.</div>
-        <a asp-page="/Index" class="btn btn-outline-secondary">Volver al catálogo</a>
+        <a asp-page="./Index" class="btn btn-outline-secondary">Volver al catálogo</a>
     }
     else
     {
@@ -76,7 +76,7 @@
                     Vaciar carrito
                 </button>
             </form>
-            <a asp-page="/Index" class="btn btn-outline-secondary">Seguir comprando</a>
+            <a asp-page="./Index" class="btn btn-outline-secondary">Seguir comprando</a>
         </div>
     }
 </div>
