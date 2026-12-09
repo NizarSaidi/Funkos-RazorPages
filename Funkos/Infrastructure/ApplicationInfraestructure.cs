@@ -42,6 +42,7 @@ using Funkos.EjemplosSwagger.AuthSwagger;
 using Funkos.EjemplosSwagger.CategoriaSwagger;
 using Funkos.EjemplosSwagger.FunkosSwagger;
 using Funkos.EjemplosSwagger.ProveedorSwagger;
+using Funkos.Infrastructure.Data.DbContext;
 
 namespace Funkos.Infrastructure;
 

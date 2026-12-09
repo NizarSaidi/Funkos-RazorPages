@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 using CSharpFunctionalExtensions;
 using Funkos.Sharedd.Dtos.Categorias;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Funkos.Web.Auth;
 
 namespace Funkos.Web.Pages;
 
@@ -71,6 +72,13 @@ public class IndexModel(IFunkoService funkoService, ICategoriaService categoriaS
 
     public async Task<IActionResult> OnPostDeleteAsync(int id, CancellationToken cancellationToken)
     {
+        // El listado es público, pero borrar Funkos es solo para Admin.
+        // [Authorize] no se puede poner en un handler concreto de Razor Pages, así que se comprueba aquí.
+        if (!User.IsInRole(Politicas.RolAdmin))
+        {
+            return User.Identity?.IsAuthenticated == true ? Forbid() : Challenge();
+        }
+
         var result = await funkoService.DeleteAsync(id, cancellationToken);
         if (result.IsFailure)
         {

@@ -5,6 +5,8 @@ using Funkos.Service.Categoria;
 using Funkos.Sharedd.Dtos.Categorias;
 using Funkos.Sharedd.Dtos.Funkos;
 using Funkos.Web.Service;
+using Funkos.Web.Auth;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
@@ -15,6 +17,7 @@ namespace Funkos.Web.Pages;
 /// GET  /nuevo -> muestra el formulario vacío (con los desplegables de categoría y proveedor).
 /// POST /nuevo -> valida y llama a POST api/funko.
 /// </summary>
+[Authorize(Roles = Politicas.RolAdmin)] // Solo administradores pueden modificar el catálogo
 public class Nuevo(
     IFunkoService funkoService,
     ICategoriaService categoriaService,

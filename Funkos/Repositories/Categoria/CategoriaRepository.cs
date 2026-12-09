@@ -1,4 +1,5 @@
 ﻿using Funkos.DbContext;
+using Funkos.Infrastructure.Data.DbContext;
 using Microsoft.EntityFrameworkCore;
 using CategoriaModel = Funkos.Models.Categoria;
 

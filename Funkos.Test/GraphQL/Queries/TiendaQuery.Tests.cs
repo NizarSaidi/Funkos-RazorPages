@@ -3,6 +3,7 @@ using Funkos.DbContext;
 using Funkos.Errors;
 using Funkos.GraphQL.Queries;
 using Funkos.GraphQL.Types;
+using Funkos.Infrastructure.Data.DbContext;
 using Funkos.Models;
 using Funkos.Service;
 using Funkos.Service.Categoria;
