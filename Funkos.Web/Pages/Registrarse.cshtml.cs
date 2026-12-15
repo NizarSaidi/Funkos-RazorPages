@@ -3,10 +3,12 @@ using Funkos.Dto.Usuario;
 using Funkos.Errors;
 using Funkos.Service.Usuario;
 using Funkos.Web.Auth;
+using Funkos.Web.Location.culturas;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Localization;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace Funkos.Web.Pages;
@@ -16,7 +18,7 @@ namespace Funkos.Web.Pages;
 /// La cuenta se crea SIEMPRE con rol User y, al terminar, se inicia sesión automáticamente.
 /// </summary>
 [AllowAnonymous]
-public class Registrarse(IUsuarioService usuarioService, ILogger<Registrarse> logger) : PageModel
+public class Registrarse(IUsuarioService usuarioService, ILogger<Registrarse> logger, IHtmlLocalizer<SharedResource> localizador) : PageModel
 {
     /// <summary>Solo estos campos se enlazan desde el formulario: no hay Id ni Rol (asignación masiva).</summary>
     [BindProperty]
@@ -61,44 +63,44 @@ public class Registrarse(IUsuarioService usuarioService, ILogger<Registrarse> lo
                 CookieAuthenticationDefaults.AuthenticationScheme,
                 UsuarioClaims.CrearPrincipal(resultado.Value));
 
-            TempData["Exito"] = $"Cuenta creada. ¡Bienvenido/a, {resultado.Value.Nombre}!";
+            TempData["Exito"] = localizador["cuentaCreada"].Value + $", {resultado.Value.Nombre}!";
             return RedirectToPage("/Index");
         }
         catch (Exception ex)
         {
             logger.LogError(ex, "Error al registrar un usuario");
-            ModelState.AddModelError(string.Empty, "No se ha podido crear la cuenta. Inténtalo de nuevo más tarde.");
+            ModelState.AddModelError(string.Empty, localizador["errorCrearCuenta"].Value);
             return Page();
         }
     }
 }
-public class RegistroInput
+public class RegistroInput()
 {
-    [Required(ErrorMessage = "El nombre es obligatorio")]
-    [StringLength(100, ErrorMessage = "El nombre no puede superar los 100 caracteres")]
-    [Display(Name = "Nombre")]
+    [Required(ErrorMessage = "nombreObligatorio")]
+    [StringLength(100, ErrorMessage = "nombreMaximo100")]
+    [Display(Name = "nombre")]
     public string Nombre { get; set; } = string.Empty;
 
-    [Required(ErrorMessage = "El apellido es obligatorio")]
-    [StringLength(150, ErrorMessage = "El apellido no puede superar los 150 caracteres")]
-    [Display(Name = "Apellido")]
+    [Required(ErrorMessage = "apellidoObligatorio")]
+    [StringLength(150, ErrorMessage = "apellidoMaximo150")]
+    [Display(Name = "apellido")]
     public string Apellido { get; set; } = string.Empty;
 
-    [Required(ErrorMessage = "El email es obligatorio")]
-    [EmailAddress(ErrorMessage = "Debe ser un email válido")]
-    [StringLength(256, ErrorMessage = "El email no puede superar los 256 caracteres")]
-    [Display(Name = "Email")]
+    [Required(ErrorMessage = "emailObligatorio")]
+    [EmailAddress(ErrorMessage = "emailValido")]
+    [StringLength(256, ErrorMessage = "emailMaximo256")]
+    [Display(Name = "email")]
     public string Email { get; set; } = string.Empty;
 
-    [Required(ErrorMessage = "La contraseña es obligatoria")]
+    [Required(ErrorMessage = "contrasenaObligatoria")]
     [RegularExpression(UsuarioReglas.PasswordRegex, ErrorMessage = UsuarioReglas.PasswordMensaje)]
     [DataType(DataType.Password)]
-    [Display(Name = "Contraseña")]
+    [Display(Name = "contrasena")]
     public string Password { get; set; } = string.Empty;
 
-    [Required(ErrorMessage = "Repite la contraseña")]
-    [Compare(nameof(Password), ErrorMessage = "Las contraseñas no coinciden")]
+    [Required(ErrorMessage = "repetirContrasena")]
+    [Compare(nameof(Password), ErrorMessage = "contrasenasNoCoinciden")]
     [DataType(DataType.Password)]
-    [Display(Name = "Repetir contraseña")]
+    [Display(Name = "repetirContrasena")]
     public string ConfirmarPassword { get; set; } = string.Empty;
 }

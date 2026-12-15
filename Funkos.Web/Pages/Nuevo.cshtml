@@ -1,12 +1,13 @@
 @page "/nuevo"
 @model Funkos.Web.Pages.Nuevo
+@inject IHtmlLocalizer<SharedResource> Localizador
 <!-- PAGINA DONDE SE CREA EL FUNKO -->
 @{
-    ViewData["Title"] = "Nuevo Funko";
+    ViewData["Title"] = Localizador["new"];
 }
 
 <div class="container mt-4" style="max-width: 700px;">
-    <h1 class="mb-4">Nuevo Funko</h1>
+    <h1 class="mb-4">@Localizador["new"]</h1>
 
     <!-- enctype multipart: obligatorio para poder enviar el archivo de imagen -->
     <form method="post" enctype="multipart/form-data">
@@ -37,7 +38,7 @@
             <select asp-for="Input.CategoriaId"
                     asp-items="@(new SelectList(Model.Categorias, "IdY", "Name"))"
                     class="form-select">
-                <option value="">-- Selecciona --</option>
+                <option value="">@Localizador["seleccionar"]</option>
             </select>
             <span asp-validation-for="Input.CategoriaId" class="text-danger"></span>
         </div>
@@ -48,7 +49,7 @@
             <select asp-for="Input.ProveedorId"
                     asp-items="@(new SelectList(Model.Proveedores, "Id", "Name"))"
                     class="form-select">
-                <option value="">-- Selecciona --</option>
+                <option value="">@Localizador["seleccionar"]</option>
             </select>
             <span asp-validation-for="Input.ProveedorId" class="text-danger"></span>
         </div>
@@ -56,12 +57,12 @@
         <div class="mb-4">
             <label asp-for="Input.Image" class="form-label"></label>
             <input asp-for="Input.Image" type="file" accept="image/*" class="form-control" />
-            <div class="form-text">Opcional. Si no subes ninguna se usa la imagen por defecto.</div>
+            <div class="form-text">@Localizador["imagenOpcional"]</div>
         </div>
 
         <div class="d-flex gap-2">
-            <button type="submit" class="btn btn-success">Crear Funko</button>
-            <a asp-page="./Index" class="btn btn-outline-secondary">Cancelar</a>
+            <button type="submit" class="btn btn-success">@Localizador["crearFunko"]</button>
+            <a asp-page="./Index" class="btn btn-outline-secondary">@Localizador["cancelar"]</a>
         </div>
     </form>
 </div>

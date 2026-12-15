@@ -1,0 +1,450 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+            
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="inte" xml:space="preserve">
+        <value>?</value>
+    </data>
+    <!-- LAYOUT -->
+    <data name="tituloLayout" xml:space="preserve">
+        <value>Funkos Web</value>
+    </data>
+    <data name="catalogo" xml:space="preserve">
+        <value>კატალოგი</value>
+    </data>
+    <data name="new" xml:space="preserve">
+        <value>ახალი Funko</value>
+    </data>
+    <data name="login" xml:space="preserve">
+        <value>შესვლა</value>
+    </data>
+    <data name="registro" xml:space="preserve">
+        <value>რეგისტრაცია</value>
+    </data>
+    <data name="admin" xml:space="preserve">
+        <value>ადმინისტრატორი</value>
+    </data>
+    <data name="zona" xml:space="preserve">
+        <value>ჩემი ანგარიში</value>
+    </data>
+    <data name="carrito" xml:space="preserve">
+        <value>კალათა</value>
+    </data>
+    <data name="logout" xml:space="preserve">
+        <value>გამოსვლა</value>
+    </data>
+    <data name="espanol" xml:space="preserve">
+        <value>ესპანური</value>
+    </data>
+    <data name="ingles" xml:space="preserve">
+        <value>ინგლისური</value>
+    </data>
+    <data name="georgio" xml:space="preserve">
+        <value>ქართული</value>
+    </data>
+    <data name="lista" xml:space="preserve">
+        <value>Funkos-ის სია</value>
+    </data>
+
+    <!-- MENSAJES -->
+    <data name="cerrar" xml:space="preserve">
+        <value>დახურვა</value>
+    </data>
+
+    <!-- ACCESO DENEGADO -->
+    <data name="accesoD" xml:space="preserve">
+        <value>წვდომა აკრძალულია</value>
+    </data>
+    <data name="noPermiso" xml:space="preserve">
+        <value>თქვენ არ გაქვთ ამ განყოფილებაში შესვლის უფლება.</value>
+    </data>
+    <data name="volverC" xml:space="preserve">
+        <value>კატალოგში დაბრუნება</value>
+    </data>
+
+    <!-- INDEX -->
+    <data name="totalE" xml:space="preserve">
+        <value>ნაპოვნია სულ:</value>
+    </data>
+    <data name="catalogoAsp" xml:space="preserve">
+        <value>კატალოგი ASP.NET Core Razor Pages-ზე.</value>
+    </data>
+    <data name="github" xml:space="preserve">
+        <value>შესახებ / GitHub</value>
+    </data>
+    <data name="todas" xml:space="preserve">
+        <value>ყველა</value>
+    </data>
+    <data name="nombre" xml:space="preserve">
+        <value>სახელი</value>
+    </data>
+    <data name="buscarN" xml:space="preserve">
+        <value>ძებნა სახელით...</value>
+    </data>
+    <data name="precioMin" xml:space="preserve">
+        <value>მინიმალური ფასი</value>
+    </data>
+    <data name="precioMax" xml:space="preserve">
+        <value>მაქსიმალური ფასი</value>
+    </data>
+    <data name="stockmin" xml:space="preserve">
+        <value>მინიმალური მარაგი</value>
+    </data>
+    <data name="buscar" xml:space="preserve">
+        <value>ძებნა</value>
+    </data>
+    <data name="limpiarFiltros" xml:space="preserve">
+        <value>ფილტრების გასუფთავება</value>
+    </data>
+    <data name="nuevoFunko" xml:space="preserve">
+        <value>+ ახალი Funko</value>
+    </data>
+    <data name="eliminar" xml:space="preserve">
+        <value>წაშლა</value>
+    </data>
+    <data name="stock" xml:space="preserve">
+        <value>მარაგი:</value>
+    </data>
+    <data name="anadirCarrito" xml:space="preserve">
+        <value>კალათაში დამატება</value>
+    </data>
+    <data name="editar" xml:space="preserve">
+        <value>რედაქტირება</value>
+    </data>
+    <data name="eliminado" xml:space="preserve">
+        <value>წაშლილია</value>
+    </data>
+    <data name="sinFFiltro" xml:space="preserve">
+        <value>ფილტრის შესაბამისი Funko-ები ვერ მოიძებნა.</value>
+    </data>
+    <data name="siguiente" xml:space="preserve">
+        <value>შემდეგი</value>
+    </data>
+    <data name="anterior" xml:space="preserve">
+        <value>წინა</value>
+    </data>
+    <data name="noEliminado" xml:space="preserve">
+        <value>Funko-ს წაშლა ვერ მოხერხდა.</value>
+    </data>
+
+    <!-- CARRITO -->
+    <data name="tuCarrito" xml:space="preserve">
+        <value>თქვენი კალათა</value>
+    </data>
+    <data name="carritoVacio" xml:space="preserve">
+        <value>თქვენი კალათა ცარიელია.</value>
+    </data>
+    <data name="funko" xml:space="preserve">
+        <value>Funko</value>
+    </data>
+    <data name="precio" xml:space="preserve">
+        <value>ფასი</value>
+    </data>
+    <data name="cantidad" xml:space="preserve">
+        <value>რაოდენობა</value>
+    </data>
+    <data name="subtotal" xml:space="preserve">
+        <value>შუალედური ჯამი</value>
+    </data>
+    <data name="acciones" xml:space="preserve">
+        <value>მოქმედებები</value>
+    </data>
+    <data name="signoEur" xml:space="preserve">
+        <value>₾</value>
+    </data>
+    <data name="quitar" xml:space="preserve">
+        <value>ამოღება</value>
+    </data>
+    <data name="total" xml:space="preserve">
+        <value>სულ:</value>
+    </data>
+    <data name="unaUnidad" xml:space="preserve">
+        <value>1 ერთეული</value>
+    </data>
+    <data name="unidades" xml:space="preserve">
+        <value>ერთეულები</value>
+    </data>
+    <data name="vaciarC" xml:space="preserve">
+        <value>კალათის დაცარიელება</value>
+    </data>
+    <data name="seguirC" xml:space="preserve">
+        <value>შოპინგის გაგრძელება</value>
+    </data>
+    <data name="funkoNoExiste" xml:space="preserve">
+        <value>Funko, რომლის დამატებასაც ცდილობდით, აღარ არსებობს.</value>
+    </data>
+    <data name="sinStock" xml:space="preserve">
+        <value>მარაგში აღარ არის</value>
+    </data>
+    <data name="anadidoC" xml:space="preserve">
+        <value>კალათაში დაემატა.</value>
+    </data>
+    <data name="funkoRetirado" xml:space="preserve">
+        <value>Funko კალათიდან ამოღებულია.</value>
+    </data>
+    <data name="funkoSinCarrito" xml:space="preserve">
+        <value>ეს Funko უკვე აღარ იყო კალათაში.</value>
+    </data>
+    <data name="carritoVaciado" xml:space="preserve">
+        <value>კალათა დაცარიელდა.</value>
+    </data>
+
+    <!-- DETALLES -->
+    <data name="detallesFunko" xml:space="preserve">
+        <value>დეტალები</value>
+    </data>
+    <data name="funkoDatosNoEncontrados" xml:space="preserve">
+        <value>Funko-ს მონაცემები ვერ მოიძებნა.</value>
+    </data>
+    <data name="volverListado" xml:space="preserve">
+        <value>სიაში დაბრუნება</value>
+    </data>
+    <data name="stockNoDisponibleFunko" xml:space="preserve">
+        <value>ამ Funko-ს მარაგში აღარ აქვს.</value>
+    </data>
+    <data name="unidadesAnadidasCarrito" xml:space="preserve">
+        <value>დაემატა {0} ერთეული {1} კალათაში.</value> 
+    </data>
+
+    <!-- EDITAR -->
+    <data name="seleccionar" xml:space="preserve">
+        <value>-- აირჩიეთ --</value>
+    </data>
+    <data name="imagenActual" xml:space="preserve">
+        <value>მიმდინარე სურათი</value>
+    </data>
+    <data name="mantenerImagen" xml:space="preserve">
+        <value>დატოვეთ ცარიელი, რათა შეინარჩუნოთ მიმდინარე სურათი.</value>
+    </data>
+    <data name="guardarCambios" xml:space="preserve">
+        <value>ცვლილებების შენახვა</value>
+    </data>
+    <data name="nombreObligatorio" xml:space="preserve">
+        <value>სახელის მითითება სავალდებულოა</value>
+    </data>
+    <data name="longitudNombreFunko" xml:space="preserve">
+        <value>1-დან 100 სიმბოლომდე</value>
+    </data>
+    <data name="precioObligatorio" xml:space="preserve">
+        <value>ფასის მითითება სავალდებულოა</value>
+    </data>
+    <data name="crearcuenta" xml:space="preserve">
+      <value>ანგარიშის შექმნა</value>
+    </data>
+    <data name="cancelar" xml:space="preserve">
+        <value>გაუქმება</value>
+    </data>
+    <data name="rangoPrecio" xml:space="preserve">
+        <value>ფასი უნდა იყოს 1-დან 10000 ₾-მდე</value>
+    </data>
+    <data name="stockMayorCero" xml:space="preserve">
+        <value>მარაგი უნდა იყოს 0-ზე მეტი</value>
+    </data>
+    <data name="seleccionarCategoria" xml:space="preserve">
+        <value>აირჩიეთ კატეგორია</value>
+    </data>
+    <data name="categoria" xml:space="preserve">
+        <value>კატეგორია</value>
+    </data>
+    <data name="seleccionarProveedor" xml:space="preserve">
+        <value>აირჩიეთ მომწოდებელი</value>
+    </data>
+    <data name="proveedor" xml:space="preserve">
+        <value>მომწოდებელი</value>
+    </data>
+    <data name="nuevaImagen" xml:space="preserve">
+        <value>ახალი სურათი</value>
+    </data>
+
+    <!-- ELIMINAR -->
+    <data name="confirmarEliminacion" xml:space="preserve">
+        <value>წაშლის დადასტურება</value>
+    </data>
+    <data name="funkoNoEncontrado" xml:space="preserve">
+        <value>მითითებული Funko ვერ მოიძებნა.</value>
+    </data>
+    <data name="confirmarEliminarFunko" xml:space="preserve">
+        <value>დარწმუნებული ხართ, რომ გსურთ Funko-ს წაშლა</value>
+    </data>
+    <data name="accionIrreversible" xml:space="preserve">
+        <value>ამ მოქმედების გაუქმება შეუძლებელია.</value>
+    </data>
+    <data name="id" xml:space="preserve">
+        <value>ID</value>
+    </data>
+    <data name="confirmarEliminar" xml:space="preserve">
+        <value>დიახ, წაშლა</value>
+    </data>
+
+    <!-- ERROR -->
+    <data name="error" xml:space="preserve">
+        <value>შეცდომა</value>
+    </data>
+    <data name="errorProcesarSolicitud" xml:space="preserve">
+        <value>თქვენი მოთხოვნის დამუშავებისას შეცდომა მოხდა.</value>
+    </data>
+    <data name="requestId" xml:space="preserve">
+        <value>მოთხოვნის ID:</value>
+    </data>
+    <data name="developmentMode" xml:space="preserve">
+        <value>Development Mode</value>
+    </data>
+    <data name="developmentModeDescripcion" xml:space="preserve">
+        <value>Development გარემოზე გადასვლა აჩვენებს მომხდარი შეცდომის დეტალურ ინფორმაციას.</value>
+    </data>
+    <data name="developmentModeAdvertencia" xml:space="preserve">
+        <value>Development გარემო არ უნდა იყოს ჩართული განთავსებულ აპლიკაციებში. ამან შესაძლოა გამონაკლისების შესახებ სენსიტიური ინფორმაცია მომხმარებლებს აჩვენოს.</value>
+    </data>
+    <data name="developmentModeInstrucciones" xml:space="preserve">
+        <value>ადგილობრივი გამართვისთვის ჩართეთ Development გარემო ASPNETCORE_ENVIRONMENT გარემოს ცვლადის მნიშვნელობის Development-ზე დაყენებით და აპლიკაციის გადატვირთვით.</value>
+    </data>
+
+    <!-- LOGIN -->
+    <data name="correoEjemplo" xml:space="preserve">
+        <value>email@example.com</value>
+    </data>
+    <data name="introducirContrasena" xml:space="preserve">
+        <value>შეიყვანეთ თქვენი პაროლი</value>
+    </data>
+    <data name="entrar" xml:space="preserve">
+        <value>შესვლა</value>
+    </data>
+    <data name="noTienesCuenta" xml:space="preserve">
+        <value>არ გაქვთ ანგარიში? დარეგისტრირდით</value>
+    </data>
+    <data name="aqui" xml:space="preserve">
+        <value>აქ</value>
+    </data>
+    <data name="bienvenido" xml:space="preserve">
+        <value>კეთილი იყოს თქვენი მობრძანება!</value>
+    </data>
+    <data name="errorInicioSesion" xml:space="preserve">
+        <value>შესვლა ვერ მოხერხდა. გთხოვთ, სცადოთ მოგვიანებით.</value>
+    </data>
+    <data name="emailObligatorio" xml:space="preserve">
+        <value>ელფოსტის მითითება სავალდებულოა</value>
+    </data>
+    <data name="emailValido" xml:space="preserve">
+        <value>შეიყვანეთ სწორი ელფოსტის მისამართი</value>
+    </data>
+    <data name="email" xml:space="preserve">
+        <value>ელფოსტა</value>
+    </data>
+    <data name="contrasenaObligatoria" xml:space="preserve">
+        <value>პაროლის მითითება სავალდებულოა</value>
+    </data>
+    <data name="contrasena" xml:space="preserve">
+        <value>პაროლი</value>
+    </data>
+    <data name="recordarme" xml:space="preserve">
+        <value>დამიმახსოვრე</value>
+    </data>
+
+    <!-- LOGOUT -->
+    <data name="confirmarCerrarSesion" xml:space="preserve">
+        <value>დარწმუნებული ხართ, რომ გსურთ ანგარიშიდან გამოსვლა</value>
+    </data>
+    <data name="sesionCerrada" xml:space="preserve">
+        <value>თქვენ წარმატებით გამოხვედით სისტემიდან.</value>
+    </data>
+
+    <!-- MIZONA -->
+    <data name="cambiarContrasenaOpcional" xml:space="preserve">
+        <value>პაროლის შეცვლა (არასავალდებულო)</value>
+    </data>
+    <data name="instruccionesCambiarContrasena" xml:space="preserve">
+        <value>დატოვეთ ცარიელი თქვენი მიმდინარე პაროლის შესანარჩუნებლად. მის შესაცვლელად ჯერ შეიყვანეთ მიმდინარე პაროლი.</value>
+    </data>
+    <data name="datosActualizados" xml:space="preserve">
+        <value>თქვენი მონაცემები წარმატებით განახლდა.</value>
+    </data>
+    <data name="datosConContrasenaActualizados" xml:space="preserve">
+        <value>თქვენი მონაცემები და პაროლი წარმატებით განახლდა.</value>
+    </data>
+    <data name="errorActualizarPerfil" xml:space="preserve">
+        <value>მომხმარებლის პროფილის განახლებისას შეცდომა მოხდა.</value>
+    </data>
+    <data name="errorGuardarCambios" xml:space="preserve">
+        <value>ცვლილებების შენახვა ვერ მოხერხდა. გთხოვთ, სცადოთ მოგვიანებით.</value>
+    </data>
+    <data name="nombreMaximo100" xml:space="preserve">
+        <value>სახელი არ უნდა აღემატებოდეს 100 სიმბოლოს</value>
+    </data>
+    <data name="apellidoObligatorio" xml:space="preserve">
+        <value>გვარის მითითება სავალდებულოა</value>
+    </data>
+    <data name="apellidoMaximo150" xml:space="preserve">
+        <value>გვარი არ უნდა აღემატებოდეს 150 სიმბოლოს</value>
+    </data>
+    <data name="emailMaximo256" xml:space="preserve">
+        <value>ელფოსტა არ უნდა აღემატებოდეს 256 სიმბოლოს</value>
+    </data>
+    <data name="apellido" xml:space="preserve">
+        <value>გვარი</value>
+    </data>
+    <data name="contrasenaActual" xml:space="preserve">
+        <value>მიმდინარე პაროლი</value>
+    </data>
+    <data name="nuevaContrasena" xml:space="preserve">
+        <value>ახალი პაროლი</value>
+    </data>
+    <data name="contrasenasNoCoinciden" xml:space="preserve">
+        <value>პაროლები ერთმანეთს არ ემთხვევა</value>
+    </data>
+    <data name="repetirNuevaContrasena" xml:space="preserve">
+        <value>გაიმეორეთ ახალი პაროლი</value>
+    </data>
+
+    <!-- NUEVO -->
+    <data name="imagenOpcional" xml:space="preserve">
+        <value>არასავალდებულოა. თუ სურათს არ ატვირთავთ, გამოყენებული იქნება ნაგულისხმევი სურათი.</value>
+    </data>
+    <data name="crearFunko" xml:space="preserve">
+        <value>Funko-ს შექმნა</value>
+    </data>
+    <data name="stockNoNegativo" xml:space="preserve">
+        <value>მარაგი არ შეიძლება იყოს უარყოფითი</value>
+    </data>
+    <data name="imagen" xml:space="preserve">
+        <value>სურათი</value>
+    </data>
+
+    <!-- REGISTRARSE -->
+    <data name="requisitosContrasena" xml:space="preserve">
+        <value>მინიმუმ 8 სიმბოლო, მინიმუმ ერთი ასოთი და ერთი ციფრით.</value>
+    </data>
+    <data name="yaTienesCuenta" xml:space="preserve">
+        <value>უკვე გაქვთ ანგარიში?</value>
+    </data>
+    <data name="iniciarSesion" xml:space="preserve">
+        <value>შედით სისტემაში</value>
+    </data>
+    <data name="cuentaCreada" xml:space="preserve">
+        <value>ანგარიში შეიქმნა. კეთილი იყოს თქვენი მობრძანება,</value>
+    </data>
+    <data name="errorRegistrarUsuario" xml:space="preserve">
+        <value>მომხმარებლის რეგისტრაციისას შეცდომა მოხდა.</value>
+    </data>
+    <data name="errorCrearCuenta" xml:space="preserve">
+        <value>ანგარიშის შექმნა ვერ მოხერხდა. გთხოვთ, სცადოთ მოგვიანებით.</value>
+    </data>
+    <data name="repetirContrasena" xml:space="preserve">
+        <value>გაიმეორეთ პაროლი</value>
+    </data>
+</root>

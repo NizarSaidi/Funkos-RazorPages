@@ -1,8 +1,10 @@
 ﻿using Funkos.Service;
 using Funkos.Service.Categoria;
 using Funkos.Sharedd.Dtos.Funkos;
+using Funkos.Web.Location.culturas;
 using Funkos.Web.Service;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Localization;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace Funkos.Web.Pages;
@@ -14,7 +16,7 @@ namespace Funkos.Web.Pages;
 public class Detalles(
     IFunkoService funkoService,
     ICategoriaService categoriaService,
-    ProveedorApiService proveedorService) : PageModel
+    ProveedorApiService proveedorService, IHtmlLocalizer<SharedResource> localizador) : PageModel
 {
     [BindProperty(SupportsGet = true)]
     public long Id { get; set; }
@@ -24,9 +26,6 @@ public class Detalles(
     public string? NombreCategoria { get; set; }
 
     public string? NombreProveedor { get; set; }
-
-    [TempData]
-    public string? MensajeCarrito { get; set; }
 
     public async Task<IActionResult> OnGetAsync(CancellationToken cancellationToken)
     {
@@ -39,7 +38,7 @@ public class Detalles(
         return Page();
     }
 
-    public async Task<IActionResult> OnPostAddToCartAsync(CancellationToken cancellationToken)
+    public async Task<IActionResult> OnPostAddToCartAsync(int cantidad = 1, CancellationToken cancellationToken = default)
     {
         var cargado = await CargarDatosAsync(cancellationToken);
         if (!cargado || Funko is null)
@@ -49,19 +48,20 @@ public class Detalles(
 
         if (Funko.Stock <= 0)
         {
-            MensajeCarrito = "No hay stock disponible para este Funko.";
+            TempData["Error"] = localizador["stockNoDisponibleFunko"].Value;
             return RedirectToPage(new { id = Id });
         }
 
-        // Conecta aquí tu servicio o sesión del carrito (ej. carritoService.AddAsync(Funko.Id, 1))
-        MensajeCarrito = $"\"{Funko.Name}\" se añadió al carrito.";
+        cantidad = Math.Clamp(cantidad, 1, Funko.Stock);
+
+        TempData["Exito"] = localizador["unidadesAnadidasCarrito", cantidad, Funko.Name].Value;
         return RedirectToPage(new { id = Id });
     }
 
     private async Task<bool> CargarDatosAsync(CancellationToken cancellationToken)
     {
         var result = await funkoService.GetByIdAsync(Id, cancellationToken);
-        if (result.IsFailure)
+        if (result.IsFailure || result.Value is null)
         {
             return false;
         }

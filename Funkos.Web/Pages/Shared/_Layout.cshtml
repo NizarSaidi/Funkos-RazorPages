@@ -1,4 +1,5 @@
-﻿<!DOCTYPE html>
+﻿@inject IHtmlLocalizer<SharedResource> Localizador
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8"/>
@@ -8,12 +9,14 @@
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css"/>
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true"/>
     <link rel="stylesheet" href="~/Funkos.Web.styles.css" asp-append-version="true"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flag-icons/css/flag-icons.min.css" />
+    
 </head>
 <body>
 <header>
     <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
         <div class="container">
-            <a class="navbar-brand" asp-area="" asp-page="/Index">Funkos</a>
+            <a class="navbar-brand" asp-area="" asp-page="/Index">@Localizador["funko"]</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
                     aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
@@ -21,13 +24,13 @@
             <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
                 <ul class="navbar-nav flex-grow-1">
                     <li class="nav-item">
-                        <a class="nav-link text-dark" asp-area="" asp-page="/Index">Catálogo</a>
+                        <a class="nav-link text-dark" asp-area="" asp-page="/Index">@Localizador["catalogo"]</a>
                     </li>
                     @* Opciones de administración: solo se pintan para Admin (además están protegidas en el servidor) *@
                     @if (User.IsInRole(Politicas.RolAdmin))
                     {
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-page="/Nuevo">Nuevo Funko</a>
+                            <a class="nav-link text-dark" asp-area="" asp-page="/Nuevo">@Localizador["new"]</a>
                         </li>
                     }
                 </ul>
@@ -35,9 +38,8 @@
                 @if (User.Identity?.IsAuthenticated != true)
                 {
                     <div class="d-flex gap-2 justify-content-end">
-                        <a asp-page="/Carrito" class="btn btn-outline-primary">Carrito</a>
-                        <a asp-page="/LogIn" class="btn btn-success">Log In</a>
-                        <a asp-page="/Registrarse" class="btn btn-primary">Registrarse</a>
+                        <a asp-page="/LogIn" class="btn btn-success">@Localizador["login"]</a>
+                        <a asp-page="/Registrarse" class="btn btn-primary">@Localizador["registro"]</a>
                     </div>
                 }
                 else
@@ -47,15 +49,24 @@
                             @User.Identity?.Name
                             @if (User.IsInRole(Politicas.RolAdmin))
                             {
-                                <span class="badge bg-danger">Admin</span>
+                                <span class="badge bg-danger">@Localizador["admin"]</span>
                             }
                         </span>
-                        <a asp-page="/Carrito" class="btn btn-outline-primary">Carrito</a>
-                        <a asp-page="/MiZona" class="btn btn-success">Mi Zona</a>
-                        <a asp-page="/Carrito" class="btn btn-success">Carrito</a>
+                       
+                        <a asp-page="/Carrito" class="btn btn-outline-primary">@Localizador["carrito"]</a>
+                        <a asp-page="/MiZona" class="btn btn-success">@Localizador["zona"]</a>
+                        
                         @* Logout por POST con token antiforgery (no por un simple enlace GET) *@
                         <form method="post" asp-page="/LogOut" class="d-inline">
-                            <button type="submit" class="btn btn-danger">Log Out</button>
+                            <button type="submit" class="btn btn-danger">@Localizador["logout"]</button>
+                        </form>
+                        
+                        <form method="post" class="d-inline">
+                            <select>
+                                <option><span class="fi fi-es"></span>@Localizador["espanol"]</option>
+                                <option><span class="fi fi-us"></span>@Localizador["ingles"]</option>
+                                <option><span class="fi fi-ge" aria-hidden="true"></span>@Localizador["georgio"]</option>
+                            </select>
                         </form>
                     </div>
                 }
@@ -72,7 +83,7 @@
 
 <footer class="border-top footer text-muted">
     <div class="container">
-        &copy; @DateTime.Now.Year - Lista de Funkos
+        &copy; @DateTime.Now.Year - @Localizador["lista"]
     </div>
 </footer>
 

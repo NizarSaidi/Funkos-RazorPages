@@ -6,6 +6,8 @@ using Funkos.Infrastructure.Data;
 using Funkos.Infrastructure.Data.DbContext;
 using Funkos.Models;
 using Funkos.Web.Auth;
+using Funkos.Web.Location;
+using Funkos.Web.Location.culturas;
 using Funkos.Web.Service;
 using Funkos.Web.Service.Carrito;
 using Microsoft.AspNetCore.Authentication.Cookies;
@@ -24,6 +26,9 @@ CultureInfo.DefaultThreadCurrentUICulture = cultura;
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.Services.AddLocalization(options => options.ResourcesPath = "Location/culturas");
+builder.Services.AddRazorPages().AddViewLocalization().AddDataAnnotationsLocalization();
+
 // Add services to the container.
 // Autorización en el servidor por convenciones (además de los [Authorize] de cada PageModel):
 // - Las páginas que modifican Funkos -> solo Admin
@@ -36,7 +41,11 @@ builder.Services.AddRazorPages(options =>
     options.Conventions.AuthorizePage("/Eliminar", Politicas.SoloAdmin);
     options.Conventions.AuthorizePage("/MiZona");
     options.Conventions.AuthorizePage("/Carrito");
-});
+}).AddDataAnnotationsLocalization(options =>
+{
+    options.DataAnnotationLocalizerProvider = (type, factory) =>
+        factory.Create(typeof(SharedResource));
+});;
 
 builder.Services.AddScoped(sp => new HttpClient { BaseAddress = new Uri("http://localhost:5175/") });
 
@@ -123,6 +132,7 @@ app.UseExceptionHandler("/Error");
 // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
 app.UseHsts();
 }
+app.UseAppLocalization(); //Antes para que se confugure el idioma
 
 app.UseRouting();
 

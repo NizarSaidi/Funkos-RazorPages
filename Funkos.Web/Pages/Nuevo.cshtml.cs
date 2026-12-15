@@ -6,8 +6,10 @@ using Funkos.Sharedd.Dtos.Categorias;
 using Funkos.Sharedd.Dtos.Funkos;
 using Funkos.Web.Service;
 using Funkos.Web.Auth;
+using Funkos.Web.Location.culturas;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Localization;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace Funkos.Web.Pages;
@@ -21,7 +23,7 @@ namespace Funkos.Web.Pages;
 public class Nuevo(
     IFunkoService funkoService,
     ICategoriaService categoriaService,
-    ProveedorApiService proveedorService) : PageModel
+    ProveedorApiService proveedorService, IHtmlLocalizer<SharedResource> localizador) : PageModel
 {
     /// <summary>Datos del formulario. Solo se enlaza en POST.</summary>
     [BindProperty]
@@ -95,30 +97,30 @@ public class Nuevo(
 /// Modelo del formulario (mismas reglas que FunkoCreateDto, pero con propiedades
 /// normales para que el model binding de Razor Pages funcione sin problemas).
 /// </summary>
-public class NuevoFunkoInput
+public class NuevoFunkoInput()
 {
-    [Required(ErrorMessage = "El nombre es obligatorio")]
-    [StringLength(100, MinimumLength = 1, ErrorMessage = "Entre 1 y 100 caracteres")]
+    [Required(ErrorMessage = "nombreObligatorio")]
+    [StringLength(100, MinimumLength = 1, ErrorMessage = "longitudNombreFunko")]
     [Display(Name = "Nombre")]
     public string Name { get; set; } = string.Empty;
 
-    [Required(ErrorMessage = "El precio es obligatorio")]
-    [Range(1, 10000, ErrorMessage = "El precio debe estar entre 1 y 10000 €")]
+    [Required(ErrorMessage = "precioObligatorio")]
+    [Range(1, 10000, ErrorMessage = "rangoPrecio")]
     public decimal Precio { get; set; }
 
-    [Range(0, int.MaxValue, ErrorMessage = "El stock no puede ser negativo")]
+    [Range(0, int.MaxValue, ErrorMessage = "stockNoNegativo")]
     public int Stock { get; set; }
 
-    [Required(ErrorMessage = "Selecciona una categoría")]
-    [Display(Name = "Categoría")]
+    [Required(ErrorMessage = "seleccionarCategoria")]
+    [Display(Name = "categoria")]
     public string CategoriaId { get; set; } = string.Empty;
 
     // El valor lo pone el desplegable: el id de MongoDB del proveedor elegido
-    [Required(ErrorMessage = "Selecciona un proveedor")]
-    [Display(Name = "Proveedor")]
+    [Required(ErrorMessage = "seleccionarProveedor")]
+    [Display(Name = "proveedor")]
     public string ProveedorId { get; set; } = string.Empty;
 
     // Opcional: si no se sube, la API pone la imagen por defecto
-    [Display(Name = "Imagen")]
+    [Display(Name = "imagen")]
     public IFormFile? Image { get; set; }
 }

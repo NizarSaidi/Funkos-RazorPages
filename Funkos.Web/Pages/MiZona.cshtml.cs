@@ -5,10 +5,12 @@ using Funkos.Models;
 using Funkos.Service.Usuario;
 using Funkos.Sharedd.Error;
 using Funkos.Web.Auth;
+using Funkos.Web.Location.culturas;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Localization;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace Funkos.Web.Pages;
@@ -19,7 +21,7 @@ namespace Funkos.Web.Pages;
 /// El rol se muestra pero no se puede cambiar.
 /// </summary>
 [Authorize]
-public class MiZona(IUsuarioService usuarioService, ILogger<MiZona> logger) : PageModel
+public class MiZona(IUsuarioService usuarioService, ILogger<MiZona> logger, IHtmlLocalizer<SharedResource> localizador) : PageModel
 {
     [BindProperty]
     public PerfilInput Input { get; set; } = new();
@@ -37,7 +39,7 @@ public class MiZona(IUsuarioService usuarioService, ILogger<MiZona> logger) : Pa
 
         var u = resultado.Value;
         Rol = u.Rol;
-        Input = new PerfilInput { Nombre = u.Nombre, Apellido = u.Apellido, Email = u.Email };
+        Input = new PerfilInput() { Nombre = u.Nombre, Apellido = u.Apellido, Email = u.Email };
         return Page();
     }
 
@@ -83,15 +85,15 @@ public class MiZona(IUsuarioService usuarioService, ILogger<MiZona> logger) : Pa
                 UsuarioClaims.CrearPrincipal(resultado.Value));
 
             TempData["Exito"] = string.IsNullOrWhiteSpace(Input.NuevaPassword)
-                ? "Tus datos se han actualizado correctamente"
-                : "Tus datos y tu contraseña se han actualizado correctamente";
+                ? localizador["datosActualizados"].Value
+                : localizador["datosConContrasenaActualizados"].Value;
 
             return RedirectToPage(); // Post-Redirect-Get
         }
         catch (Exception ex)
         {
             logger.LogError(ex, "Error al actualizar el perfil del usuario {Id}", id);
-            ModelState.AddModelError(string.Empty, "No se han podido guardar los cambios. Inténtalo de nuevo más tarde.");
+            ModelState.AddModelError(string.Empty, localizador["errorGuardarCambios"].Value);
             await CargarRolAsync(id.Value, cancellationToken);
             return Page();
         }
@@ -104,36 +106,36 @@ public class MiZona(IUsuarioService usuarioService, ILogger<MiZona> logger) : Pa
     }
 }
 /// <summary>Campos editables. No hay Id ni Rol: no se pueden "colar" en el POST.</summary>
-public class PerfilInput
+public class PerfilInput()
 {
-    [Required(ErrorMessage = "El nombre es obligatorio")]
-    [StringLength(100, ErrorMessage = "El nombre no puede superar los 100 caracteres")]
-    [Display(Name = "Nombre")]
+    [Required(ErrorMessage = "nombreObligatorio")]
+    [StringLength(100, ErrorMessage = "nombreMaximo100")]
+    [Display(Name = "nombre")]
     public string Nombre { get; set; } = string.Empty;
 
-    [Required(ErrorMessage = "El apellido es obligatorio")]
-    [StringLength(150, ErrorMessage = "El apellido no puede superar los 150 caracteres")]
-    [Display(Name = "Apellido")]
+    [Required(ErrorMessage = "apellidoObligatorio")]
+    [StringLength(150, ErrorMessage = "apellidoMaximo150")]
+    [Display(Name = "apellido")]
     public string Apellido { get; set; } = string.Empty;
 
-    [Required(ErrorMessage = "El email es obligatorio")]
-    [EmailAddress(ErrorMessage = "Debe ser un email válido")]
-    [StringLength(256, ErrorMessage = "El email no puede superar los 256 caracteres")]
-    [Display(Name = "Email")]
+    [Required(ErrorMessage = "emailObligatorio")]
+    [EmailAddress(ErrorMessage = "emailValido")]
+    [StringLength(256, ErrorMessage = "emailMaximo256")]
+    [Display(Name = "email")]
     public string Email { get; set; } = string.Empty;
 
     /// <summary>Solo hace falta para cambiar la contraseña.</summary>
     [DataType(DataType.Password)]
-    [Display(Name = "Contraseña actual")]
+    [Display(Name = "contrasenaActual")]
     public string? PasswordActual { get; set; }
 
     [RegularExpression(UsuarioReglas.PasswordRegex, ErrorMessage = UsuarioReglas.PasswordMensaje)]
     [DataType(DataType.Password)]
-    [Display(Name = "Nueva contraseña")]
+    [Display(Name = "nuevaContrasena")]
     public string? NuevaPassword { get; set; }
 
-    [Compare(nameof(NuevaPassword), ErrorMessage = "Las contraseñas no coinciden")]
+    [Compare(nameof(NuevaPassword), ErrorMessage = "contrasenasNoCoinciden")]
     [DataType(DataType.Password)]
-    [Display(Name = "Repetir nueva contraseña")]
+    [Display(Name = "repetirNuevaContrasena")]
     public string? ConfirmarPassword { get; set; }
 }

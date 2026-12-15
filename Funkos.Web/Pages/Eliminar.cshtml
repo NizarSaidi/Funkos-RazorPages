@@ -1,5 +1,6 @@
 @page "/eliminar"
 @model Funkos.Web.Pages.Eliminar
+@inject IHtmlLocalizer<SharedResource> Localizador
 @{
     ViewData["Title"] = $"Eliminar Funko #{Model.Id}";
     var apiBaseUrl = "http://localhost:5175/";
@@ -35,16 +36,16 @@
                 <div class="col-md-8">
                     <div class="card-body">
                         <dl class="row mb-0">
-                            <dt class="col-sm-4">ID</dt>
+                            <dt class="col-sm-4">@Localizador["id"]</dt>
                             <dd class="col-sm-8">#@Model.Funko.Id</dd>
 
-                            <dt class="col-sm-4">Nombre</dt>
+                            <dt class="col-sm-4">@Localizador["nombre"]</dt>
                             <dd class="col-sm-8">@Model.Funko.Name</dd>
 
-                            <dt class="col-sm-4">Precio</dt>
+                            <dt class="col-sm-4">@Localizador["precio"]</dt>
                             <dd class="col-sm-8">@Model.Funko.Precio.ToString("C")</dd>
 
-                            <dt class="col-sm-4">Stock</dt>
+                            <dt class="col-sm-4">@Localizador["stock"]</dt>
                             <dd class="col-sm-8">@Model.Funko.Stock unidades</dd>
                         </dl>
                     </div>
@@ -55,8 +56,8 @@
         <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
 
         <form method="post" asp-route-id="@Model.Id" class="d-flex gap-2">
-            <button type="submit" class="btn btn-danger">Sí, ELIMINAR</button>
-            <a asp-page="./Index" class="btn btn-outline-secondary">Cancelar</a>
+            <button type="submit" class="btn btn-danger">@Localizador["confirmarEliminar"]</button>
+            <a asp-page="./Index" class="btn btn-outline-secondary">@Localizador["cancelar"]</a>
         </form>
     }
 </div>

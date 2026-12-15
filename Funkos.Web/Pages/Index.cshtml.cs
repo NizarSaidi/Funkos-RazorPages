@@ -7,10 +7,12 @@ using CSharpFunctionalExtensions;
 using Funkos.Sharedd.Dtos.Categorias;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Funkos.Web.Auth;
+using Funkos.Web.Location.culturas;
+using Microsoft.AspNetCore.Mvc.Localization;
 
 namespace Funkos.Web.Pages;
 
-public class IndexModel(IFunkoService funkoService, ICategoriaService categoriaService) : PageModel
+public class IndexModel(IFunkoService funkoService, ICategoriaService categoriaService, IHtmlLocalizer<SharedResource> localizador) : PageModel
 {
     /*
      * En cada página Razor traducimos los GET y POST a los verbos de la API. EJ: aquí en Index, con listado y borrado de funkos:

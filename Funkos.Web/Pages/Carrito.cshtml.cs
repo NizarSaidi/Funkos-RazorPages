@@ -1,7 +1,9 @@
 using Funkos.Service;
+using Funkos.Web.Location.culturas;
 using Funkos.Web.Service.Carrito;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Localization;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace Funkos.Web.Pages;
@@ -10,7 +12,7 @@ namespace Funkos.Web.Pages;
 /// Página del carrito guardado en sesión con patrón Post-Redirect-Get y TempData.
 /// </summary>
 [Authorize]
-public class CarritoModel(ICarritoService carritoService, IFunkoService funkoService) : PageModel
+public class CarritoModel(ICarritoService carritoService, IFunkoService funkoService, IHtmlLocalizer<SharedResource> localizador) : PageModel
 {
     public IReadOnlyList<LineaCarrito> Lineas { get; private set; } = [];
 
@@ -21,19 +23,19 @@ public class CarritoModel(ICarritoService carritoService, IFunkoService funkoSer
         var result = await funkoService.GetByIdAsync(id, cancellationToken);
         if (result.IsFailure)
         {
-            TempData["Error"] = "El Funko que intentabas añadir ya no existe.";
+            TempData["Error"] = localizador["funkoNoExiste"].Value;
             return RedirectToPage("/Index");
         }
 
         var funko = result.Value;
         if (funko.Stock <= 0)
         {
-            TempData["Error"] = $"No hay stock disponible de \"{funko.Name}\".";
+            TempData["Error"] = localizador["sinStock", funko.Name].Value;
             return RedirectToPage();
         }
 
         var linea = carritoService.Agregar(funko);
-        TempData["Exito"] = $"\"{linea.Nombre}\" se ha añadido al carrito.";
+        TempData["Exito"] = localizador[linea.Nombre, "anadidoC"].Value;;
         return RedirectToPage();
     }
 
@@ -42,8 +44,8 @@ public class CarritoModel(ICarritoService carritoService, IFunkoService funkoSer
         var quitada = carritoService.Quitar(id);
 
         TempData[quitada ? "Exito" : "Error"] = quitada
-            ? "Funko retirado del carrito."
-            : "Ese Funko ya no estaba en el carrito.";
+            ? localizador["funkoRetirado"].Value
+            : localizador["funkoSinCarrito"].Value;
 
         return RedirectToPage();
     }
@@ -51,7 +53,7 @@ public class CarritoModel(ICarritoService carritoService, IFunkoService funkoSer
     public IActionResult OnPostVaciarAsync()
     {
         carritoService.Vaciar();
-        TempData["Exito"] = "Carrito vaciado.";
+        TempData["Exito"] = localizador["carritoVaciado"].Value;
         return RedirectToPage();
     }
 }

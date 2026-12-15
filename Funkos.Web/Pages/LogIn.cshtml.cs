@@ -1,10 +1,12 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using Funkos.Service.Usuario;
 using Funkos.Web.Auth;
+using Funkos.Web.Location.culturas;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Localization;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace Funkos.Web.Pages;
@@ -14,7 +16,7 @@ namespace Funkos.Web.Pages;
 /// Si las credenciales son correctas se emite la cookie de autenticación.
 /// </summary>
 [AllowAnonymous]
-public class LogIn(IUsuarioService usuarioService, ILogger<LogIn> logger) : PageModel
+public class LogIn(IUsuarioService usuarioService, ILogger<LogIn> logger, IHtmlLocalizer<SharedResource> localizador) : PageModel
 {
     [BindProperty]
     public LoginInput Input { get; set; } = new();
@@ -59,7 +61,7 @@ public class LogIn(IUsuarioService usuarioService, ILogger<LogIn> logger) : Page
                     AllowRefresh = true
                 });
 
-            TempData["Exito"] = $"Bienvenido/a, {resultado.Value.Nombre}";
+            TempData["Exito"] = localizador["bienvenido"].Value + $"{resultado.Value.Nombre}";
 
             // Solo se redirige a URLs locales (evita redirecciones abiertas a otros dominios)
             if (!string.IsNullOrEmpty(ReturnUrl) && Url.IsLocalUrl(ReturnUrl))
@@ -70,24 +72,24 @@ public class LogIn(IUsuarioService usuarioService, ILogger<LogIn> logger) : Page
         catch (Exception ex)
         {
             logger.LogError(ex, "Error al iniciar sesión");
-            ModelState.AddModelError(string.Empty, "No se ha podido iniciar sesión. Inténtalo de nuevo más tarde.");
+            ModelState.AddModelError(string.Empty, localizador["errorInicioSesion"].Value);
             return Page();
         }
     }
 }
 
-public class LoginInput
+public class LoginInput()
 {
-    [Required(ErrorMessage = "El email es obligatorio")]
-    [EmailAddress(ErrorMessage = "Debe ser un email válido")]
-    [Display(Name = "Email")]
+    [Required(ErrorMessage = "emailObligatorio")]
+    [EmailAddress(ErrorMessage = "emailValido")]
+    [Display(Name = "email")]
     public string Email { get; set; } = string.Empty;
 
-    [Required(ErrorMessage = "La contraseña es obligatoria")]
+    [Required(ErrorMessage = "contrasenaObligatoria")]
     [DataType(DataType.Password)]
-    [Display(Name = "Contraseña")]
+    [Display(Name = "contrasena")]
     public string Password { get; set; } = string.Empty;
 
-    [Display(Name = "Recordarme")]
+    [Display(Name = "recordarme")]
     public bool RememberMe { get; set; }
 }

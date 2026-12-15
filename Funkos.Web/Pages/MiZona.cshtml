@@ -1,13 +1,14 @@
 ﻿@page
 @model Funkos.Web.Pages.MiZona
+@inject IHtmlLocalizer<SharedResource> Localizador
 
 @{
-    ViewData["Title"] = "Mi zona";
+    ViewData["Title"] = Localizador["zona"];
 }
 
 <div class="container mt-4" style="max-width: 700px;">
     <div class="d-flex justify-content-between align-items-center mb-4">
-        <h1 class="mb-0">Mi zona</h1>
+        <h1 class="mb-0">@Localizador["zona"]</h1>
         <span class="badge fs-6 @(Model.Rol == Funkos.Models.RolUsuario.Admin ? "bg-danger" : "bg-secondary")">@Model.Rol</span>
     </div>
 
@@ -36,7 +37,7 @@
         </div>
 
         <fieldset class="border rounded p-3 mb-4">
-            <legend class="float-none w-auto px-2 fs-6">Cambiar contraseña (opcional)</legend>
+            <legend class="float-none w-auto px-2 fs-6">@Localizador["cambiarContrasenaOpcional"]</legend>
 
             <div class="mb-2">
                 <label asp-for="Input.PasswordActual" class="form-label"></label>
@@ -55,12 +56,12 @@
                     <span asp-validation-for="Input.ConfirmarPassword" class="text-danger"></span>
                 </div>
             </div>
-            <div class="form-text">Déjalo vacío para mantener tu contraseña actual. Para cambiarla, escribe primero la actual.</div>
+            <div class="form-text">@Localizador["instruccionesCambiarContrasena"]</div>
         </fieldset>
 
         <div class="d-flex gap-2">
-            <button type="submit" class="btn btn-warning">Guardar cambios</button>
-            <a asp-page="/Index" class="btn btn-outline-secondary">Volver al catálogo</a>
+            <button type="submit" class="btn btn-warning">@Localizador["guardarCambios"]</button>
+            <a asp-page="/Index" class="btn btn-outline-secondary">@Localizador["volverC"]</a>
         </div>
     </form>
 </div>

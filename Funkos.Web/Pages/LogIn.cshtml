@@ -1,8 +1,9 @@
 ﻿@page
 @model Funkos.Web.Pages.LogIn
+@inject IHtmlLocalizer<SharedResource> Localizador
 
 @{
-    ViewData["Title"] = "Iniciar sesión";
+    ViewData["Title"] = Localizador["iniciarSesion"];
 }
 
 <div class="container py-5">
@@ -13,7 +14,7 @@
                 <div class="card-body p-4">
 
                     <h2 class="text-center mb-4">
-                        Iniciar sesión
+                        @Localizador["iniciarSesion"]
                     </h2>
 
                     <partial name="_Mensajes" />
@@ -35,7 +36,7 @@
                             <input asp-for="Input.Email"
                                    class="form-control"
                                    autocomplete="username"
-                                   placeholder="correo@ejemplo.com" />
+                                   placeholder="@Localizador["correoEjemplo"]" />
 
                             <span asp-validation-for="Input.Email"
                                   class="text-danger">
@@ -50,7 +51,7 @@
                                    class="form-control"
                                    type="password"
                                    autocomplete="current-password"
-                                   placeholder="Introduce tu contraseña" />
+                                   placeholder="@Localizador["introducirContrasena"]" />
 
                             <span asp-validation-for="Input.Password"
                                   class="text-danger">
@@ -69,7 +70,7 @@
                         <div class="d-grid">
                             <button type="submit"
                                     class="btn btn-primary btn-lg">
-                                Entrar
+                                @Localizador["entrar"]
                             </button>
                         </div>
 
@@ -79,7 +80,7 @@
 
                     <div class="text-center">
                         <p class="mb-0 text-muted small">
-                            ¿No tienes cuenta? Regístrate <a asp-page="/Registrarse">aquí</a>.
+                            @Localizador["noTienesCuenta"] <a asp-page="/Registrarse">@Localizador["aqui"]</a>.
                         </p>
                     </div>
 

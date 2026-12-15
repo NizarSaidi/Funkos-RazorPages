@@ -1,11 +1,12 @@
 @page "/carrito"
 @model Funkos.Web.Pages.CarritoModel
+@inject IHtmlLocalizer<SharedResource> Localizador
 @{
-    ViewData["Title"] = "Tu carrito";
+    ViewData["Title"] = @Localizador["tuCarrito"];
 }
 
 <div class="container mt-4" style="max-width: 850px;">
-    <h1 class="mb-4">Tu carrito</h1>
+    <h1 class="mb-4">@Localizador["tuCarrito"]</h1>
 
     @if (TempData["Exito"] is string exito)
     {
@@ -19,8 +20,8 @@
 
     @if (Model.Lineas.Count == 0)
     {
-        <div class="alert alert-info" data-testid="carrito-vacio">Tu carrito está vacío.</div>
-        <a asp-page="./Index" class="btn btn-outline-secondary">Volver al catálogo</a>
+        <div class="alert alert-info" data-testid="carrito-vacio">@Localizador["carritoVacio"]</div>
+        <a asp-page="./Index" class="btn btn-outline-secondary">@Localizador["volverC"]</a>
     }
     else
     {
@@ -28,11 +29,11 @@
             <table class="table table-striped align-middle" data-testid="tabla-carrito">
                 <thead>
                     <tr>
-                        <th>Funko</th>
-                        <th>Precio</th>
-                        <th>Cantidad</th>
-                        <th>Subtotal</th>
-                        <th>Acciones</th>
+                        <th>@Localizador["funko"]</th>
+                        <th>@Localizador["precio"]</th>
+                        <th>@Localizador["cantidad"]</th>
+                        <th>@Localizador["subtotal"]</th>
+                        <th>@Localizador["acciones"]</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -40,9 +41,9 @@
                 {
                     <tr data-testid="linea-carrito">
                         <td><strong>@linea.Nombre</strong></td>
-                        <td>@linea.Precio.ToString("N2") €</td>
+                        <td>@linea.Precio.ToString("C") @Localizador["signoEur"]</td>
                         <td>@linea.Cantidad</td>
-                        <td>@linea.Subtotal.ToString("N2") €</td>
+                        <td>@linea.Subtotal.ToString("C") @Localizador["signoEur"]</td>
                         <td>
                             <form asp-page="/Carrito"
                                   asp-page-handler="Quitar"
@@ -52,7 +53,7 @@
                                 <button type="submit"
                                         class="btn btn-danger btn-sm"
                                         data-testid="quitar-@linea.FunkoId">
-                                    Quitar
+                                    @Localizador["quitar"]
                                 </button>
                             </form>
                         </td>
@@ -64,19 +65,19 @@
 
         var unidades = Model.Lineas.Sum(l => l.Cantidad);
         <p class="fs-5 fw-bold mb-4" data-testid="total-carrito">
-            Total: @Model.Lineas.Sum(l => l.Subtotal).ToString("N2") €
+            @Localizador["total"] @Model.Lineas.Sum(l => l.Subtotal).ToString("C") @Localizador["signoEur"]
             <span class="fw-normal text-muted">
-                (@(unidades == 1 ? "1 unidad" : $"{unidades} unidades"))
+                (@(unidades == 1 ? Localizador["unaUnidad"] : $"{unidades}" + Localizador["unidades"]))
             </span>
         </p>
 
         <div class="d-flex gap-2">
             <form asp-page="/Carrito" asp-page-handler="Vaciar" method="post" class="d-inline">
                 <button type="submit" class="btn btn-danger" data-testid="boton-vaciar">
-                    Vaciar carrito
+                    @Localizador["vaciarC"]
                 </button>
             </form>
-            <a asp-page="./Index" class="btn btn-outline-secondary">Seguir comprando</a>
+            <a asp-page="./Index" class="btn btn-outline-secondary">@Localizador["seguirC"]</a>
         </div>
     }
 </div>

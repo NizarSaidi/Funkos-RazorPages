@@ -1,7 +1,9 @@
+using Funkos.Web.Location.culturas;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Localization;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace Funkos.Web.Pages;
@@ -12,7 +14,7 @@ namespace Funkos.Web.Pages;
 /// GET /LogOut muestra una confirmación; POST /LogOut borra la cookie.
 /// </summary>
 [AllowAnonymous]
-public class LogOut : PageModel
+public class LogOut(IHtmlLocalizer<SharedResource> localizador) : PageModel
 {
     public IActionResult OnGet()
     {
@@ -25,7 +27,7 @@ public class LogOut : PageModel
     public async Task<IActionResult> OnPostAsync()
     {
         await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
-        TempData["Exito"] = "Has cerrado sesión correctamente";
+        TempData["Exito"] = localizador["sesionCerrada"].Value;
         return RedirectToPage("/Index");
     }
 }

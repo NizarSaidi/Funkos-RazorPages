@@ -1,8 +1,8 @@
 ﻿@page
 @model Funkos.Web.Pages.Registrarse
-
+@inject IHtmlLocalizer<SharedResource> Localizador
 @{
-    ViewData["Title"] = "Crear cuenta";
+    ViewData["Title"] = Localizador["crearcuenta"];
 }
 
 <div class="container py-5">
@@ -12,7 +12,7 @@
             <div class="card shadow border-0">
                 <div class="card-body p-4">
 
-                    <h2 class="text-center mb-4">Crear cuenta</h2>
+                    <h2 class="text-center mb-4">@Localizador["crearcuenta"]</h2>
 
                     <!-- method="post" + tag helper => incluye el token antiforgery automáticamente -->
                     <form method="post" autocomplete="off">
@@ -33,7 +33,7 @@
 
                         <div class="mb-3">
                             <label asp-for="Input.Email" class="form-label"></label>
-                            <input asp-for="Input.Email" class="form-control" autocomplete="email" placeholder="correo@ejemplo.com" />
+                            <input asp-for="Input.Email" class="form-control" autocomplete="email" placeholder="@Localizador["correoEjemplo"]" />
                             <span asp-validation-for="Input.Email" class="text-danger"></span>
                         </div>
 
@@ -49,10 +49,10 @@
                                 <span asp-validation-for="Input.ConfirmarPassword" class="text-danger"></span>
                             </div>
                         </div>
-                        <div class="form-text mb-4">Mínimo 8 caracteres, con al menos una letra y un número.</div>
+                        <div class="form-text mb-4">@Localizador["requisitosContrasena"]</div>
 
                         <div class="d-grid">
-                            <button type="submit" class="btn btn-primary btn-lg">Crear cuenta</button>
+                            <button type="submit" class="btn btn-primary btn-lg">@Localizador["crearcuenta"]</button>
                         </div>
                     </form>
 
@@ -60,7 +60,7 @@
 
                     <div class="text-center">
                         <p class="mb-0">
-                            ¿Ya tienes cuenta? <a asp-page="/LogIn">Inicia sesión</a>
+                            @Localizador["yaTienesCuenta"] <a asp-page="/LogIn">@Localizador["iniciarSesion"]</a>
                         </p>
                     </div>
 
