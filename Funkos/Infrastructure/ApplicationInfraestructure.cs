@@ -130,7 +130,7 @@ public static class ApplicationInfraestructure
             options.EnableDetailedErrors = true;  // Solo en desarrollo
         })
             // Junto a Redis --> Redis Backplane
-        .AddStackExchangeRedis("localhost:6379", options =>
+        .AddStackExchangeRedis("127.0.0.1:6379", options =>
         {
             options.Configuration.ChannelPrefix = "FunkosApp";
         });

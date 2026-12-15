@@ -34,6 +34,8 @@
       interval: 10s
       timeout: 5s
       retries: 5
+      start_period: 30s     # fase de arranque: los fallos aquí no cuentan para retries
+      start_interval: 0.5s    # durante esa fase, pregunta cada segundo
   
   mongo:
     image: mongo:8
@@ -50,6 +52,8 @@
       interval: 10s
       timeout: 5s
       retries: 5
+      start_period: 30s     # fase de arranque: los fallos aquí no cuentan para retries
+      start_interval: 0.5s    # durante esa fase, pregunta cada segundo
 
 
   redis:
@@ -64,6 +68,8 @@
       interval: 10s
       timeout: 5s
       retries: 5
+      start_period: 30s     # fase de arranque: los fallos aquí no cuentan para retries
+      start_interval: 0.5s    # durante esa fase, pregunta cada segundo
 
 volumes:
   mongo-data:
