@@ -1095,7 +1095,7 @@ namespace Funkos.Web.Location.culturas {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to მარაგი:.
+        ///   Looks up a localized string similar to მარაგი.
         /// </summary>
         internal static string stock {
             get {

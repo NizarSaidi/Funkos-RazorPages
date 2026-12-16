@@ -25,6 +25,9 @@ public class IndexModel(IFunkoService funkoService, ICategoriaService categoriaS
     public FunkoFilterDto Filtro { get; set; } = new();
 
     public List<FunkosDtoResponse> Funkos { get; set; } = [];
+    
+    public long Id { get; set; }
+    public FunkosDtoResponse? Funko { get; set; }
     public List<CategoriaDtoResponse> Categorias { get; set; } = [];
 
     public int TotalCount { get; set; }
@@ -72,7 +75,7 @@ public class IndexModel(IFunkoService funkoService, ICategoriaService categoriaS
         }
     }
 
-    public async Task<IActionResult> OnPostDeleteAsync(int id, CancellationToken cancellationToken)
+    public async Task<IActionResult> OnPostDeleteAsync(int id, int cantidad = 1, CancellationToken cancellationToken = default)
     {
         // El listado es público, pero borrar Funkos es solo para Admin.
         // [Authorize] no se puede poner en un handler concreto de Razor Pages, así que se comprueba aquí.
@@ -87,6 +90,21 @@ public class IndexModel(IFunkoService funkoService, ICategoriaService categoriaS
             // TempData sobrevive a UNA redirección: así el Index puede mostrar el error tras el redirect
             TempData["Error"] = localizador["noEliminado"].Value + $"{id}: {result.Error.Message}";
         }
+        
+        if (Funko is null)
+        {
+            return RedirectToPage("./Index");
+        }
+        
+        if (Funko.Stock <= 0)
+        {
+            TempData["Error"] = localizador["stockNoDisponibleFunko"].Value;
+            return RedirectToPage("./Index");
+        }
+        
+        cantidad = Math.Clamp(cantidad, 1, Funko.Stock);
+
+        TempData["Exito"] = localizador["unidadesAnadidasCarrito", cantidad, Funko.Name].Value;
 
         // Preserva los filtros actuales al redirigir tras borrar
         return RedirectToPage("./Index", new

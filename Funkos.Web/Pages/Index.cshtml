@@ -1,4 +1,5 @@
 ﻿@page
+@using System.Globalization
 @using System.Text.Json
 @using Funkos.Sharedd.Dtos.Funkos
 @model IndexModel
@@ -142,7 +143,7 @@
                 <div class="col">
                     <div class="card h-100 shadow-sm text-center @(item.DeleteAt != null ? "border-danger opacity-75" : "")">
                         <!-- Datos Funko -->
-                        <a asp-page="./detalles">
+                        <a asp-page="./Detalles" asp-route-id="@item.Id">
                             <img src="@ResolveImageUrl(item.image)"
                                  alt="@item.Name"
                                  loading="lazy"
@@ -161,16 +162,21 @@
                                     <span class="badge bg-danger mb-2">@Localizador["eliminado"]</span>
                                 }
 
-                                <h5 class="card-title">@item.Name</h5>
-                                <p class="card-text fw-bold text-primary fs-5 mb-1">@item.Precio.ToString("C")</p>
+                                <h5 class="">@item.Name</h5>
+                                <p class="card-text fw-bold text-primary fs-5 mb-1">@item.Precio.ToString("C", CultureInfo.CurrentCulture)</p>
                                 <p class="card-text small text-muted mb-0">@Localizador["stock"]: @item.Stock</p>
                             </div>
                         </a>
                         <div class="card-footer bg-transparent border-top-0 pb-3">
                             <div class="d-flex justify-content-center gap-2">
-                                <a asp-page="./Detalles" asp-route-id="@item.Id" class="btn btn-outline-primary btn-sm">
-                                    @Localizador["anadirCarrito"]
-                                </a>
+                                    <form asp-page-handler="Anadir" asp-route-id="@item.Id" method="post" class="d-inline">
+                                        <input type="number" name="cantidad" value="1" min="1" max="@item.Stock" class="form-control" style="width: 85px;"/>
+                                        <button type="submit" class="btn btn-primary" disabled="@(item.Stock <= 0)">
+                                            @Localizador["anadirCarrito"]
+                                        </button>
+                                    </form>
+                                
+                                
                                 <!-- Btn Editar y Btn Eliminar (solo Admin) -->
                                 @if (esAdmin)
                                 {

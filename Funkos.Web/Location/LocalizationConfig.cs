@@ -15,9 +15,9 @@ public static class LocalizationConfig
     {
         var culturas = new[]
         {
-            new CultureInfo("es"),
-            new CultureInfo("en"),
-            new CultureInfo("ka")
+            new CultureInfo("es-ES"),
+            new CultureInfo("en-US"),
+            new CultureInfo("ka-GE")
         };
 
         var opciones = new RequestLocalizationOptions

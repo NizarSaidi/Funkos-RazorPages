@@ -9,9 +9,9 @@ public class IdiomaModel : PageModel
 {
     private static readonly HashSet<string> CulturasSoportadas = new(StringComparer.OrdinalIgnoreCase)
     {
-        "es",
-        "en",
-        "ka"
+        "es-ES",
+        "en-US",
+        "ka-GE"
     };
 
     public IActionResult OnPost(string? cultura, string? returnUrl = null)

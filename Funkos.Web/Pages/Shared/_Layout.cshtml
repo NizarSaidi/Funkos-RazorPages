@@ -68,13 +68,13 @@
                         
                     </div>
                 }
-                <div class="d-flex gap-2 justify-content-end">
+                <div class="d-flex leftmargin justify-content-end">
                     <form method="post" asp-page="/location/IdiomaModel" class="d-inline">
                         <input type="hidden" name="returnUrl" value="@returnUrl" />
                         <select name="cultura" class="form-select form-select-sm d-inline-block w-auto" onchange="this.form.submit()">
-                            <option value="es" selected="@(culturaActual == "es")"><span class="fi fi-es"></span>@Localizador["espanol"]</option>
-                            <option value="en" selected="@(culturaActual == "en")"><span class="fi fi-us"></span>@Localizador["ingles"]</option>
-                            <option value="ka" selected="@(culturaActual == "ka")"><span class="fi fi-ge" aria-hidden="true"></span>@Localizador["georgio"]</option>
+                            <option value="es-ES" selected="@(culturaActual.StartsWith("es", StringComparison.OrdinalIgnoreCase))"><span class="fi fi-es"></span>@Localizador["espanol"]</option>
+                            <option value="en-US" selected="@(culturaActual.StartsWith("en", StringComparison.OrdinalIgnoreCase))"><span class="fi fi-us"></span>@Localizador["ingles"]</option>
+                            <option value="ka-GE" selected="@(culturaActual.StartsWith("ka", StringComparison.OrdinalIgnoreCase))"><span class="fi fi-ge" aria-hidden="true"></span>@Localizador["georgio"]</option>
                         </select>
                     </form>
                 </div>

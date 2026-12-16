@@ -121,7 +121,7 @@
         <value>Delete</value>
     </data>
     <data name="stock" xml:space="preserve">
-        <value>Stock:</value>
+        <value>Stock</value>
     </data>
     <data name="anadirCarrito" xml:space="preserve">
         <value>Add to cart</value>
