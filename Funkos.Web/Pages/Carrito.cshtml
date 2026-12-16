@@ -41,9 +41,9 @@
                 {
                     <tr data-testid="linea-carrito">
                         <td><strong>@linea.Nombre</strong></td>
-                        <td>@linea.Precio.ToString("C") @Localizador["signoEur"]</td>
+                        <td>@linea.Precio.ToString("C")</td>
                         <td>@linea.Cantidad</td>
-                        <td>@linea.Subtotal.ToString("C") @Localizador["signoEur"]</td>
+                        <td>@linea.Subtotal.ToString("C")</td>
                         <td>
                             <form asp-page="/Carrito"
                                   asp-page-handler="Quitar"
@@ -65,9 +65,9 @@
 
         var unidades = Model.Lineas.Sum(l => l.Cantidad);
         <p class="fs-5 fw-bold mb-4" data-testid="total-carrito">
-            @Localizador["total"] @Model.Lineas.Sum(l => l.Subtotal).ToString("C") @Localizador["signoEur"]
+            @Localizador["total"] @Model.Lineas.Sum(l => l.Subtotal).ToString("C") 
             <span class="fw-normal text-muted">
-                (@(unidades == 1 ? Localizador["unaUnidad"] : $"{unidades}" + Localizador["unidades"]))
+                (@(unidades == 1 ? Localizador["unaUnidad"] : $"{unidades} " + Localizador["unidades"].Value))
             </span>
         </p>
 

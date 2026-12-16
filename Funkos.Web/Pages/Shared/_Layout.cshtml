@@ -1,8 +1,11 @@
-﻿@using Microsoft.AspNetCore.Localization
+﻿@using Funkos.Web.Service.Carrito
+@using Microsoft.AspNetCore.Localization
 @inject IHtmlLocalizer<SharedResource> Localizador
+@inject ICarritoService CarritoService
 @{
     var culturaActual = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture.Name ?? "es-ES";
     var returnUrl = $"{Context.Request.Path}{Context.Request.QueryString}";
+    var countFunkosCarrito = CarritoService.ObtenerLineas().Sum(l => l.Cantidad);
 }
 <!DOCTYPE html>
 <html lang="@culturaActual">
@@ -57,8 +60,17 @@
                                 <span class="badge bg-danger">@Localizador["admin"]</span>
                             }
                         </span>
+                        
                        
-                        <a asp-page="/Carrito" class="btn btn-outline-primary">@Localizador["carrito"]</a>
+                        <a asp-page="/Carrito" type="button" class="btn btn-outline-primary position-relative">
+                            @Localizador["carrito"]
+                            @if (countFunkosCarrito != 0)
+                            {
+                                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                                    @countFunkosCarrito
+                                </span>
+                            }
+                        </a>
                         <a asp-page="/MiZona" class="btn btn-success">@Localizador["zona"]</a>
                         
                         @* Logout por POST con token antiforgery (no por un simple enlace GET) *@
@@ -72,9 +84,9 @@
                     <form method="post" asp-page="/location/IdiomaModel" class="d-inline">
                         <input type="hidden" name="returnUrl" value="@returnUrl" />
                         <select name="cultura" class="form-select form-select-sm d-inline-block w-auto" onchange="this.form.submit()">
-                            <option value="es-ES" selected="@(culturaActual.StartsWith("es", StringComparison.OrdinalIgnoreCase))"><span class="fi fi-es"></span>@Localizador["espanol"]</option>
-                            <option value="en-US" selected="@(culturaActual.StartsWith("en", StringComparison.OrdinalIgnoreCase))"><span class="fi fi-us"></span>@Localizador["ingles"]</option>
-                            <option value="ka-GE" selected="@(culturaActual.StartsWith("ka", StringComparison.OrdinalIgnoreCase))"><span class="fi fi-ge" aria-hidden="true"></span>@Localizador["georgio"]</option>
+                            <option value="es-ES" selected="@(culturaActual.StartsWith("es", StringComparison.OrdinalIgnoreCase))">🇪🇸 Español <br /> <small class="text-secondary">@Localizador["espanol"]</small></option>
+                            <option value="en-US" selected="@(culturaActual.StartsWith("en", StringComparison.OrdinalIgnoreCase))">🇺🇸 English <br /> <small class="text-secondary">@Localizador["ingles"]</small></option>
+                            <option value="ka-GE" selected="@(culturaActual.StartsWith("ka", StringComparison.OrdinalIgnoreCase))">🇬🇪 ქართული <br /> <small class="text-secondary">@Localizador["georgio"]</small></option>
                         </select>
                     </form>
                 </div>
@@ -91,8 +103,22 @@
 </div>
 
 <footer class="border-top footer text-muted">
-    <div class="container">
-        &copy; @DateTime.Now.Year - @Localizador["lista"]
+    <div class="container d-flex justify-content-between align-items-center">
+
+        <span>
+            &copy; @DateTime.Now.Year - @Localizador["lista"]
+        </span>
+        
+        <!-- Acerca de... Enlace al repo github -->
+        <div>
+            <span class="me-2">@Localizador["catalogoAsp"]</span>
+            <a href="https://github.com/NizarSaidi/Funkos-RazorPages"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn btn-outline-dark btn-sm">
+                @Localizador["github"]
+            </a>
+        </div>
     </div>
 </footer>
 

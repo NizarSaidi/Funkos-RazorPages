@@ -3,6 +3,7 @@ using Funkos.Service.Categoria;
 using Funkos.Sharedd.Dtos.Funkos;
 using Funkos.Web.Location.culturas;
 using Funkos.Web.Service;
+using Funkos.Web.Service.Carrito;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Localization;
 using Microsoft.AspNetCore.Mvc.RazorPages;
@@ -16,11 +17,12 @@ namespace Funkos.Web.Pages;
 public class Detalles(
     IFunkoService funkoService,
     ICategoriaService categoriaService,
-    ProveedorApiService proveedorService, IHtmlLocalizer<SharedResource> localizador) : PageModel
+    ProveedorApiService proveedorService, 
+    ICarritoService carritoService,
+    IHtmlLocalizer<SharedResource> localizador) : PageModel
 {
     [BindProperty(SupportsGet = true)]
     public long Id { get; set; }
-
     public FunkosDtoResponse? Funko { get; set; }
 
     public string? NombreCategoria { get; set; }
@@ -38,7 +40,7 @@ public class Detalles(
         return Page();
     }
 
-    public async Task<IActionResult> OnPostAddToCartAsync(int cantidad = 1, CancellationToken cancellationToken = default)
+    public async Task<IActionResult> OnPostAnadirAsync(int cantidad = 1, CancellationToken cancellationToken = default)
     {
         var cargado = await CargarDatosAsync(cancellationToken);
         if (!cargado || Funko is null)
@@ -53,8 +55,13 @@ public class Detalles(
         }
 
         cantidad = Math.Clamp(cantidad, 1, Funko.Stock);
+        for (var i = 0; i < cantidad; i++)
+        {
+            carritoService.Agregar(Funko);
+        }
+        var plantilla = localizador["unidadesAnadidasCarrito"].Value;
 
-        TempData["Exito"] = localizador["unidadesAnadidasCarrito", cantidad, Funko.Name].Value;
+        TempData["Exito"] = string.Format(plantilla, cantidad, Funko.Name);  
         return RedirectToPage(new { id = Id });
     }
 

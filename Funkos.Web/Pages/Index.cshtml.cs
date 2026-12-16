@@ -8,11 +8,12 @@ using Funkos.Sharedd.Dtos.Categorias;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Funkos.Web.Auth;
 using Funkos.Web.Location.culturas;
+using Funkos.Web.Service.Carrito;
 using Microsoft.AspNetCore.Mvc.Localization;
 
 namespace Funkos.Web.Pages;
 
-public class IndexModel(IFunkoService funkoService, ICategoriaService categoriaService, IHtmlLocalizer<SharedResource> localizador) : PageModel
+public class IndexModel(IFunkoService funkoService, ICategoriaService categoriaService, IHtmlLocalizer<SharedResource> localizador, ICarritoService carritoService) : PageModel
 {
     /*
      * En cada página Razor traducimos los GET y POST a los verbos de la API. EJ: aquí en Index, con listado y borrado de funkos:
@@ -34,6 +35,7 @@ public class IndexModel(IFunkoService funkoService, ICategoriaService categoriaS
     public int CurrentPage { get; set; }
     public int PageSize { get; set; }
     public int TotalPages { get; set; }
+
 
     public async Task OnGetAsync(CancellationToken cancellationToken)
     {
@@ -90,22 +92,6 @@ public class IndexModel(IFunkoService funkoService, ICategoriaService categoriaS
             // TempData sobrevive a UNA redirección: así el Index puede mostrar el error tras el redirect
             TempData["Error"] = localizador["noEliminado"].Value + $"{id}: {result.Error.Message}";
         }
-        
-        if (Funko is null)
-        {
-            return RedirectToPage("./Index");
-        }
-        
-        if (Funko.Stock <= 0)
-        {
-            TempData["Error"] = localizador["stockNoDisponibleFunko"].Value;
-            return RedirectToPage("./Index");
-        }
-        
-        cantidad = Math.Clamp(cantidad, 1, Funko.Stock);
-
-        TempData["Exito"] = localizador["unidadesAnadidasCarrito", cantidad, Funko.Name].Value;
-
         // Preserva los filtros actuales al redirigir tras borrar
         return RedirectToPage("./Index", new
         {
@@ -120,5 +106,57 @@ public class IndexModel(IFunkoService funkoService, ICategoriaService categoriaS
             Filtro.Page,
             Filtro.Size
         });
+    }
+    
+    public async Task<IActionResult> OnPostAnadirAsync(long id, int cantidad = 1, CancellationToken cancellationToken = default)
+    {
+        Id = id;
+        var cargado = await CargarDatosAsync(cancellationToken);
+        if (!cargado || Funko is null)
+        {
+            return RedirectToPage("./Index");
+        }
+
+        if (Funko.Stock <= 0)
+        {
+            TempData["Error"] = localizador["stockNoDisponibleFunko"].Value;
+            return RedirectToPage("./Index");
+        }
+
+        cantidad = Math.Clamp(cantidad, 1, Funko.Stock);
+        for (var i = 0; i < cantidad; i++)
+        {
+            carritoService.Agregar(Funko);
+        }
+        var plantilla = localizador["unidadesAnadidasCarrito"].Value;
+
+        TempData["Exito"] = string.Format(plantilla, cantidad, Funko.Name);  
+        
+        return RedirectToPage("./Index", new
+        {
+            Filtro.Name,
+            Filtro.Categoria,
+            Filtro.PrecioMin,
+            Filtro.PrecioMax,
+            Filtro.StockMin,
+            Filtro.IsDeleted,
+            Filtro.SortBy,
+            Filtro.Direction,
+            Filtro.Page,
+            Filtro.Size
+        });
+    }
+    
+    private async Task<bool> CargarDatosAsync(CancellationToken cancellationToken)
+    {
+        var result = await funkoService.GetByIdAsync(Id, cancellationToken);
+        if (result.IsFailure || result.Value is null)
+        {
+            return false;
+        }
+
+        Funko = result.Value;
+
+        return true;
     }
 }

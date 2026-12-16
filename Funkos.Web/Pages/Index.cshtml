@@ -38,13 +38,7 @@
     <partial name="_Mensajes" />
     <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
-    <!-- Acerca de... Enlace al repo github -->
-    <div class="text-center mb-4">
-        <span class="me-2">@Localizador["catalogoAsp"]</span>
-        <a href="https://github.com/NizarSaidi/Funkos-RazorPages.git" target="_blank" class="btn btn-outline-dark btn-sm">
-            @Localizador["github"]
-        </a>
-    </div>
+    
 
     <!-- Categorias (Categoria.Name y Categoria.Description) -->
     <div class="text-center mb-4">
@@ -169,12 +163,23 @@
                         </a>
                         <div class="card-footer bg-transparent border-top-0 pb-3">
                             <div class="d-flex justify-content-center gap-2">
+                                @if (User.Identity?.IsAuthenticated == true)
+                                {
                                     <form asp-page-handler="Anadir" asp-route-id="@item.Id" method="post" class="d-inline">
-                                        <input type="number" name="cantidad" value="1" min="1" max="@item.Stock" class="form-control" style="width: 85px;"/>
+                                        <input type="number" name="cantidad" value="1" min="1" max="@item.Stock" class="form-control" style="width: 85px;" />
                                         <button type="submit" class="btn btn-primary" disabled="@(item.Stock <= 0)">
                                             @Localizador["anadirCarrito"]
                                         </button>
                                     </form>
+                                }
+                                else
+                                {
+                                    <a asp-page="./LogIn"
+                                       asp-route-returnUrl="@Url.Page("/Detalles", new { id = item.Id })"
+                                       class="btn btn-primary @(item.Stock <= 0 ? "disabled" : "")">
+                                        @Localizador["anadirCarrito"]
+                                    </a>
+                                }
                                 
                                 
                                 <!-- Btn Editar y Btn Eliminar (solo Admin) -->
