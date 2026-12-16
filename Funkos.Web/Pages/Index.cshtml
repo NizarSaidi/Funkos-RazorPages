@@ -5,7 +5,8 @@
 @inject IHtmlLocalizer<SharedResource> Localizador
 <!-- PAGINA DONDE SE VEN TODOS LOS FUNKOS -->
 @{
-    ViewData["Title"] = "Lista de Funkos";
+    
+    ViewData["Title"] = Localizador["lista"];
 
     var filtro = Model.Filtro ?? new FunkoFilterDto();
     var listaFunkos = Model.Funkos;
@@ -28,8 +29,8 @@
 
     <!-- Titulo -->
     <div class="text-center mb-3">
-        <h1 class="display-4 fw-bold">Lista de Funkos</h1>
-        <p class="text-muted">Total encontrados: <strong>@Model.TotalCount</strong></p>
+        <h1 class="display-4 fw-bold">@Localizador["lista"]</h1>
+        <p class="text-muted">@Localizador["totalE"] <strong>@Model.TotalCount</strong></p>
     </div>
 
     <!-- Mensajes de éxito / error (login, logout, al eliminar...) -->
@@ -38,9 +39,9 @@
 
     <!-- Acerca de... Enlace al repo github -->
     <div class="text-center mb-4">
-        <span class="me-2">Catálogo en ASP.NET Core Razor Pages.</span>
+        <span class="me-2">@Localizador["catalogoAsp"]</span>
         <a href="https://github.com/NizarSaidi/Funkos-RazorPages.git" target="_blank" class="btn btn-outline-dark btn-sm">
-            Acerca de / GitHub
+            @Localizador["github"]
         </a>
     </div>
 
@@ -57,7 +58,7 @@
                asp-route-Size="@Model.PageSize"
                asp-route-Page="0"
                class="btn btn-outline-primary @(string.IsNullOrWhiteSpace(filtro.Categoria) ? "active" : "")">
-                Todas
+                @Localizador["todas"]
             </a>
 
             @if (Model.Categorias is not null)
@@ -93,27 +94,27 @@
                 <input type="hidden" name="Page" value="0" />
 
                 <div class="col-md-4">
-                    <label class="form-label small text-muted">Nombre</label>
-                    <input type="text" name="Name" value="@filtro.Name" class="form-control" placeholder="Buscar por nombre..." />
+                    <label class="form-label small text-muted">@Localizador["nombre"]</label>
+                    <input type="text" name="Name" value="@filtro.Name" class="form-control" placeholder="@Localizador["buscarN"]" />
                 </div>
 
                 <div class="col-md-2">
-                    <label class="form-label small text-muted">Precio mín.</label>
+                    <label class="form-label small text-muted">@Localizador["precioMin"]</label>
                     <input type="number" step="0.01" name="PrecioMin" value="@filtro.PrecioMin" class="form-control" />
                 </div>
 
                 <div class="col-md-2">
-                    <label class="form-label small text-muted">Precio máx.</label>
+                    <label class="form-label small text-muted">@Localizador["precioMax"]</label>
                     <input type="number" step="0.01" name="PrecioMax" value="@filtro.PrecioMax" class="form-control" />
                 </div>
 
                 <div class="col-md-2">
-                    <label class="form-label small text-muted">Stock mín.</label>
+                    <label class="form-label small text-muted">@Localizador["stockmin"]</label>
                     <input type="number" name="StockMin" value="@filtro.StockMin" class="form-control" />
                 </div>
 
                 <div class="col-md-2 d-flex gap-1">
-                    <button type="submit" class="btn btn-primary w-100">Buscar</button>
+                    <button type="submit" class="btn btn-primary w-100">@Localizador["buscar"]</button>
                     <a asp-page="./Index" class="btn btn-outline-secondary" title="Limpiar filtros">✕</a>
                 </div>
             </form>
@@ -124,7 +125,7 @@
         {
             <div class="col-lg-3 text-lg-end text-center">
                 <a asp-page="./nuevo" class="btn btn-success w-100 w-lg-auto">
-                    + Nuevo Funko
+                    @Localizador["nuevoFunko"]
                 </a>
             </div>
         }
@@ -157,27 +158,27 @@
                                 }
                                 @if (item.DeleteAt != null)
                                 {
-                                    <span class="badge bg-danger mb-2">Eliminado</span>
+                                    <span class="badge bg-danger mb-2">@Localizador["eliminado"]</span>
                                 }
 
                                 <h5 class="card-title">@item.Name</h5>
                                 <p class="card-text fw-bold text-primary fs-5 mb-1">@item.Precio.ToString("C")</p>
-                                <p class="card-text small text-muted mb-0">Stock: @item.Stock</p>
+                                <p class="card-text small text-muted mb-0">@Localizador["stock"]: @item.Stock</p>
                             </div>
                         </a>
                         <div class="card-footer bg-transparent border-top-0 pb-3">
                             <div class="d-flex justify-content-center gap-2">
                                 <a asp-page="./Detalles" asp-route-id="@item.Id" class="btn btn-outline-primary btn-sm">
-                                    Añadir al carrito
+                                    @Localizador["anadirCarrito"]
                                 </a>
                                 <!-- Btn Editar y Btn Eliminar (solo Admin) -->
                                 @if (esAdmin)
                                 {
                                     <a asp-page="./Editar" asp-route-id="@item.Id" class="btn btn-warning btn-sm">
-                                        Editar
+                                        @Localizador["editar"]
                                     </a>
                                     <a asp-page="/Eliminar" asp-route-id="@item.Id" class="btn btn-danger btn-sm">
-                                        Eliminar
+                                        @Localizador["eliminar"]
                                     </a>
 
                                 }
@@ -190,7 +191,7 @@
         else
         {
             <div class="col-12 text-center py-5">
-                <p class="text-muted fs-5">No hay Funkos que coincidan con el filtro.</p>
+                <p class="text-muted fs-5">@Localizador["sinFFiltro"]</p>
             </div>
         }
     </div>
@@ -212,7 +213,7 @@
                        asp-route-StockMin="@filtro.StockMin"
                        asp-route-SortBy="@filtro.SortBy"
                        asp-route-Direction="@filtro.Direction">
-                        Anterior
+                        @Localizador["anterior"]
                     </a>
                 </li>
 
@@ -247,7 +248,7 @@
                        asp-route-StockMin="@filtro.StockMin"
                        asp-route-SortBy="@filtro.SortBy"
                        asp-route-Direction="@filtro.Direction">
-                        Siguiente
+                        @Localizador["siguiente"]
                     </a>
                 </li>
             </ul>

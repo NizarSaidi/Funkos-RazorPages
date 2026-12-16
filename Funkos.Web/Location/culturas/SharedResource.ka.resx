@@ -317,7 +317,7 @@
 
     <!-- LOGIN -->
     <data name="correoEjemplo" xml:space="preserve">
-        <value>email@example.com</value>
+        <value>gmail@example.com</value>
     </data>
     <data name="introducirContrasena" xml:space="preserve">
         <value>შეიყვანეთ თქვენი პაროლი</value>

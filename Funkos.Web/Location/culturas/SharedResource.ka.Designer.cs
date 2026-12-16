@@ -21,14 +21,14 @@ namespace Funkos.Web.Location.culturas {
     [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "4.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
-    public class SharedResource_ka {
+    internal class SharedResource_ka {
         
         private static global::System.Resources.ResourceManager resourceMan;
         
         private static global::System.Globalization.CultureInfo resourceCulture;
         
         [global::System.Diagnostics.CodeAnalysis.SuppressMessageAttribute("Microsoft.Performance", "CA1811:AvoidUncalledPrivateCode")]
-        public SharedResource_ka() {
+        internal SharedResource_ka() {
         }
         
         /// <summary>
@@ -357,7 +357,7 @@ namespace Funkos.Web.Location.culturas {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to email@example.com.
+        ///   Looks up a localized string similar to gmail@example.com.
         /// </summary>
         internal static string correoEjemplo {
             get {

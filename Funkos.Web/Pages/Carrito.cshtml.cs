@@ -35,7 +35,7 @@ public class CarritoModel(ICarritoService carritoService, IFunkoService funkoSer
         }
 
         var linea = carritoService.Agregar(funko);
-        TempData["Exito"] = localizador[linea.Nombre, "anadidoC"].Value;;
+        TempData["Exito"] = localizador["anadidoC", linea.Nombre].Value;
         return RedirectToPage();
     }
 
