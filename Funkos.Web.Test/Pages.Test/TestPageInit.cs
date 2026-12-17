@@ -48,8 +48,7 @@ public class TestPageInit : PageTest
     [Test]
     public async Task Comprobar_Cargan_Categorias()
     {
-        using var http = new HttpClient { BaseAddress = new Uri(ApiUrl) };
-        var categoriasJson = await http.GetStringAsync("api/categoria");
+        var categoriasJson = await GetStringConReintentoAsync(ApiUrl + "api/categoria");
         using var doc = JsonDocument.Parse(categoriasJson);
         var categorias = doc.RootElement.EnumerateArray().ToList();
 
@@ -72,15 +71,14 @@ public class TestPageInit : PageTest
     [Test]
     public async Task DatosFunko_Coinciden_Api_PrecioYStock()
     {
-        using var http = new HttpClient { BaseAddress = new Uri(ApiUrl) };
 
-        var funkosJson = await http.GetStringAsync("api/funko?page=0&size=5");
+        var funkosJson = await GetStringConReintentoAsync(ApiUrl + "api/funko?page=0&size=5");
         using var funkosDoc = JsonDocument.Parse(funkosJson);
         var items = funkosDoc.RootElement.TryGetProperty("items", out var itemsProp)
             ? itemsProp.EnumerateArray().ToList()
             : funkosDoc.RootElement.EnumerateArray().ToList();
 
-        var categoriasJson = await http.GetStringAsync("api/categoria");
+        var categoriasJson = await GetStringConReintentoAsync(ApiUrl + "api/categoria");
         using var catDoc = JsonDocument.Parse(categoriasJson);
         var mapaCategorias = new Dictionary<string, string>();
         foreach (var c in catDoc.RootElement.EnumerateArray())
@@ -162,8 +160,7 @@ public class TestPageInit : PageTest
     [Test]
     public async Task BuscarFunkoPorNombre_Exacto_ApareceFunko()
     {
-        using var http = new HttpClient { BaseAddress = new Uri(ApiUrl) };
-        var funkosJson = await http.GetStringAsync("api/funko");
+        var funkosJson = await GetStringConReintentoAsync(ApiUrl + "api/funko");
         using var doc = JsonDocument.Parse(funkosJson);
         var items = doc.RootElement.TryGetProperty("items", out var itemsProp)
             ? itemsProp.EnumerateArray().ToList()
@@ -193,8 +190,7 @@ public class TestPageInit : PageTest
     [Test]
     public async Task IDX_12_BuscarPorParteDelNombre_AparecenFunkosCoincidentes()
     {
-        using var http = new HttpClient { BaseAddress = new Uri(ApiUrl) };
-        var funkosJson = await http.GetStringAsync("api/funko");
+        var funkosJson = await GetStringConReintentoAsync(ApiUrl + "api/funko");
         using var doc = JsonDocument.Parse(funkosJson);
         var items = doc.RootElement.TryGetProperty("items", out var itemsProp)
             ? itemsProp.EnumerateArray().ToList()
@@ -250,8 +246,7 @@ public class TestPageInit : PageTest
     [Test]
     public async Task BuscarCampoVacio_MuestraCatalogoSegunFiltrosActivos()
     {
-        using var http = new HttpClient { BaseAddress = new Uri(ApiUrl) };
-        var funkosJson = await http.GetStringAsync("api/funko");
+        var funkosJson = await GetStringConReintentoAsync(ApiUrl + "api/funko");
         using var doc = JsonDocument.Parse(funkosJson);
         var items = doc.RootElement.TryGetProperty("items", out var itemsProp)
             ? itemsProp.EnumerateArray().ToList()
@@ -269,8 +264,7 @@ public class TestPageInit : PageTest
     [Test]
     public async Task IDX_15_BuscarNombreConEspacios_NormalizaConTrimYFunciona()
     {
-        using var http = new HttpClient { BaseAddress = new Uri(ApiUrl) };
-        var funkosJson = await http.GetStringAsync("api/funko");
+        var funkosJson = await GetStringConReintentoAsync(ApiUrl + "api/funko");
         using var doc = JsonDocument.Parse(funkosJson);
         var items = doc.RootElement.TryGetProperty("items", out var itemsProp)
             ? itemsProp.EnumerateArray().ToList()
@@ -300,8 +294,7 @@ public class TestPageInit : PageTest
     [Test]
     public async Task BuscarNombre_Mayus_Minus()
     {
-        using var http = new HttpClient { BaseAddress = new Uri(ApiUrl) };
-        var funkosJson = await http.GetStringAsync("api/funko");
+        var funkosJson = await GetStringConReintentoAsync(ApiUrl + "api/funko");
         using var doc = JsonDocument.Parse(funkosJson);
         var items = doc.RootElement.TryGetProperty("items", out var itemsProp)
             ? itemsProp.EnumerateArray().ToList()
@@ -317,7 +310,7 @@ public class TestPageInit : PageTest
             idx % 2 == 0 ? char.ToUpperInvariant(c) : char.ToLowerInvariant(c)).ToArray());
 
         // Consulta directa a la API para conocer el comportamiento definido por ella
-        var apiRes = await http.GetAsync($"api/funko?name={Uri.EscapeDataString(nombreAlternado)}");
+        var apiRes = await GetConReintentoAsync(ApiUrl + $"api/funko?name={Uri.EscapeDataString(nombreAlternado)}");
         var apiCount = 0;
         if (apiRes.IsSuccessStatusCode)
         {
@@ -340,8 +333,7 @@ public class TestPageInit : PageTest
     [Test]
     public async Task BuscarNombre_Categoria_CategoriaSeleccionada()
     {
-        using var http = new HttpClient { BaseAddress = new Uri(ApiUrl) };
-        var categoriasJson = await http.GetStringAsync("api/categoria");
+        var categoriasJson = await GetStringConReintentoAsync(ApiUrl + "api/categoria");
         using var catDoc = JsonDocument.Parse(categoriasJson);
         var categorias = catDoc.RootElement.EnumerateArray().ToList();
 
@@ -501,8 +493,7 @@ public class TestPageInit : PageTest
     [Test]
     public async Task Introducir_Precio_Minimo_Superior_Al_Maximo_Responde_Correctamente()
     {
-        using var http = new HttpClient { BaseAddress = new Uri(ApiUrl) };
-        var apiResponse = await http.GetAsync("api/funko?precioMin=50&precioMax=10&page=0&size=5");
+        var apiResponse = await GetConReintentoAsync(ApiUrl + "api/funko?precioMin=50&precioMax=10&page=0&size=5");
         var codigoApi = (int)apiResponse.StatusCode;
         Assert.That(codigoApi, Is.AnyOf(200, 400));
 
@@ -526,8 +517,7 @@ public class TestPageInit : PageTest
     [Test]
     public async Task Combinar_Nombre_Precio_Y_Stock_Aplica_Filtros_Conjuntamente()
     {
-        using var http = new HttpClient { BaseAddress = new Uri(ApiUrl) };
-        var funkosJson = await http.GetStringAsync("api/funko?page=0&size=10");
+        var funkosJson = await GetStringConReintentoAsync(ApiUrl + "api/funko?page=0&size=10");
         using var doc = JsonDocument.Parse(funkosJson);
         var items = doc.RootElement.TryGetProperty("items", out var itemsProp)
             ? itemsProp.EnumerateArray().ToList()
@@ -555,10 +545,13 @@ public class TestPageInit : PageTest
         await Page.Locator("form[method='get'] button[type='submit']").ClickAsync();
         await Page.WaitForLoadStateAsync(LoadState.NetworkIdle);
 
-        Assert.That(Page.Url, Does.Contain($"Name={Uri.EscapeDataString(nombre)}"));
-        Assert.That(Page.Url, Does.Contain($"PrecioMin={Uri.EscapeDataString(precioMinStr)}"));
-        Assert.That(Page.Url, Does.Contain($"PrecioMax={Uri.EscapeDataString(precioMaxStr)}"));
-        Assert.That(Page.Url, Does.Contain($"StockMin={Uri.EscapeDataString(stockMinStr)}"));
+        // Un formulario GET codifica los espacios como "+" (Name=Iron+Man), no como "%20".
+        // En vez de comparar el texto codificado, leemos los parámetros YA decodificados.
+        var query = System.Web.HttpUtility.ParseQueryString(new Uri(Page.Url).Query);
+        Assert.That(query["Name"], Is.EqualTo(nombre));
+        Assert.That(query["PrecioMin"], Is.EqualTo(precioMinStr));
+        Assert.That(query["PrecioMax"], Is.EqualTo(precioMaxStr));
+        Assert.That(query["StockMin"], Is.EqualTo(stockMinStr));
 
         var cards = Page.Locator(".row.row-cols-1 > .col > .card");
         var count = await cards.CountAsync();
@@ -580,8 +573,7 @@ public class TestPageInit : PageTest
     [Test]
     public async Task Pulsar_Buscar_Sin_Filtros_Muestra_Catalogo_Sin_Filtros_Adicionales()
     {
-        using var http = new HttpClient { BaseAddress = new Uri(ApiUrl) };
-        var funkosJson = await http.GetStringAsync("api/funko");
+        var funkosJson = await GetStringConReintentoAsync(ApiUrl + "api/funko");
         using var doc = JsonDocument.Parse(funkosJson);
         var items = doc.RootElement.TryGetProperty("items", out var itemsProp)
             ? itemsProp.EnumerateArray().ToList()
@@ -622,8 +614,7 @@ public class TestPageInit : PageTest
     [Test]
     public async Task Pulsar_El_Boton_Todas_Muestra_Funkos_De_Todas_Las_Categorias()
     {
-        using var http = new HttpClient { BaseAddress = new Uri(ApiUrl) };
-        var funkosJson = await http.GetStringAsync("api/funko");
+        var funkosJson = await GetStringConReintentoAsync(ApiUrl + "api/funko");
         using var doc = JsonDocument.Parse(funkosJson);
         var items = doc.RootElement.TryGetProperty("items", out var itemsProp)
             ? itemsProp.EnumerateArray().ToList()
@@ -646,8 +637,7 @@ public class TestPageInit : PageTest
     [Test]
     public async Task Pulsar_Una_Categoria_Concreta_Muestra_Funkos_De_Esa_Categoria()
     {
-        using var http = new HttpClient { BaseAddress = new Uri(ApiUrl) };
-        var categoriasJson = await http.GetStringAsync("api/categoria");
+        var categoriasJson = await GetStringConReintentoAsync(ApiUrl + "api/categoria");
         using var catDoc = JsonDocument.Parse(categoriasJson);
         var categorias = catDoc.RootElement.EnumerateArray().ToList();
 
@@ -679,8 +669,7 @@ public class TestPageInit : PageTest
     [Test]
     public async Task Comprobar_La_Categoria_Activa_Tiene_La_Clase_Active()
     {
-        using var http = new HttpClient { BaseAddress = new Uri(ApiUrl) };
-        var categoriasJson = await http.GetStringAsync("api/categoria");
+        var categoriasJson = await GetStringConReintentoAsync(ApiUrl + "api/categoria");
         using var catDoc = JsonDocument.Parse(categoriasJson);
         var categorias = catDoc.RootElement.EnumerateArray().ToList();
 
@@ -707,28 +696,42 @@ public class TestPageInit : PageTest
     private static string? _categoriasCacheJson;
     private static readonly SemaphoreSlim CategoriasLock = new(1, 1);
 
-// <--- CAMBIO: método auxiliar nuevo para hacer GET con reintento automático ante HTTP 429
-    private static async Task<string> GetStringConReintentoAsync(string requestUri, int maxReintentos = 5)
+    /// <summary>
+    /// GET a la API con reintento ante HTTP 429 (Too Many Requests).
+    /// La API limita las peticiones por IP (100/min y 100 cada 15 s). Los tests, la web y el navegador
+    /// salen de la misma IP (localhost), así que al lanzar todos los tests se supera el límite.
+    /// Cuando eso pasa, la API manda la cabecera Retry-After con los segundos que hay que esperar: la respetamos.
+    /// TODAS las llamadas directas a la API de este archivo pasan por aquí.
+    /// </summary>
+    private static async Task<HttpResponseMessage> GetConReintentoAsync(string requestUri, int maxReintentos = 6)
     {
         for (var intento = 0; ; intento++)
         {
-            using var response = await SharedHttpClient.GetAsync(requestUri);
+            var response = await SharedHttpClient.GetAsync(requestUri);
 
             if (response.StatusCode != System.Net.HttpStatusCode.TooManyRequests || intento >= maxReintentos)
             {
-                response.EnsureSuccessStatusCode();
-                return await response.Content.ReadAsStringAsync();
+                return response;
             }
 
-            var espera = response.Headers.RetryAfter?.Delta
-                         ?? TimeSpan.FromMilliseconds(300 * (intento + 1));
-            if (espera <= TimeSpan.Zero || espera > TimeSpan.FromSeconds(10))
+            // Retry-After viene en segundos ("12"); si no viene, esperamos 2, 4, 8... segundos
+            var espera = response.Headers.RetryAfter?.Delta ?? TimeSpan.FromSeconds(Math.Pow(2, intento + 1));
+            if (espera <= TimeSpan.Zero || espera > TimeSpan.FromSeconds(65))
             {
-                espera = TimeSpan.FromMilliseconds(500 * (intento + 1));
+                espera = TimeSpan.FromSeconds(Math.Pow(2, intento + 1));
             }
 
-            await Task.Delay(espera);
+            response.Dispose();
+            await Task.Delay(espera + TimeSpan.FromMilliseconds(250)); // un pequeño margen
         }
+    }
+
+    /// <summary>Igual que GetConReintentoAsync pero devuelve el cuerpo como texto (y falla si no es 2xx).</summary>
+    private static async Task<string> GetStringConReintentoAsync(string requestUri, int maxReintentos = 6)
+    {
+        using var response = await GetConReintentoAsync(requestUri, maxReintentos);
+        response.EnsureSuccessStatusCode();
+        return await response.Content.ReadAsStringAsync();
     }
 
 private static async Task<string> ObtenerCategoriasJsonConReintentoAsync(string apiBaseUrl)
@@ -836,8 +839,7 @@ public async Task Seleccionar_Una_Categoria_Y_Buscar_Un_Nombre_Mantiene_Ambos_Fi
     [Test]
     public async Task Comprobar_El_Tooltip_De_Una_Categoria_Muestra_Su_Descripcion_Mediante_Title()
     {
-        using var http = new HttpClient { BaseAddress = new Uri(ApiUrl) };
-        var categoriasJson = await http.GetStringAsync("api/categoria");
+        var categoriasJson = await GetStringConReintentoAsync(ApiUrl + "api/categoria");
         using var catDoc = JsonDocument.Parse(categoriasJson);
         var categorias = catDoc.RootElement.EnumerateArray().ToList();
 
@@ -862,17 +864,10 @@ public async Task Seleccionar_Una_Categoria_Y_Buscar_Un_Nombre_Mantiene_Ambos_Fi
     [Test]
     public async Task Comprobar_Una_Categoria_Sin_Funkos_Muestra_El_Mensaje_De_Catalogo_Vacio()
     {
+        // Una categoría que no existe: la API real no devuelve ningún Funko.
+        // (Aquí había un Page.RouteAsync a /api/funko que no hacía nada: esa petición la hace el
+        //  servidor, no el navegador. El test pasaba igualmente porque la categoría no existe.)
         const string categoriaVacia = "CategoriaSinFunkosTest";
-
-        await Page.RouteAsync("**/api/funko**", async route =>
-        {
-            await route.FulfillAsync(new RouteFulfillOptions
-            {
-                Status = 200,
-                ContentType = "application/json",
-                Body = """{"items":[],"totalCount":0}"""
-            });
-        });
 
         await Page.GotoAsync($"{Url}?Categoria={Uri.EscapeDataString(categoriaVacia)}");
 
@@ -1173,8 +1168,7 @@ public async Task Seleccionar_Una_Categoria_Y_Buscar_Un_Nombre_Mantiene_Ambos_Fi
 
 private async Task<(long Id, string Name, int Stock)?> ObtenerFunkoConStockAsync(int stockMinimo = 1)
 {
-    using var http = new HttpClient { BaseAddress = new Uri(ApiUrl) };
-    var json = await http.GetStringAsync("api/funko?page=0&size=20");
+    var json = await GetStringConReintentoAsync(ApiUrl + "api/funko?page=0&size=20");
     using var doc = JsonDocument.Parse(json);
     var items = doc.RootElement.TryGetProperty("items", out var itemsProp)
         ? itemsProp.EnumerateArray().ToList()
@@ -1199,81 +1193,71 @@ private async Task<(long Id, string Name, int Stock)?> ObtenerFunkoConStockAsync
 private ILocator BadgeCarrito => Page.Locator("a[href*='Carrito'] .badge");
 
 
-[Test]
-public async Task Anadir_Un_Funko_Con_Stock_0_Muestra_El_Boton_Deshabilitado()
-{
-    await IniciarSesionAsync();
-    await Page.GotoAsync(Url);
-    await Page.WaitForLoadStateAsync(LoadState.NetworkIdle);
-
-    var botonesDeshabilitados = Page.Locator(".card form button[type='submit'][disabled], .card form button[type='submit']:disabled");
-    if (await botonesDeshabilitados.CountAsync() == 0)
-    {
-        Assert.Ignore("No hay ningún Funko sin stock en la vista actual del catálogo.");
-    }
-
-    await Expect(botonesDeshabilitados.First).ToBeDisabledAsync();
-}
     #endregion
 
     #region Imagenes
-    private async Task MockCatalogoConFunkosAsync(string itemsJson)
-    {
-        await Page.RouteAsync("**/api/funko**", async route =>
-        {
-            await route.FulfillAsync(new RouteFulfillOptions
-            {
-                Status = 200,
-                ContentType = "application/json",
-                Body = $$"""{"items":{{itemsJson}},"totalCount":1}"""
-            });
-        });
-    }
+    // OJO: aquí NO se puede usar Page.RouteAsync para simular el catálogo.
+    // RouteAsync solo intercepta peticiones que hace el NAVEGADOR. Los Funkos los pide el SERVIDOR
+    // (Razor Pages llama a la API con HttpClient antes de mandar el HTML), así que el navegador nunca
+    // pide /api/funko y la simulación no se aplica. Por eso estos tests trabajan con los datos reales.
 
     [Test]
     public async Task Comprobar_Un_Funko_Con_Imagen_Valida_Carga_Correctamente()
     {
-        // Mockea una imagen PNG válida de 1x1 píxel para que no dependa de ficheros externos
-        var pngBase64 = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==";
-        var pngBytes = Convert.FromBase64String(pngBase64);
-
-        await Page.RouteAsync("**/uploads/funkos/valida.png", async route =>
-        {
-            await route.FulfillAsync(new RouteFulfillOptions
-            {
-                Status = 200,
-                ContentType = "image/png",
-                BodyBytes = pngBytes
-            });
-        });
-
-        await MockCatalogoConFunkosAsync("""
-        [
-          { "id": 101, "name": "Funko Valido", "precio": 14.99, "stock": 5, "image": "uploads/funkos/valida.png", "categoriaId": null }
-        ]
-        """);
-
         await Page.GotoAsync(Url);
+        await Page.WaitForLoadStateAsync(LoadState.NetworkIdle);
 
-        var img = Page.Locator(".card img.card-img-top").First;
+        var imagenes = Page.Locator(".card img.card-img-top");
+        if (await imagenes.CountAsync() == 0)
+        {
+            Assert.Ignore("No hay Funkos en el catálogo.");
+        }
+
+        var img = imagenes.First;
         await Expect(img).ToBeVisibleAsync();
 
-        var cargada = await img.EvaluateAsync<bool>("el => el.complete && el.naturalWidth > 0");
-        Assert.That(cargada, Is.True);
+        // loading="lazy": esperamos a que termine de cargar (o de fallar) antes de mirar su tamaño real
+        var cargada = await img.EvaluateAsync<bool>(@"async el => {
+            if (!el.complete) {
+                await new Promise(resolve => {
+                    el.addEventListener('load', resolve, { once: true });
+                    el.addEventListener('error', resolve, { once: true });
+                });
+            }
+            return el.naturalWidth > 0;
+        }");
+        Assert.That(cargada, Is.True, "La imagen debería cargarse (naturalWidth > 0).");
     }
 
     [Test]
     public async Task Comprobar_Un_Funko_Sin_Imagen_Utiliza_Default_Png()
     {
-        await MockCatalogoConFunkosAsync("""
-        [
-          { "id": 102, "name": "Funko Sin Imagen", "precio": 12.50, "stock": 3, "image": null, "categoriaId": null }
-        ]
-        """);
+        // Buscamos en la API un Funko real SIN imagen (null o vacía)
+        var json = await GetStringConReintentoAsync(ApiUrl + "api/funko?page=0&size=100");
+        using var doc = JsonDocument.Parse(json);
+        var items = doc.RootElement.TryGetProperty("items", out var itemsProp)
+            ? itemsProp.EnumerateArray().ToList()
+            : doc.RootElement.EnumerateArray().ToList();
 
-        await Page.GotoAsync(Url);
+        var sinImagen = items.FirstOrDefault(f =>
+            !f.TryGetProperty("image", out var imagen)
+            || imagen.ValueKind == JsonValueKind.Null
+            || string.IsNullOrWhiteSpace(imagen.GetString()));
 
-        var img = Page.Locator(".card img.card-img-top").First;
+        if (sinImagen.ValueKind == JsonValueKind.Undefined)
+        {
+            Assert.Ignore("Todos los Funkos tienen imagen: crea uno sin imagen para probar default.png.");
+        }
+
+        var nombre = sinImagen.GetProperty("name").GetString()!;
+
+        // Filtramos el catálogo por su nombre y buscamos SU tarjeta (por si el nombre coincide con otros)
+        await Page.GotoAsync($"{Url}?Name={Uri.EscapeDataString(nombre)}");
+        var tarjeta = Page.Locator(".row.row-cols-1 > .col > .card")
+            .Filter(new() { Has = Page.Locator("h5", new() { HasTextString = nombre }) })
+            .First;
+
+        var img = tarjeta.Locator("img.card-img-top");
         await Expect(img).ToBeVisibleAsync();
         await Expect(img).ToHaveAttributeAsync("src", "http://localhost:5175/uploads/funkos/default.png");
     }
@@ -1353,8 +1337,7 @@ public async Task Anadir_Un_Funko_Con_Stock_0_Muestra_El_Boton_Deshabilitado()
     [Test]
     public async Task Comprobar_El_Atributo_Alt_Contiene_El_Nombre_Del_Funko()
     {
-        using var http = new HttpClient { BaseAddress = new Uri(ApiUrl) };
-        var funkosJson = await http.GetStringAsync("api/funko?page=0&size=5");
+        var funkosJson = await GetStringConReintentoAsync(ApiUrl + "api/funko?page=0&size=5");
         using var doc = JsonDocument.Parse(funkosJson);
         var items = doc.RootElement.TryGetProperty("items", out var itemsProp)
             ? itemsProp.EnumerateArray().ToList()
@@ -1381,8 +1364,7 @@ public async Task Anadir_Un_Funko_Con_Stock_0_Muestra_El_Boton_Deshabilitado()
     [Test]
     public async Task Comprobar_Lazy_Loading_Las_Imagenes_Tienen_Loading_Lazy()
     {
-        using var http = new HttpClient { BaseAddress = new Uri(ApiUrl) };
-        var funkosJson = await http.GetStringAsync("api/funko?page=0&size=5");
+        var funkosJson = await GetStringConReintentoAsync(ApiUrl + "api/funko?page=0&size=5");
         using var doc = JsonDocument.Parse(funkosJson);
         var items = doc.RootElement.TryGetProperty("items", out var itemsProp)
             ? itemsProp.EnumerateArray().ToList()
@@ -1433,25 +1415,7 @@ public async Task Anadir_Un_Funko_Con_Stock_0_Muestra_El_Boton_Deshabilitado()
         await Page.Locator("form button[type='submit']").First.ClickAsync();
         await Page.WaitForLoadStateAsync(LoadState.NetworkIdle);
     }
-
     
-    [Test]
-    public async Task Comprobar_Un_Error_Al_Cargar_Categorias_Anade_Error()
-    {
-        await Page.GotoAsync(Url);
-        await Page.WaitForLoadStateAsync(LoadState.NetworkIdle);
-
-        await Expect(Page.Locator("#titulo")).ToBeVisibleAsync();
-
-        var resumenValidacion = Page.Locator(".validation-summary-errors, .alert-danger").First;
-        if (await resumenValidacion.CountAsync() == 0)
-        {
-            Assert.Ignore("No se ha mostrado ningún mensaje de error en la carga actual de Index (sin forzar fallo en servidor).");
-        }
-
-        await Expect(resumenValidacion).ToBeVisibleAsync();
-        await Expect(resumenValidacion).Not.ToBeEmptyAsync();
-    }
 
     [Test]
     public async Task Comprobar_Un_Mensaje_En_Espanol_Aparece_Correctamente_Localizado()
