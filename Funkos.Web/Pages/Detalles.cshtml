@@ -57,7 +57,11 @@
 
                             <dt class="col-sm-4">@Localizador["categoria"]</dt>
                             <dd class="col-sm-8">@(string.IsNullOrWhiteSpace(Model.NombreCategoria) ? Model.Funko.CategoriaId : Model.NombreCategoria)</dd>
-                            
+
+                            @* Contador de visitas de este navegador (cookie "Funkos.Visitas.{id}", ver Detalles.cshtml.cs) *@
+                            <dt class="col-sm-4">@Localizador["visitas"]</dt>
+                            <dd class="col-sm-8" data-testid="contador-visitas">@Model.Visitas</dd>
+
                             @if (esAdmin)
                             {
                                 <dt class="col-sm-4">@Localizador["proveedor"]</dt>

@@ -447,4 +447,7 @@
     <data name="repetirContrasena" xml:space="preserve">
         <value>გაიმეორეთ პაროლი</value>
     </data>
+    <data name="visitas" xml:space="preserve">
+        <value>ნახვები</value>
+    </data>
 </root>

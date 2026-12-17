@@ -63,7 +63,8 @@ public class Registrarse(IUsuarioService usuarioService, ILogger<Registrarse> lo
                 CookieAuthenticationDefaults.AuthenticationScheme,
                 UsuarioClaims.CrearPrincipal(resultado.Value));
 
-            TempData["Exito"] = localizador["cuentaCreada"].Value + $", {resultado.Value.Nombre}!";
+            // El recurso ya termina en coma ("...¡Bienvenido/a,"): solo añadimos espacio + nombre
+            TempData["Exito"] = localizador["cuentaCreada"].Value + $" {resultado.Value.Nombre}!";
             return RedirectToPage("/Index");
         }
         catch (Exception ex)

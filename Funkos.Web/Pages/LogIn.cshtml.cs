@@ -61,7 +61,8 @@ public class LogIn(IUsuarioService usuarioService, ILogger<LogIn> logger, IHtmlL
                     AllowRefresh = true
                 });
 
-            TempData["Exito"] = localizador["bienvenido"].Value + $"{resultado.Value.Nombre}";
+            // Espacio entre el saludo ("Bienvenido/a,") y el nombre
+            TempData["Exito"] = localizador["bienvenido"].Value + $" {resultado.Value.Nombre}";
 
             // Solo se redirige a URLs locales (evita redirecciones abiertas a otros dominios)
             if (!string.IsNullOrEmpty(ReturnUrl) && Url.IsLocalUrl(ReturnUrl))

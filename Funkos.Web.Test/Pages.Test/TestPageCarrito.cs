@@ -5,7 +5,8 @@ namespace Funkos.Web.Test.Pages.Test;
 /// <summary>
 /// Tests E2E de /carrito. El carrito se guarda en la SESIÓN del servidor, y cada test
 /// empieza con un navegador nuevo, así que cada test empieza con el carrito vacío.
-/// Para añadir: Index -> "Añadir al carrito" (enlace a Detalles) -> botón "Añadir al carrito" (POST).
+/// Para añadir: Index -> en la tarjeta, campo "cantidad" + botón "Añadir al carrito" (POST, handler Anadir).
+/// El POST vuelve al Index con el mensaje de TempData; luego vamos a /carrito para comprobarlo.
 /// Los data-testid de Carrito.cshtml nos dan localizadores estables.
 /// </summary>
 [TestFixture]
@@ -16,23 +17,28 @@ public class TestPageCarrito : FunkosPageTest
     private ILocator MensajeExito => Page.GetByTestId("mensaje-exito");
 
     /// <summary>
-    /// Añade al carrito el primer Funko con stock del catálogo.
+    /// Añade al carrito el primer Funko con stock del catálogo desde el Index y abre /carrito.
     /// Si el catálogo no tiene ninguno, el test se ignora (no podemos probar nada).
     /// </summary>
-    private async Task AnadirPrimerFunkoConStockAsync(int stockMinimo = 1)
+    private async Task AnadirPrimerFunkoConStockAsync(int stockMinimo = 1, int cantidad = 1)
     {
-        // StockMin: filtro del Index, así el botón de Detalles no estará deshabilitado
+        // StockMin: filtro del Index, así el botón de la tarjeta no estará deshabilitado
         await Page.GotoAsync($"/?StockMin={stockMinimo}");
 
-        var enlacesAnadir = Page.GetByRole(AriaRole.Link, new() { Name = "Añadir al carrito" });
-        if (await enlacesAnadir.CountAsync() == 0)
+        // Con sesión iniciada, "Añadir al carrito" es un BOTÓN de un formulario POST dentro de cada tarjeta
+        var botonesAnadir = Page.GetByRole(AriaRole.Button, new() { Name = "Añadir al carrito" });
+        if (await botonesAnadir.CountAsync() == 0)
             Assert.Ignore("No hay Funkos con stock en el catálogo para probar el carrito");
 
-        await enlacesAnadir.First.ClickAsync();
+        // Trabajamos dentro de la primera tarjeta que tenga el botón (campo cantidad + botón)
+        var tarjeta = Page.Locator(".card").Filter(new() { Has = botonesAnadir }).First;
+        await tarjeta.Locator("input[name='cantidad']").FillAsync(cantidad.ToString());
+        await tarjeta.GetByRole(AriaRole.Button, new() { Name = "Añadir al carrito" }).ClickAsync();
 
-        // En Detalles, con sesión iniciada, "Añadir al carrito" es un botón de un formulario POST
-        await Page.GetByRole(AriaRole.Button, new() { Name = "Añadir al carrito" }).ClickAsync();
-        await Expect(Page).ToHaveURLAsync(new Regex("/carrito$", RegexOptions.IgnoreCase));
+        // El POST redirige al Index con TempData["Exito"]: "Se añadieron N unidad(es) de X al carrito."
+        await Expect(Page.GetByText($"Se añadieron {cantidad} unidad(es)")).ToBeVisibleAsync();
+
+        await Page.GotoAsync("/carrito");
     }
 
     [Test]
@@ -55,14 +61,14 @@ public class TestPageCarrito : FunkosPageTest
         await Expect(Page.GetByTestId("tabla-carrito")).Not.ToBeVisibleAsync();
     }
 
-    [Test]
+    [Test, Category(CategoriaVideo)] // vídeo guardado siempre
     public async Task Carrito_AnadirFunko_ApareceEnElCarrito()
     {
         await RegistrarUsuarioNuevoAsync();
 
+        // El mensaje "Se añadieron..." ya lo comprueba AnadirPrimerFunkoConStockAsync (sale en el Index)
         await AnadirPrimerFunkoConStockAsync();
 
-        await Expect(MensajeExito).ToContainTextAsync("se ha añadido al carrito");
         await Expect(LineasCarrito).ToHaveCountAsync(1);
         await Expect(Page.GetByTestId("total-carrito")).ToContainTextAsync("1 unidad");
     }
@@ -73,14 +79,14 @@ public class TestPageCarrito : FunkosPageTest
         await RegistrarUsuarioNuevoAsync();
 
         // Stock mínimo 2: CarritoService no deja pasar del stock disponible (Math.Min)
+        // Dos veces el mismo: el Index ordena igual, así que "el primero" es siempre el mismo Funko
         await AnadirPrimerFunkoConStockAsync(stockMinimo: 2);
-        // Volvemos atrás (carrito -> detalles) y lo añadimos otra vez
-        await Page.GoBackAsync();
-        await Page.GetByRole(AriaRole.Button, new() { Name = "Añadir al carrito" }).ClickAsync();
+        await AnadirPrimerFunkoConStockAsync(stockMinimo: 2);
 
         // Mismo Funko: sigue habiendo UNA línea, pero con 2 unidades
         await Expect(LineasCarrito).ToHaveCountAsync(1);
-        await Expect(Page.GetByTestId("total-carrito")).ToContainTextAsync("2 unidades");
+        // IgnoreCase: la web pone "2 Unidades" (recurso "unidades" con mayúscula)
+        await Expect(Page.GetByTestId("total-carrito")).ToContainTextAsync("2 unidades", new() { IgnoreCase = true });
     }
 
     [Test]

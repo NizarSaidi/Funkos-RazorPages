@@ -342,7 +342,7 @@
         <value>aquí</value>
     </data>
     <data name="bienvenido" xml:space="preserve">
-        <value>Bienvenido/a</value>
+        <value>Bienvenido/a,</value>
     </data>
     <data name="errorInicioSesion" xml:space="preserve">
         <value>No se ha podido iniciar sesión. Inténtalo de nuevo más tarde.</value>
@@ -479,4 +479,7 @@
     <!-- funkos -->
 
     <!-- proveedores -->
+    <data name="visitas" xml:space="preserve">
+        <value>Visitas</value>
+    </data>
 </root>

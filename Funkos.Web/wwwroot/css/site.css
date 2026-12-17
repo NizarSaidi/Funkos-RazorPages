@@ -1,5 +1,54 @@
+/* =========================================================================
+   TEMA NEGRO + ORO
+   Bootstrap 5.3 define sus colores con variables CSS (--bs-...). En vez de
+   reescribir cada página, cambiamos esas variables aquí y todo se adapta.
+   El <html> lleva data-bs-theme="dark" (ver _Layout.cshtml): modo oscuro de Bootstrap.
+   ========================================================================= */
+
+/* 1) Paleta propia: si quieres cambiar un color, se cambia SOLO aquí */
+:root {
+  --funko-negro: #0B0B0C;        /* fondo de la página */
+  --funko-superficie: #151517;   /* tarjetas, menú, pie */
+  --funko-superficie-2: #1C1C1F; /* campos de formulario, hover */
+  --funko-borde: #2A2A2E;
+  --funko-oro: #D4AF37;          /* color principal: botones, precios, detalles */
+  --funko-oro-claro: #E8C766;    /* hover */
+  --funko-oro-oscuro: #A8862B;   /* pulsado */
+  --funko-texto: #F2EDE4;        /* marfil, mejor que blanco puro sobre negro */
+  --funko-texto-2: #A39E93;      /* texto secundario */
+  --funko-marfil: #F4F1EA;       /* panel detrás de las fotos (tienen fondo blanco) */
+}
+
+/* 2) Asignamos la paleta a las variables de Bootstrap (modo oscuro) */
+[data-bs-theme="dark"] {
+  --bs-body-bg: var(--funko-negro);
+  --bs-body-color: var(--funko-texto);
+  --bs-secondary-color: var(--funko-texto-2);
+  --bs-tertiary-bg: var(--funko-superficie-2);
+  --bs-border-color: var(--funko-borde);
+  --bs-emphasis-color: var(--funko-texto);
+  --bs-heading-color: var(--funko-texto);
+
+  --bs-primary: var(--funko-oro);
+  --bs-primary-rgb: 212, 175, 55;
+  --bs-primary-text-emphasis: var(--funko-oro-claro);
+
+  --bs-link-color: var(--funko-oro);
+  --bs-link-color-rgb: 212, 175, 55;
+  --bs-link-hover-color: var(--funko-oro-claro);
+  --bs-link-hover-color-rgb: 232, 199, 102;
+
+  --bs-card-bg: var(--funko-superficie);
+  --bs-border-radius: .6rem;
+}
+
+/* =========================================================================
+   BASE
+   ========================================================================= */
 html {
   font-size: 14px;
+  position: relative;
+  min-height: 100%;
 }
 
 @media (min-width: 768px) {
@@ -8,24 +57,308 @@ html {
   }
 }
 
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
-}
-
 body {
-  margin-bottom: 60px;
+  margin-bottom: 60px; /* hueco para el footer, que va en position: absolute */
+  background-color: var(--funko-negro);
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+h1, h2, h3, h4, h5 {
+  letter-spacing: .02em;
+}
+
+/* Título grande de las páginas (ej.: "Lista de Funkos") con una línea dorada debajo */
+.display-4 {
+  font-weight: 600 !important;
+}
+
+.display-4::after {
+  content: "";
+  display: block;
+  width: 64px;
+  height: 3px;
+  margin: .75rem auto 0;
+  background: var(--funko-oro);
+  border-radius: 2px;
+}
+
+.text-muted {
+  color: var(--funko-texto-2) !important;
+}
+
+/* Las fotos de los Funkos tienen fondo blanco: las ponemos sobre un panel marfil */
+.bg-light {
+  background-color: var(--funko-marfil) !important;
+}
+
+/* =========================================================================
+   CABECERA Y PIE
+   ========================================================================= */
+.navbar-funkos {
+  background-color: var(--funko-superficie);
+  border-bottom: 1px solid var(--funko-oro);
+}
+
+.navbar-funkos .navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+}
+
+.marca-nombre {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+}
+
+.marca-nombre strong {
+  color: var(--funko-texto);
+  font-size: 1.15rem;
+  letter-spacing: .25em;
+  text-transform: uppercase;
+}
+
+.marca-nombre small {
+  color: var(--funko-oro);
+  font-size: .65rem;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+}
+
+.navbar-funkos .nav-link {
+  color: var(--funko-texto-2);
+  transition: color .2s;
+}
+
+.navbar-funkos .nav-link:hover,
+.navbar-funkos .nav-link:focus {
+  color: var(--funko-oro);
+}
+
+.footer {
+  background-color: var(--funko-superficie);
+  border-top: 1px solid var(--funko-borde) !important;
+  color: var(--funko-texto-2) !important;
+}
+
+/* =========================================================================
+   BOTONES
+   Bootstrap 5.3 también usa variables por botón (--bs-btn-...): las cambiamos.
+   ========================================================================= */
+.btn {
+  font-weight: 500;
+  transition: background-color .2s, color .2s, border-color .2s, transform .1s;
+}
+
+.btn:active {
+  transform: scale(.98);
+}
+
+/* Principal: dorado con texto negro (contraste ~9,7:1) */
+.btn-primary,
+.btn-success {
+  --bs-btn-color: var(--funko-negro);
+  --bs-btn-bg: var(--funko-oro);
+  --bs-btn-border-color: var(--funko-oro);
+  --bs-btn-hover-color: var(--funko-negro);
+  --bs-btn-hover-bg: var(--funko-oro-claro);
+  --bs-btn-hover-border-color: var(--funko-oro-claro);
+  --bs-btn-active-color: var(--funko-negro);
+  --bs-btn-active-bg: var(--funko-oro-oscuro);
+  --bs-btn-active-border-color: var(--funko-oro-oscuro);
+  --bs-btn-disabled-color: var(--funko-negro);
+  --bs-btn-disabled-bg: var(--funko-oro-oscuro);
+  --bs-btn-disabled-border-color: var(--funko-oro-oscuro);
+}
+
+/* Contorno dorado (Carrito, filtros de categoría) */
+.btn-outline-primary {
+  --bs-btn-color: var(--funko-oro);
+  --bs-btn-border-color: var(--funko-oro);
+  --bs-btn-hover-color: var(--funko-negro);
+  --bs-btn-hover-bg: var(--funko-oro);
+  --bs-btn-hover-border-color: var(--funko-oro);
+  --bs-btn-active-color: var(--funko-negro);
+  --bs-btn-active-bg: var(--funko-oro);
+  --bs-btn-active-border-color: var(--funko-oro);
+}
+
+/* Secundarios discretos (Cancelar, Volver, limpiar filtros, GitHub) */
+.btn-outline-secondary,
+.btn-outline-dark {
+  --bs-btn-color: var(--funko-texto);
+  --bs-btn-border-color: var(--funko-borde);
+  --bs-btn-hover-color: var(--funko-oro);
+  --bs-btn-hover-bg: transparent;
+  --bs-btn-hover-border-color: var(--funko-oro);
+  --bs-btn-active-color: var(--funko-oro);
+  --bs-btn-active-bg: var(--funko-superficie-2);
+  --bs-btn-active-border-color: var(--funko-oro);
+}
+
+/* Peligro (Cerrar sesión, Eliminar): rojo apagado, que no choque con el oro */
+.btn-danger {
+  --bs-btn-color: var(--funko-texto);
+  --bs-btn-bg: #8E2B22;
+  --bs-btn-border-color: #8E2B22;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #A8352A;
+  --bs-btn-hover-border-color: #A8352A;
+  --bs-btn-active-bg: #74221B;
+  --bs-btn-active-border-color: #74221B;
+}
+
+/* Editar (Admin): contorno dorado en vez de amarillo chillón */
+.btn-warning {
+  --bs-btn-color: var(--funko-oro);
+  --bs-btn-bg: transparent;
+  --bs-btn-border-color: var(--funko-oro);
+  --bs-btn-hover-color: var(--funko-negro);
+  --bs-btn-hover-bg: var(--funko-oro);
+  --bs-btn-hover-border-color: var(--funko-oro);
+}
+
+/* Foco visible en dorado (accesibilidad: se ve qué elemento tiene el foco con el teclado) */
+.btn:focus-visible,
+.btn-link.nav-link:focus-visible,
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+  border-color: var(--funko-oro);
+  box-shadow: 0 0 0 .2rem rgba(212, 175, 55, .35);
+}
+
+/* =========================================================================
+   TARJETAS (catálogo, detalles, formularios)
+   ========================================================================= */
+.card {
+  background-color: var(--funko-superficie);
+  border: 1px solid var(--funko-borde);
+  border-radius: .9rem;
+  overflow: hidden;
+}
+
+/* Las tarjetas del catálogo suben un poco y se iluminan en dorado al pasar el ratón */
+.row .col > .card {
+  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+
+.row .col > .card:hover {
+  transform: translateY(-4px);
+  border-color: var(--funko-oro);
+  box-shadow: 0 .75rem 1.5rem rgba(0, 0, 0, .55);
+}
+
+.card a {
+  text-decoration: none;
+}
+
+.card .card-body h5 {
+  color: var(--funko-texto);
+}
+
+/* Foto del catálogo sobre panel marfil (las imágenes tienen fondo blanco) */
+.funko-foto {
+  background-color: var(--funko-marfil);
+  margin: .75rem .75rem 0;
+  width: calc(100% - 1.5rem);
+  border-radius: .6rem;
+}
+
+.card-text.text-primary {
+  color: var(--funko-oro) !important;
+}
+
+/* Etiqueta de categoría: contorno dorado */
+.badge.bg-secondary {
+  background-color: transparent !important;
+  color: var(--funko-oro);
+  border: 1px solid var(--funko-oro);
+  font-weight: 500;
+  letter-spacing: .04em;
+}
+
+.shadow,
+.shadow-sm {
+  box-shadow: 0 .5rem 1.25rem rgba(0, 0, 0, .5) !important;
+}
+
+/* =========================================================================
+   FORMULARIOS
+   ========================================================================= */
+.form-control,
+.form-select {
+  background-color: var(--funko-superficie-2);
+  border-color: var(--funko-borde);
+  color: var(--funko-texto);
+}
+
+.form-control::placeholder {
+  color: #6F6A61;
+}
+
+.form-check-input:checked {
+  background-color: var(--funko-oro);
+  border-color: var(--funko-oro);
+}
+
+.form-floating > .form-control-plaintext::placeholder,
+.form-floating > .form-control::placeholder {
   color: var(--bs-secondary-color);
   text-align: end;
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+.form-floating > .form-control-plaintext:focus::placeholder,
+.form-floating > .form-control:focus::placeholder {
   text-align: start;
+}
+
+/* =========================================================================
+   TABLAS, PAGINACIÓN Y ALERTAS
+   ========================================================================= */
+.table {
+  --bs-table-bg: var(--funko-superficie);
+  --bs-table-striped-bg: var(--funko-superficie-2);
+  --bs-table-border-color: var(--funko-borde);
+}
+
+.pagination {
+  --bs-pagination-bg: var(--funko-superficie);
+  --bs-pagination-color: var(--funko-texto);
+  --bs-pagination-border-color: var(--funko-borde);
+  --bs-pagination-hover-bg: var(--funko-superficie-2);
+  --bs-pagination-hover-color: var(--funko-oro);
+  --bs-pagination-hover-border-color: var(--funko-borde);
+  --bs-pagination-focus-box-shadow: 0 0 0 .2rem rgba(212, 175, 55, .35);
+  --bs-pagination-active-bg: var(--funko-oro);
+  --bs-pagination-active-color: var(--funko-negro);
+  --bs-pagination-active-border-color: var(--funko-oro);
+  --bs-pagination-disabled-bg: var(--funko-negro);
+  --bs-pagination-disabled-color: #5C5850;
+  --bs-pagination-disabled-border-color: var(--funko-borde);
+}
+
+/* Éxito con borde dorado; error en rojo apagado */
+.alert-success {
+  --bs-alert-bg: rgba(212, 175, 55, .10);
+  --bs-alert-color: var(--funko-oro-claro);
+  --bs-alert-border-color: rgba(212, 175, 55, .45);
+}
+
+.alert-danger {
+  --bs-alert-bg: rgba(168, 53, 42, .15);
+  --bs-alert-color: #F0A79F;
+  --bs-alert-border-color: rgba(168, 53, 42, .5);
+}
+
+.alert-info,
+.alert-warning {
+  --bs-alert-bg: var(--funko-superficie-2);
+  --bs-alert-color: var(--funko-texto);
+  --bs-alert-border-color: var(--funko-borde);
+}
+
+/* Burbuja con el número de Funkos del carrito (solo la del menú; "Eliminado" sigue en rojo) */
+.navbar-funkos .badge.rounded-pill.bg-danger {
+  background-color: var(--funko-oro) !important;
+  color: var(--funko-negro);
 }
