@@ -60,7 +60,7 @@ public class TestPageLogIn : FunkosPageTest
         await Expect(BotonLogOut).Not.ToBeVisibleAsync();
     }
 
-    [Test]
+    [Test, Category(CategoriaVideo)] // vídeo guardado siempre
     public async Task LogIn_CredencialesCorrectas_IniciaSesionYRedirigeAlIndex()
     {
         // Preparación: creamos un usuario nuevo y cerramos su sesión
@@ -75,7 +75,7 @@ public class TestPageLogIn : FunkosPageTest
         await Expect(Page).ToHaveURLAsync(UrlIndex);
         await Expect(Page.GetByText("Bienvenido/a, Login")).ToBeVisibleAsync();
         await Expect(BotonLogOut).ToBeVisibleAsync();
-        await Expect(Page.GetByRole(AriaRole.Link, new() { Name = "Mi Zona" })).ToBeVisibleAsync();
+        await Expect(Page.GetByRole(AriaRole.Link, new() { Name = "Mi zona" })).ToBeVisibleAsync();
     }
 
     [Test]

@@ -451,5 +451,7 @@
         <value>Repeat your password</value>
     </data>
 
+    <data name="visitas" xml:space="preserve">
+        <value>Views</value>
+    </data>
 </root>
-

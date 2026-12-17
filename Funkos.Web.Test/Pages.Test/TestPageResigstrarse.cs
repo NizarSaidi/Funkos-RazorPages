@@ -18,9 +18,9 @@ public class TestPageResigstrarse : FunkosPageTest
         await Page.GetByLabel("Nombre").FillAsync("Ana");
         await Page.GetByLabel("Apellido").FillAsync("Prueba");
         await Page.GetByLabel("Email").FillAsync(email);
-        // Exact = true: "Contraseña" no debe coincidir también con "Repetir contraseña"
+        // Exact = true: "Contraseña" no debe coincidir también con "Repite la contraseña"
         await Page.GetByLabel("Contraseña", new() { Exact = true }).FillAsync(password);
-        await Page.GetByLabel("Repetir contraseña").FillAsync(confirmar);
+        await Page.GetByLabel("Repite la contraseña").FillAsync(confirmar);
     }
 
     [Test]
@@ -33,7 +33,7 @@ public class TestPageResigstrarse : FunkosPageTest
         await Expect(Page.GetByLabel("Apellido")).ToBeVisibleAsync();
         await Expect(Page.GetByLabel("Email")).ToBeVisibleAsync();
         await Expect(Page.GetByLabel("Contraseña", new() { Exact = true })).ToBeVisibleAsync();
-        await Expect(Page.GetByLabel("Repetir contraseña")).ToBeVisibleAsync();
+        await Expect(Page.GetByLabel("Repite la contraseña")).ToBeVisibleAsync();
     }
 
     [Test]
@@ -48,7 +48,8 @@ public class TestPageResigstrarse : FunkosPageTest
         await Expect(Page.GetByText("El apellido es obligatorio")).ToBeVisibleAsync();
         await Expect(Page.GetByText("El email es obligatorio")).ToBeVisibleAsync();
         await Expect(Page.GetByText("La contraseña es obligatoria")).ToBeVisibleAsync();
-        await Expect(Page.GetByText("Repite la contraseña")).ToBeVisibleAsync();
+        // El texto del error es igual que la etiqueta del campo: buscamos solo en el <span> del error
+        await Expect(Page.Locator("#Input_ConfirmarPassword-error")).ToHaveTextAsync("Repite la contraseña");
     }
 
     [Test]
@@ -76,7 +77,7 @@ public class TestPageResigstrarse : FunkosPageTest
         await Expect(Page.GetByText("Las contraseñas no coinciden")).ToBeVisibleAsync();
     }
 
-    [Test]
+    [Test, Category(CategoriaVideo)] // vídeo guardado siempre
     public async Task Registrarse_DatosCorrectos_CreaCuentaEIniciaSesion()
     {
         await Page.GotoAsync("/Registrarse");
@@ -125,7 +126,7 @@ public class TestPageResigstrarse : FunkosPageTest
     {
         await Page.GotoAsync("/Registrarse");
 
-        await Page.GetByRole(AriaRole.Link, new() { Name = "Inicia sesión" }).ClickAsync();
+        await Page.GetByRole(AriaRole.Link, new() { Name = "Iniciar sesión" }).ClickAsync();
 
         await Expect(Page).ToHaveURLAsync(new Regex("/LogIn$"));
     }

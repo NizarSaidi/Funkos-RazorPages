@@ -40,7 +40,7 @@ public class TestPageMiZona : FunkosPageTest
     {
         await RegistrarUsuarioNuevoAsync();
 
-        await Page.GetByRole(AriaRole.Link, new() { Name = "Mi Zona" }).ClickAsync();
+        await Page.GetByRole(AriaRole.Link, new() { Name = "Mi zona" }).ClickAsync();
 
         await Expect(Page).ToHaveURLAsync(new Regex("/MiZona$"));
     }

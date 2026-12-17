@@ -1,37 +1,14 @@
-﻿/* Please see documentation at https://learn.microsoft.com/aspnet/core/client-side/bundling-and-minification
-for details on configuring this project to bundle and minify static web assets. */
+/* CSS aislado del layout (solo afecta a los elementos de _Layout.cshtml).
+   Los colores del tema negro + oro están en wwwroot/css/site.css: aquí ya NO se
+   ponen colores (los azules de la plantilla pisaban el dorado). */
 
 a.navbar-brand {
   white-space: normal;
-  text-align: center;
-  word-break: break-all;
-}
-
-a {
-  color: #0077cc;
-}
-
-.btn-primary {
-  color: #fff;
-  background-color: #1b6ec2;
-  border-color: #1861ac;
-}
-
-.nav-pills .nav-link.active, .nav-pills .show > .nav-link {
-  color: #fff;
-  background-color: #1b6ec2;
-  border-color: #1861ac;
-}
-
-.border-top {
-  border-top: 1px solid #e5e5e5;
-}
-.border-bottom {
-  border-bottom: 1px solid #e5e5e5;
+  text-align: left;
 }
 
 .box-shadow {
-  box-shadow: 0 .25rem .75rem rgba(0, 0, 0, .05);
+  box-shadow: 0 .25rem 1rem rgba(0, 0, 0, .6);
 }
 
 button.accept-policy {

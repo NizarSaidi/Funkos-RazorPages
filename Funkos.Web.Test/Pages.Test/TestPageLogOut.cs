@@ -5,7 +5,7 @@ namespace Funkos.Web.Test.Pages.Test;
 /// <summary>
 /// Tests E2E de /LogOut.
 /// GET muestra una confirmación (o redirige al Index si no hay sesión); POST borra la cookie.
-/// El botón "Log Out" del menú hace el POST directamente.
+/// El botón "Cerrar sesión" del menú hace el POST directamente.
 /// </summary>
 [TestFixture]
 public class TestPageLogOut : FunkosPageTest
@@ -35,7 +35,8 @@ public class TestPageLogOut : FunkosPageTest
         await RegistrarUsuarioNuevoAsync();
         await Page.GotoAsync("/LogOut");
 
-        await Page.GetByRole(AriaRole.Button, new() { Name = "Cerrar sesión" }).ClickAsync();
+        // Botón de la página (dentro de <main>), no el del menú, que se llama igual
+        await Page.Locator("main").GetByRole(AriaRole.Button, new() { Name = "Cerrar sesión" }).ClickAsync();
 
         await Expect(Page).ToHaveURLAsync(UrlIndex);
         await Expect(Page.GetByText("Has cerrado sesión correctamente")).ToBeVisibleAsync();
