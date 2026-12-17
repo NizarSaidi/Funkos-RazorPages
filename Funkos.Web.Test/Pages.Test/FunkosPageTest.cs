@@ -49,6 +49,7 @@ public abstract class FunkosPageTest : PageTest
     {
         BaseURL = BaseUrl,
         RecordVideoDir = Path.Combine(CarpetaEvidencias, "videos-temporales"),
+        
         RecordVideoSize = new RecordVideoSize { Width = 1280, Height = 720 }
     };
 

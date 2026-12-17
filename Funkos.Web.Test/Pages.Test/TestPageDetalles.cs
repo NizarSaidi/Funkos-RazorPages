@@ -156,8 +156,9 @@ public class TestPageDetalles : PageTest
         await Page.WaitForLoadStateAsync(LoadState.NetworkIdle);
 
         var terminos = await Page.Locator("dl.row dt").AllTextContentsAsync();
-        Assert.That(terminos.Count, Is.EqualTo(5),
-            "Sin rol Admin, el <dl> en Detalles debe tener exactamente 5 campos (Id, Nombre, Precio, Stock, Categoría).");
+        // 6 campos: Id, Nombre, Precio, Stock, Categoría y Visitas (contador de la cookie). Sin Proveedor.
+        Assert.That(terminos.Count, Is.EqualTo(6),
+            $"Sin rol Admin, el <dl> en Detalles debe tener exactamente 6 campos (Id, Nombre, Precio, Stock, Categoría, Visitas), pero se encontraron {terminos.Count}: [{string.Join(", ", terminos)}]");
     }
 
     [Test]
@@ -176,8 +177,9 @@ public class TestPageDetalles : PageTest
         await Page.WaitForLoadStateAsync(LoadState.NetworkIdle);
 
         var terminos = await Page.Locator("div.card dl.row dt").AllTextContentsAsync();
-        Assert.That(terminos.Count, Is.EqualTo(6),
-            $"Se esperaban 6 campos (<dt>) con rol Admin, pero se encontraron {terminos.Count}: [{string.Join(", ", terminos)}]");
+        // 7 campos: los 6 de cualquier usuario (incluido Visitas) + Proveedor, que solo ve el Admin
+        Assert.That(terminos.Count, Is.EqualTo(7),
+            $"Se esperaban 7 campos (<dt>) con rol Admin, pero se encontraron {terminos.Count}: [{string.Join(", ", terminos)}]");
     }
 
     [Test]
