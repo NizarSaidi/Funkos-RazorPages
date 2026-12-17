@@ -149,3 +149,74 @@ public abstract class FunkosPageTest : PageTest
     protected ILocator TarjetaFunko(string nombre) =>
         Page.Locator(".card").Filter(new() { HasText = nombre });
 }
+
+
+/*
+ *
+ * 1. Navegación
+Método	Para qué sirve
+Page.GotoAsync(url) -->	Abrir una página.
+Page.GoBackAsync() -->	Volver a la página anterior.
+Page.GoForwardAsync() --> Avanzar a la siguiente página.
+Page.ReloadAsync() --> 	Recargar la página.
+Page.Url --> 	Obtener la URL actual.
+Page.TitleAsync() --> 	Obtener el título HTML de la página.
+
+2. Localizar elementos HTML
+Son métodos para encontrar botones, textos, formularios, imágenes, etc.
+Page.Locator(""#titulo"") --> 	Buscar por ID.
+Page.Locator("".btn-primary"") --> 	Buscar por clase CSS.
+Page.Locator(""input"") --> 	Buscar por etiqueta HTML.
+Page.GetByText(""Catálogo"") --> 	Buscar por texto.
+Page.GetByRole(AriaRole.Button) --> 	Buscar por función del elemento.
+Page.GetByLabel(""Correo"") --> 	Buscar por etiqueta de formulario.
+Page.GetByPlaceholder(""Introduce tu correo"") --> 	Buscar por placeholder.
+Page.GetByTestId(""mensaje-exito"") --> Buscar por data-testid.
+
+3. Interactuar con elementos
+ClickAsync() --> Hacer clic.
+DblClickAsync()  -->	Hacer doble clic.
+FillAsync(""texto"") -->	Introducir texto sustituyendo el contenido anterior.
+TypeAsync(""texto"") -->	Escribir texto carácter por carácter.
+ClearAsync() -->Vaciar un campo.
+CheckAsync() --> Marcar un checkbox.
+UncheckAsync()  -->	Desmarcar un checkbox.
+SelectOptionAsync(""valor"") -->	Seleccionar una opción de un desplegable.
+PressAsync(""Enter"") -->	Pulsar una tecla.
+HoverAsync() --> Situar el ratón encima.
+FocusAsync() --> Dar el foco a un elemento.
+SetInputFilesAsync() --> Seleccionar archivos para subirlos.
+
+4. Comprobar resultados (Expect) ==> Comprobar que la aplicación hace lo que debería.
+ToBeVisibleAsync() --> Comprobar que un elemento es visible.
+ToBeHiddenAsync() --> Comprobar que está oculto.
+ToBeEnabledAsync() --> Comprobar que está habilitado.
+ToBeDisabledAsync() --> Comprobar que está deshabilitado.
+ToBeEmptyAsync() --> Comprobar que está vacío.
+ToHaveTextAsync(""texto"") --> Comprobar su texto.
+ToContainTextAsync(""texto"") --> 	Comprobar que contiene un texto.
+ToHaveValueAsync(""valor"") --> Comprobar el valor de un input.
+ToHaveAttributeAsync(""id"", ""titulo"") --> Comprobar un atributo.
+ToHaveCountAsync(3) --> Comprobar el número de elementos.
+ToHaveURLAsync(""url"") --> Comprobar la URL actual.
+ToHaveTitleAsync(""título"") --> Comprobar el título de la página.
+ToBeCheckedAsync() --> Comprobar si un checkbox está marcado.
+
+5. Obtener información de elementos ==> Recuperar información para utilizarla en las comprobaciones.
+InnerTextAsync() --> Obtener el texto visible.
+TextContentAsync() --> Obtener el contenido de texto.
+InputValueAsync() --> Obtener el valor de un input.
+GetAttributeAsync(""src"") --> Obtener un atributo.
+IsVisibleAsync() --> Saber si es visible.
+IsEnabledAsync() --> Saber si está habilitado.
+CountAsync() --> Obtener el número de elementos.
+IsCheckedAsync() --> Saber si un checkbox está marcado.
+
+6. Trabajar con listas y elementos repetidos ==> Catálogo y carrito.
+First --> Obtener el primer elemento.
+Last --> Obtener el último elemento.
+Nth(0) --> Obtener un elemento por posición.
+Filter() --> Filtrar elementos por condiciones.
+AllAsync() --> Obtener los elementos encontrados.
+CountAsync() --> Contar elementos.
+*/

@@ -9,6 +9,8 @@ namespace Funkos.Web.Test.Pages.Test;
 [TestFixture]
 public class TestPageLogIn : FunkosPageTest
 {
+    private const string UsuarioEmail = "usuario@funkos.com";
+    private const string UsuarioPassword = "User1234";
     [Test]
     public async Task LogIn_MuestraElFormulario()
     {
