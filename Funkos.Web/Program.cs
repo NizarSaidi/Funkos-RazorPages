@@ -122,9 +122,11 @@ builder.Services.AddAuthorization(options =>
 
 var app = builder.Build();
 
-// Administrador inicial (credenciales desde configuración: AdminSeed:Email / AdminSeed:Password).
+// Administrador inicial y Usuario inicial (credenciales desde configuración: AdminSeed:Email / AdminSeed:Password).
 // Solo lo crea si todavía no hay ningún Admin, así que no genera duplicados.
 await AdminSeeder.SeedAsync(app.Services, app.Configuration);
+
+await UsuarioSeeder.SeedAsync(app.Services, app.Configuration);
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
